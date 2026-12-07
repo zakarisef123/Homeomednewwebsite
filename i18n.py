@@ -300,8 +300,8 @@ EN = {
     "Première consultation": "First consultation",
     "Consultation de suivi": "Follow-up consultation",
     "Urgence homéo": "Acute care",
-    "Reconnue ASCA · RME · Visana · EGK — remboursé par la plupart des assurances complémentaires.":
-        "Recognised by ASCA · RME · Visana · EGK — covered by most Swiss supplementary health insurers.",
+    "Reconnue ASCA · RME · Visana — remboursé par la plupart des assurances complémentaires.":
+        "Recognised by ASCA · RME · Visana — covered by most Swiss supplementary health insurers.",
     "Retour": "Back",
     "Étape 1 sur 3": "Step 1 of 3",
     # Deux cabinets
