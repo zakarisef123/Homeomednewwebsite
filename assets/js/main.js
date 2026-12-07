@@ -21,8 +21,8 @@
   window.addEventListener("scroll", onScroll, { passive: true });
 
 
-  /* Diaporamas des en-têtes : une photo toutes les 6 s, en fondu ; immobile si l'utilisateur réduit les animations */
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  /* Diaporamas des en-têtes : une photo toutes les 8 s, en fondu (sans zoom si l'utilisateur réduit les animations) */
+  {
     var stacks = [];
     document.querySelectorAll(".phero, .slide-stack").forEach(function (box) {
       var imgs = box.querySelectorAll(":scope > img.slide");

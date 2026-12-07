@@ -2005,7 +2005,7 @@ strong { font-weight: 700; }
 @media (max-width: 860px) { .hero-photo.slide-stack { aspect-ratio: 4 / 4.2; border-radius: 160px 160px var(--radius-xl) var(--radius-xl); } }
 .page-hero-img.slide-stack img { height: 100%; }
 .phero + .section[style*="padding-top:0"] { padding-top: clamp(40px, 5vw, 64px) !important; }
-@media (prefers-reduced-motion: reduce) { .slide.is-on { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .slide.is-on { animation: none !important; } .slide { transition: opacity 2s ease !important; } }
 
 /* Infographie du chemin Barkley */
 .chemin { margin: 24px 0 0; padding: clamp(16px, 3vw, 32px); background: #fff; border-radius: var(--radius-xl); box-shadow: var(--shadow-s); }
