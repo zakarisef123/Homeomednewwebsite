@@ -95,9 +95,9 @@ Direction **A · Clinique** retenue parmi les trois maquettes du dossier `propos
 - Plus de formulaire : l'ancien tunnel « Rendez-vous express » est supprimé. Les marqueurs `{{funnel…}}` encore présents
   dans les pages affichent désormais le bandeau d'appel à l'action (`cta_band`).
 
-### Programme Barkley® (page TDAH) : prête, pas encore publiée
+### Programme Barkley® (page TDAH) : publiée en décembre 2026
 
-`BARKLEY_LIVE = False` en haut de `build.py`. Tant que la formation n’est pas terminée, la page
+`BARKLEY_LIVE = True` en haut de `build.py` (publiée). Avec `False`, tant que la formation n’est pas terminée, la page
 `/accompagnement-parental/tdah-methode-barkley/` existe mais est en **noindex**, hors sitemap et hors menu ; la page pivot affiche « Bientôt ».
 
 Une fois la formation terminée : mettre `BARKLEY_LIVE = True`, compléter l’âge / le rythme / le contenu des séances si besoin, puis `python3 build.py`.

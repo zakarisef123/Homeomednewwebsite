@@ -45,7 +45,7 @@ LINKEDIN = "https://www.linkedin.com/in/paola-orlando-560369a1/"
 # Programme Barkley® : passer à True une fois la formation ASPEDAH terminée.
 # → la page TDAH est alors indexée, ajoutée au menu, au pied de page, aux tarifs, et
 #   l'ancienne page /accompagnement-tdah/ est redirigée vers elle.
-BARKLEY_LIVE = False
+BARKLEY_LIVE = True
 # Destination du bouton « Réserver mon appel découverte gratuit » (à remplacer par le lien OneDoc dédié).
 APPEL_URL = "prendre-rdv/"
 
