@@ -997,6 +997,10 @@ SLIDES = {
     "fribourg": [("fribourg-1.webp", "50% 50%"), ("fribourg-2.webp", "50% 50%"), ("fribourg-accueil-1.webp", "50% 50%"), ("fribourg-accueil-2.webp", "50% 50%")],
     "tarifs": [("pully-1.webp", "50% 50%"), ("hero-granules.webp", "50% 55%"), ("tdah-feedback.webp", "50% 40%")],
     "faq": [("pully-4.webp", "50% 50%"), ("famille.webp", "50% 40%"), ("hero-granules.webp", "50% 55%")],
+    "legal": [("pully-1.webp", "50% 50%"), ("pully-4.webp", "50% 50%"), ("hero-granules.webp", "50% 55%")],
+    "rdv": [("pully-1.webp", "50% 50%"), ("paola-cabinet.webp", "50% 30%"), ("fribourg-1.webp", "50% 50%"), ("pully-4.webp", "50% 50%")],
+    "papa": [("onco-mains.webp", "50% 50%"), ("onco-main-enfant.webp", "50% 50%"), ("onco-plage.webp", "50% 50%")],
+    "tdah-article": [("tdah-concentration.webp", "50% 40%"), ("tdah-devoirs.webp", "50% 40%"), ("tdah-accompagnement.webp", "50% 40%"), ("granules-bleu.webp", "50% 50%")],
     "blog": [("tdah.webp", "50% 50%"), ("papa.webp", "50% 35%"), ("hero-granules.webp", "50% 55%")],
 }
 _SIZES = {}
