@@ -43,11 +43,16 @@
         st.i = (st.i + 1) % st.imgs.length;
         next.classList.add("is-on");
       });
-    }, 6000);
+    }, 8000);
     // précharge la 2e photo après le chargement de la page
     window.addEventListener("load", function () {
       stacks.forEach(function (st) { if (st.imgs[1]) st.imgs[1].loading = "eager"; });
     });
+  }
+
+  /* Prendre RDV : lieux repliés sur mobile */
+  if (window.matchMedia("(max-width: 760px)").matches) {
+    document.querySelectorAll(".rdv-more[open]").forEach(function (d) { d.removeAttribute("open"); });
   }
 
   /* Mobile menu */

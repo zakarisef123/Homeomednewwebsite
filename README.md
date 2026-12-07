@@ -95,9 +95,9 @@ Direction **A · Clinique** retenue parmi les trois maquettes du dossier `propos
 - Plus de formulaire : l'ancien tunnel « Rendez-vous express » est supprimé. Les marqueurs `{{funnel…}}` encore présents
   dans les pages affichent désormais le bandeau d'appel à l'action (`cta_band`).
 
-### Programme Barkley® (page TDAH) : prête, pas encore publiée
+### Programme Barkley® (page TDAH) : publiée en décembre 2026
 
-`BARKLEY_LIVE = False` en haut de `build.py`. Tant que la formation n’est pas terminée, la page
+`BARKLEY_LIVE = True` en haut de `build.py` (publiée). Avec `False`, tant que la formation n’est pas terminée, la page
 `/accompagnement-parental/tdah-methode-barkley/` existe mais est en **noindex**, hors sitemap et hors menu ; la page pivot affiche « Bientôt ».
 
 Une fois la formation terminée : mettre `BARKLEY_LIVE = True`, compléter l’âge / le rythme / le contenu des séances si besoin, puis `python3 build.py`.
@@ -154,3 +154,9 @@ résumé écrit après chaque séance ; non remboursé (ni base ni complémentai
 - **Slogan** « Homéopathie & coaching parental à Pully/Lausanne et Fribourg » : barre du haut de toutes les pages et accroche de l’accueil (FR + EN).
 - **Page Femme** : les deux photos à texte anglais ont été retouchées en français pour la version FR (`femme-cycle.webp` : tableau « SPM, douleurs, crampes… » ;
   `femme-thyroide.webp` : livre « Déséquilibre hormonal »). La page anglaise garde les originales (`femme-cycle-en.webp`, `femme-thyroide-en.webp`).
+
+### Petites retouches (décembre 2026)
+
+- Accueil : titre raccourci « Homéopathe diplômée fédérale » (les villes sont dans le slogan juste au-dessus et dans le titre SEO).
+- Prendre RDV : sur mobile, les trois lieux sont repliés derrière « Voir les lieux de consultation » pour que le calendrier OneDoc arrive plus vite.
+- Diaporamas : une photo toutes les 8 secondes (au lieu de 6), pour un rendu plus calme.
