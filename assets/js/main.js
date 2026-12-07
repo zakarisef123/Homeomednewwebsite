@@ -20,6 +20,36 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
+
+  /* Diaporamas des en-têtes : une photo toutes les 6 s, en fondu ; immobile si l'utilisateur réduit les animations */
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var stacks = [];
+    document.querySelectorAll(".phero, .slide-stack").forEach(function (box) {
+      var imgs = box.querySelectorAll(":scope > img.slide");
+      if (imgs.length > 1) stacks.push({ imgs: imgs, i: 0, box: box, paused: false });
+    });
+    stacks.forEach(function (st) {
+      st.box.addEventListener("mouseenter", function () { st.paused = true; });
+      st.box.addEventListener("mouseleave", function () { st.paused = false; });
+    });
+    if (stacks.length) setInterval(function () {
+      if (document.hidden) return;
+      stacks.forEach(function (st) {
+        if (st.paused) return;
+        var next = st.imgs[(st.i + 1) % st.imgs.length];
+        if (next.loading === "lazy") next.loading = "eager";
+        if (!next.complete) return; // on attend que la photo suivante soit chargée
+        st.imgs[st.i].classList.remove("is-on");
+        st.i = (st.i + 1) % st.imgs.length;
+        next.classList.add("is-on");
+      });
+    }, 6000);
+    // précharge la 2e photo après le chargement de la page
+    window.addEventListener("load", function () {
+      stacks.forEach(function (st) { if (st.imgs[1]) st.imgs[1].loading = "eager"; });
+    });
+  }
+
   /* Mobile menu */
   var menuBtn = document.querySelector(".menu-btn");
   if (menuBtn) {

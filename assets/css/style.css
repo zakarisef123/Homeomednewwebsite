@@ -1990,3 +1990,24 @@ strong { font-weight: 700; }
   .mobile-bar { grid-template-columns: 1fr 1.4fr; background: rgba(251, 248, 244, .97); border-top: 0; box-shadow: 0 -6px 24px rgba(60, 45, 30, .07); }
 }
 @media print { .fab-wrap { display: none !important; } }
+
+/* ---------- Diaporamas des en-têtes (fondu enchaîné doux) ---------- */
+.slide { transition: opacity 1.8s ease; }
+.slide:not(.is-on) { opacity: 0; }
+.slide.is-on { animation: slideZoom 9s ease-out both; }
+@keyframes slideZoom { from { transform: scale(1.06); } to { transform: scale(1); } }
+.phero { min-height: clamp(480px, 66vh, 680px); }
+.phero-bg.slide { will-change: opacity, transform; }
+.slide-stack { position: relative; overflow: hidden; isolation: isolate; }
+.slide-stack > img.slide:not(:first-child) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero-photo.slide-stack { aspect-ratio: 4 / 4.8; border-radius: 200px 200px var(--radius-xl) var(--radius-xl); box-shadow: var(--shadow); }
+.hero-photo.slide-stack img { height: 100%; aspect-ratio: auto; border-radius: 0; box-shadow: none; }
+@media (max-width: 860px) { .hero-photo.slide-stack { aspect-ratio: 4 / 4.2; border-radius: 160px 160px var(--radius-xl) var(--radius-xl); } }
+.page-hero-img.slide-stack img { height: 100%; }
+.phero + .section[style*="padding-top:0"] { padding-top: clamp(40px, 5vw, 64px) !important; }
+@media (prefers-reduced-motion: reduce) { .slide.is-on { animation: none; } }
+
+/* Infographie du chemin Barkley */
+.chemin { margin: 24px 0 0; padding: clamp(16px, 3vw, 32px); background: #fff; border-radius: var(--radius-xl); box-shadow: var(--shadow-s); }
+.chemin img { width: 100%; height: auto; }
+@media (max-width: 700px) { .chemin { padding: 12px; } .chemin img { max-width: 420px; margin-inline: auto; } }

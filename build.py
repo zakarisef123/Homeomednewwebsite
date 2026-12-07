@@ -275,7 +275,7 @@ UNIVERSES = {
                    desc="Des outils concrets pour apaiser le quotidien avec votre enfant&nbsp;: TDAH et opposition, sommeil du tout-petit, allaitement.",
                    card="Des outils concrets pour apaiser le quotidien avec votre enfant.",
                    cta="Découvrir le coaching parental"),
-    "insomnie": dict(label="Insomnie – TCC-i", path="insomnie-tcc-i/", icon="moon", img="onco-apres.webp", pos="50% 30%",
+    "insomnie": dict(label="Insomnie – TCC-i", path="insomnie-tcc-i/", icon="moon", img="insomnie.webp", pos="40% 35%",
                      tagline="Thérapie comportementale et cognitive de l’insomnie",
                      desc="Une méthode brève et structurée, reconnue comme approche de référence de l’insomnie chronique.",
                      card="Une méthode brève et structurée pour retrouver des nuits réparatrices.",
@@ -351,7 +351,7 @@ _ALL_SERVICES = [
                ("Questions fréquentes", "#faq", "")],
          related=[("Sommeil de l’enfant 0–3 ans", "accompagnement-parental/sommeil-enfant-0-3-ans/")]),
     dict(uni="insomnie", path="insomnie-tcc-i/", short="Insomnie – TCC-i", title="Insomnie – TCC-i", icon="moon", new=True,
-         img="onco-apres.webp", pos="50% 30%", tagline="Thérapie comportementale et cognitive de l’insomnie",
+         img="insomnie.webp", pos="40% 35%", tagline="Thérapie comportementale et cognitive de l’insomnie",
          desc="Endormissement difficile, réveils nocturnes&nbsp;: retrouver des nuits réparatrices durablement.",
          subs=[("Pour qui ?", "#pour-qui", "Insomnie, réveils nocturnes, fatigue"),
                ("La méthode en 3 étapes", "#methode", "Évaluer, ajuster, apaiser le mental"),
@@ -972,12 +972,68 @@ def conditionals(body):
     return body
 
 
+# --------------------------------------------------------------------------
+# Diaporamas des en-têtes de page : photos qui défilent en fondu (main.js)
+#   {{slides:clé}}           → photos plein cadre derrière le texte (en-tête .phero)
+#   {{slides-in:clé|alt}}    → photos dans un cadre (accueil, Qui suis-je, cabinets…) ;
+#                              « alt » décrit la première photo, les suivantes sont décoratives
+# Chaque photo : (fichier dans assets/img, cadrage object-position)
+# --------------------------------------------------------------------------
+SLIDES = {
+    "home": [("paola-portrait.webp", "50% 24%"), ("hero-granules.webp", "50% 50%"), ("parental-hero.webp", "50% 40%"), ("insomnie.webp", "40% 40%")],
+    "homeo": [("hero-granules.webp", "50% 55%"), ("famille.webp", "50% 40%"), ("enfant-granules.webp", "50% 50%"), ("femme-mains.webp", "50% 50%")],
+    "enfant": [("spec-enfant.webp", "50% 40%"), ("enfant-bebe.webp", "50% 50%"), ("enfant-dentition.webp", "50% 35%"), ("enfant-enfants.webp", "50% 35%"), ("enfant-ado.webp", "50% 30%")],
+    "femme": [("femme-mains.webp", "50% 50%"), ("femme-fertilite.webp", "50% 35%"), ("femme-grossesse.webp", "50% 30%"), ("onco-apres.webp", "50% 30%")],
+    "orl": [("orl-allergies.webp", "50% 40%"), ("orl-garcon.webp", "50% 35%"), ("orl-famille.webp", "50% 50%"), ("orl-libre.webp", "50% 40%")],
+    "onco": [("spec-onco.webp", "50% 45%"), ("onco-mains.webp", "50% 50%"), ("onco-main-enfant.webp", "50% 50%"), ("onco-plage.webp", "50% 40%")],
+    "insomnie": [("insomnie.webp", "40% 35%"), ("onco-plage.webp", "50% 40%"), ("orl-libre.webp", "50% 40%")],
+    "sommeil": [("sommeil-enfant.webp", "50% 40%"), ("enfant-bebe.webp", "50% 50%"), ("bebe-main.webp", "50% 50%"), ("sommeil-fillette.webp", "50% 45%")],
+    "allaitement": [("allaitement.webp", "50% 35%"), ("allaitement-2.webp", "50% 30%"), ("bebe-main.webp", "50% 50%"), ("enfant-parents.webp", "50% 40%")],
+    "parental": [("parental-hero.webp", "50% 45%"), ("tdah-hero.webp", "50% 40%"), ("tdah-feedback.webp", "50% 40%"), ("allaitement.webp", "50% 35%")],
+    "barkley": [("tdah-hero.webp", "50% 40%"), ("tdah-feedback.webp", "50% 40%"), ("tdah-accompagnement.webp", "50% 40%"), ("parental-hero.webp", "50% 45%")],
+    "tdah-homeo": [("tdah-accompagnement.webp", "50% 40%"), ("tdah-devoirs.webp", "50% 40%"), ("tdah-concentration.webp", "50% 40%"), ("granules-bleu.webp", "50% 50%")],
+    "about": [("paola-portrait.webp", "50% 24%"), ("paola-gaikwad.webp", "50% 30%"), ("paola-cabinet.webp", "50% 30%"), ("paola-parental.webp", "50% 25%")],
+    "pully": [("pully-1.webp", "50% 50%"), ("pully-2.webp", "50% 50%"), ("pully-3.webp", "50% 50%"), ("pully-4.webp", "50% 50%")],
+    "fribourg": [("fribourg-1.webp", "50% 50%"), ("fribourg-2.webp", "50% 50%"), ("fribourg-accueil-1.webp", "50% 50%"), ("fribourg-accueil-2.webp", "50% 50%")],
+    "tarifs": [("pully-1.webp", "50% 50%"), ("hero-granules.webp", "50% 55%"), ("tdah-feedback.webp", "50% 40%")],
+    "faq": [("pully-4.webp", "50% 50%"), ("famille.webp", "50% 40%"), ("hero-granules.webp", "50% 55%")],
+    "blog": [("tdah.webp", "50% 50%"), ("papa.webp", "50% 35%"), ("hero-granules.webp", "50% 55%")],
+}
+_SIZES = {}
+
+
+def _img_size(name):
+    if name not in _SIZES:
+        from PIL import Image
+        with Image.open(ROOT / "assets" / "img" / name) as im:
+            _SIZES[name] = im.size
+    return _SIZES[name]
+
+
+def slides(root, key, framed=False, alt=""):
+    out = []
+    for i, (f, pos) in enumerate(SLIDES[key]):
+        w, h = _img_size(f)
+        cls = "slide is-on" if i == 0 else "slide"
+        if not framed:
+            cls = "phero-bg " + cls
+        a = alt if (framed and i == 0) else ""
+        load = ' fetchpriority="high"' if i == 0 else ' loading="lazy"'
+        out.append(f'<img class="{cls}" src="{root}assets/img/{f}" alt="{a}" width="{w}" height="{h}"{load} style="object-position:{pos}">')
+    return "\n  ".join(out)
+
+
 def expand(body, root):
     """Remplace les gabarits {{...}} présents dans les pages."""
     def repl(m):
         key = m.group(1).strip()
         if key == "root":
             return root
+        if key.startswith("slides:"):
+            return slides(root, key[7:])
+        if key.startswith("slides-in:"):
+            k, _, alt = key[10:].partition("|")
+            return slides(root, k, framed=True, alt=alt)
         if key.startswith("icon:"):
             return icon(key[5:])
         if key == "rdv":

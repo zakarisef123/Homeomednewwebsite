@@ -106,20 +106,26 @@ Dans les pages, `<!--IF:barkley-->…<!--ENDIF:barkley-->` et `<!--IFNOT:barkley
 
 Bouton « Réserver mon appel découverte gratuit » : `APPEL_URL` dans `build.py` (actuellement la page Prendre RDV ; à remplacer par le lien OneDoc dédié).
 
-### Photos à remplacer (même nom de fichier, format WebP)
+### Photos
 
-Copies provisoires d’images existantes, à écraser par les photos définitives :
+Les photos viennent du Drive partagé « HOMEOMED-PAOLA-ZAKARI », converties en WebP haute définition dans `assets/img/`.
+Pour changer une photo, il suffit d’écraser le fichier en gardant le même nom, puis de relancer `python3 build.py`.
 
-- `assets/img/tdah-hero.webp` — en-tête TDAH : parent et enfant qui rient, lisent ou cuisinent ensemble, lumière naturelle.
-- `assets/img/paola-parental.webp` — photo professionnelle de Paola, souriante, au cabinet.
-- `assets/img/parental-hero.webp` — en-tête de la page pivot.
-- `assets/img/sommeil-enfant.webp`, `assets/img/allaitement.webp` — pages Sommeil 0–3 ans et Allaitement.
-- Section 2 de la page TDAH : illustration provisoire d’un tableau de motivation (SVG) ; idéalement une photo de votre propre tableau.
+**Défilement de photos en en-tête** : chaque page a un diaporama doux (fondu de 6 s, léger zoom, pause au survol,
+désactivé si l’utilisateur a choisi « réduire les animations »). La liste des photos de chaque page est le dictionnaire
+`SLIDES` dans `build.py`. Chaque entrée est `(fichier, cadrage)`, le cadrage étant la position CSS, par exemple `"50% 30%"`.
+Dans les pages : `{{slides:clé}}` pour un en-tête pleine largeur, `{{slides-in:clé|texte alternatif}}` pour une photo encadrée.
 
 ### À faire ensuite
 
 - Textes définitifs Sommeil 0–3 ans et Allaitement (textes actuels repris de l’ancienne page, sans homéopathie).
 - Landing pages publicitaires `/lp/…` (noindex, sans menu).
+
+### Programme Barkley : aligné sur les infographies de Paola
+
+Appel découverte de 15 min ; enfants de 6 à 12 ans ; 1re séance 1 h 15 à CHF 160, puis 1 h à CHF 130, toutes les 3 à 4 semaines ;
+résumé écrit après chaque séance ; non remboursé (ni base ni complémentaire). Le chemin des 10 étapes est l’infographie
+`tdah-chemin.webp` (version mobile `tdah-chemin-mobile.webp`).
 
 ### Améliorations de novembre 2026 (audit design)
 
