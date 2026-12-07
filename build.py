@@ -94,6 +94,7 @@ _P = {
     "drop": '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
 }
 _SOLID = {
+    "arrow-up": '<path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     "whatsapp": '<path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/>',
     "facebook": '<path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/>',
     "instagram": '<path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm4.9-8.9a1.1 1.1 0 1 0 1.1 1.1 1.1 1.1 0 0 0-1.1-1.1zM21 8.2a5.6 5.6 0 0 0-1.5-3.7A5.6 5.6 0 0 0 15.8 3C14.3 3 9.7 3 8.2 3a5.6 5.6 0 0 0-3.7 1.5A5.6 5.6 0 0 0 3 8.2C3 9.7 3 14.3 3 15.8a5.6 5.6 0 0 0 1.5 3.7A5.6 5.6 0 0 0 8.2 21c1.5.1 6.1.1 7.6 0a5.6 5.6 0 0 0 3.7-1.5 5.6 5.6 0 0 0 1.5-3.7c.1-1.5.1-6.1 0-7.6zm-2 9.3a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4a3 3 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3 3 0 0 1 6.7 5.2C7.9 4.7 10.7 4.8 12 4.8s4.1-.1 5.3.4A3 3 0 0 1 19 6.9c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3z"/>',
@@ -153,7 +154,7 @@ def reviews_block():
       <div class="reviews-head">
         <div>
           <span class="eyebrow">Témoignages</span>
-          <h2 id="avis-title" class="mb-0">Ce que disent nos patients</h2>
+          <h2 id="avis-title" class="mb-0">Ce que disent mes patients</h2>
         </div>
         <a class="rating-box" href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener" style="text-decoration:none">
           {icon("google", "g-logo")}
@@ -261,7 +262,7 @@ def disclaimer(kind="homeo"):
 # --------------------------------------------------------------------------
 # Trois univers sous une marque ombrelle (HOMEOMED · Paola Orlando)
 # --------------------------------------------------------------------------
-# Chaque univers parle à son public : le visiteur « accompagnement parental » ne doit
+# Chaque univers parle à son public : le visiteur « coaching parental » ne doit
 # jamais avoir l'impression d'être sur un site d'homéopathie, et inversement.
 UNIVERSES = {
     "homeo": dict(label="Homéopathie", path="homeopathie/", icon="leaf", img="hero-granules.webp", pos="50% 50%",
@@ -269,11 +270,11 @@ UNIVERSES = {
                   desc="Une homéopathie classique, précise et structurée pour l’enfant, la femme et l’adulte, en complément de votre suivi médical.",
                   card="Enfant, femme, ORL, allergies, peau, soins de support en oncologie.",
                   cta="Découvrir l’homéopathie"),
-    "parent": dict(label="Accompagnement parental", path="accompagnement-parental/", icon="users", img="parental-hero.webp", pos="50% 40%",
+    "parent": dict(label="Coaching parental", path="accompagnement-parental/", icon="users", img="parental-hero.webp", pos="50% 40%",
                    tagline="Pour les parents",
                    desc="Des outils concrets pour apaiser le quotidien avec votre enfant&nbsp;: TDAH et opposition, sommeil du tout-petit, allaitement.",
                    card="Des outils concrets pour apaiser le quotidien avec votre enfant.",
-                   cta="Découvrir l’accompagnement parental"),
+                   cta="Découvrir le coaching parental"),
     "insomnie": dict(label="Insomnie – TCC-i", path="insomnie-tcc-i/", icon="moon", img="onco-apres.webp", pos="50% 30%",
                      tagline="Thérapie comportementale et cognitive de l’insomnie",
                      desc="Une méthode brève et structurée, reconnue comme approche de référence de l’insomnie chronique.",
@@ -420,7 +421,7 @@ def universe_cards(root):
 
 
 def parent_cards(root):
-    """Page pivot « Accompagnement parental » : une carte par sous-page."""
+    """Page pivot « Coaching parental » : une carte par sous-page."""
     out = []
     for i, s in enumerate(s for s in _ALL_SERVICES if s["uni"] == "parent"):
         live = not s.get("draft") or BARKLEY_LIVE
@@ -530,7 +531,7 @@ def svc_profiles(root):
             if l == "homeopathie/enfant-et-adolescent/#bebe":
                 label = "Nouveau-né & bébé"
             if l == "accompagnement-parental/":
-                label = "Accompagnement parental"
+                label = "Coaching parental"
             lis.append(f'<li><a href="{root}{l}">{label}</a></li>')
         cards.append(f"""<div class="profile-card">
   <div class="icon-badge">{icon(ic)}</div>
@@ -614,6 +615,7 @@ def header(root, nav, path=""):
     <div class="tb-right">
       <span class="tb-hours">Lun – ven · sur rendez-vous</span>
       <a href="mailto:{EMAIL}">{EMAIL}</a>
+      <a class="tb-phone" href="{PHONE_LINK}">{icon("phone")}{PHONE}</a>
       <!--LANGSWITCH-->
     </div>
   </div>
@@ -625,21 +627,20 @@ def header(root, nav, path=""):
     </a>
     <nav class="main-nav" id="menu" aria-label="Navigation principale">
       <ul>
-        <li class="nav-home"><a href="{root}"{cur("home")}>Accueil</a></li>
         <li><a href="{root}qui-suis-je/"{cur("about")}>Qui suis-je&nbsp;?</a></li>
         <li class="has-sub has-mega{sub_cur("homeo")}">
           <button class="nav-toggle-sub" type="button" aria-expanded="false">Homéopathie {icon("chevron")}</button>
           {mega_panel(root, "homeo")}
         </li>
         <li class="has-sub has-mega{sub_cur("parent")}">
-          <button class="nav-toggle-sub" type="button" aria-expanded="false">Accompagnement parental {icon("chevron")}</button>
+          <button class="nav-toggle-sub" type="button" aria-expanded="false">Coaching parental {icon("chevron")}</button>
           {mega_panel(root, "parent")}
         </li>
         <li class="has-sub has-mega{sub_cur("insomnie")}">
           <button class="nav-toggle-sub" type="button" aria-expanded="false">Insomnie – TCC-i {icon("chevron")}</button>
           {mega_panel(root, "insomnie")}
         </li>
-        <li><a href="{root}tarifs-remboursements/"{cur("tarifs")}>Tarifs</a></li>
+        <li><a href="{root}tarifs-remboursements/"{cur("tarifs")}>Tarifs &amp; remboursements</a></li>
         <li class="has-sub{sub_cur("cabinet")}">
           <button class="nav-toggle-sub" type="button" aria-expanded="false">Le cabinet {icon("chevron")}</button>
           <ul class="submenu">
@@ -657,7 +658,6 @@ def header(root, nav, path=""):
       </div>
     </nav>
     <div class="btn-row header-actions">
-      <a class="header-phone" href="{PHONE_LINK}"><small>Secrétariat</small><b>{PHONE}</b></a>
       <a class="btn btn-primary header-cta" href="{root}prendre-rdv/">{icon("calendar")}Prendre rendez-vous</a>
       <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><span></span></button>
     </div>
@@ -667,14 +667,14 @@ def header(root, nav, path=""):
 
 DISCLAIMERS = {
     "homeo": "l’homéopathie est une médecine complémentaire. Elle ne remplace en aucun cas les traitements médicaux prescrits, ni la consultation d’un médecin ou d’un spécialiste. En cas de doute ou d’urgence, veuillez contacter votre professionnel de santé.",
-    "parent": "l’accompagnement parental est un accompagnement éducatif destiné aux parents. Il ne pose aucun diagnostic, ne relève pas de la psychothérapie et ne remplace pas le suivi par votre pédiatre, un pédopsychiatre ou un psychologue.",
+    "parent": "le coaching parental est un accompagnement éducatif destiné aux parents. Il ne pose aucun diagnostic, ne relève pas de la psychothérapie et ne remplace pas le suivi par votre pédiatre, un pédopsychiatre ou un psychologue.",
     "insomnie": "la TCC de l’insomnie ne remplace pas une évaluation médicale. Toute modification d’un traitement se décide avec votre médecin ; en cas de suspicion de trouble médical du sommeil (apnée, par exemple), consultez-le.",
 }
 FOOTER_INTRO = {
     "homeo": "Paola Orlando, homéopathe diplômée fédérale. Homéopathie classique pour enfants, femmes et adultes à Pully/Lausanne et Fribourg.",
-    "parent": "Paola Orlando – accompagnement parental à Pully/Lausanne, à Fribourg et en visioconférence partout en Suisse.",
+    "parent": "Paola Orlando – coaching parental à Pully/Lausanne, à Fribourg et en visioconférence partout en Suisse.",
     "insomnie": "Paola Orlando – thérapie comportementale et cognitive de l’insomnie (TCC-i) à Pully/Lausanne, à Fribourg et en visio.",
-    None: "Paola Orlando – homéopathie, accompagnement parental et TCC de l’insomnie à Pully/Lausanne, à Fribourg et en visio.",
+    None: "Paola Orlando – homéopathie, coaching parental et TCC de l’insomnie à Pully/Lausanne, à Fribourg et en visio.",
 }
 
 
@@ -708,8 +708,8 @@ def footer(root, nav=""):
       </div>
       {homeo_col}
       <div>
-        <h2 class="footer-h">Accompagnement parental &amp; sommeil</h2>
-        <ul><li><a href="{root}accompagnement-parental/">Accompagnement parental</a></li>{other}</ul>
+        <h2 class="footer-h">Coaching parental &amp; sommeil</h2>
+        <ul><li><a href="{root}accompagnement-parental/">Coaching parental</a></li>{other}</ul>
       </div>
       <div>
         <h2 class="footer-h">Le cabinet</h2>
@@ -744,11 +744,11 @@ def footer(root, nav=""):
   </div>
 </footer>
 <div class="fab-wrap">
+  <button class="fab to-top" type="button" aria-label="Remonter en haut de la page" data-to-top>{icon("arrow-up")}</button>
   <a class="fab wa" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">{icon("whatsapp")}</a>
 </div>
 <div class="mobile-bar">
   <a class="btn btn-ghost" href="{PHONE_LINK}">{icon("phone")}Appeler</a>
-  <a class="btn btn-ghost btn-wa" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">{icon("whatsapp")}</a>
   {mobile_cta}
 </div>"""
 
@@ -879,7 +879,7 @@ def page(meta, body):
 <link rel="icon" type="image/png" sizes="32x32" href="{root}assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="{root}assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png">
-<link rel="preload" href="{root}assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/css/style.css">
 {schema}{faq_schema}
 </head>

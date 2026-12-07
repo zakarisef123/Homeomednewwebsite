@@ -185,13 +185,13 @@ EN = {
     "Tous les services": "All services",
     # Avis
     "Témoignages": "Testimonials",
-    "Ce que disent nos patients": "What our patients say",
+    "Ce que disent mes patients": "What my patients say",
     "Cabinets à Pully – Lausanne & Fribourg · visio possible": "Practices in Pully – Lausanne & Fribourg · video calls available",
     "Cabinets à Pully – Lausanne & Fribourg": "Practices in Pully – Lausanne & Fribourg",
     "· visio possible": "· video calls available",
     "Lun – ven · sur rendez-vous": "Mon – Fri · by appointment",
     "Secrétariat": "Reception",
-    "Réservez en ligne 24h/24 sur OneDoc, ou appelez le secrétariat.": "Book online 24/7 on OneDoc, or call our reception.",
+    "Réservez en ligne 24h/24 sur OneDoc, ou appelez le secrétariat.": "Book online 24/7 on OneDoc, or call my reception.",
     "Basé sur 17 avis Google": "Based on 17 Google reviews",
     "Filtrer les avis": "Filter reviews",
     "Tous": "All",
@@ -327,6 +327,7 @@ EN = {
 
     # --- Refonte 2026 : trois univers, menu unique ---
     "Accueil": "Home",
+    "Remonter en haut de la page": "Back to top",
     "Homéopathie": "Homeopathy",
     "Le cabinet": "The practice",
     "Insomnie – TCC-i": "Insomnia – CBT-I",
@@ -337,18 +338,18 @@ EN = {
         "Precise, structured classical homeopathy for children, women and adults, alongside your medical care.",
     "Enfant, femme, ORL, allergies, peau, soins de support en oncologie.": "Children, women, ENT, allergies, skin, supportive cancer care.",
     "Découvrir l’homéopathie": "Discover homeopathy",
-    "Accompagnement parental": "Parent coaching",
+    "Coaching parental": "Parent coaching",
     "Pour les parents": "For parents",
     "Des outils concrets pour apaiser le quotidien avec votre enfant : TDAH et opposition, sommeil du tout-petit, allaitement.":
         "Practical tools to ease everyday life with your child: ADHD and defiance, toddler sleep, breastfeeding.",
     "Des outils concrets pour apaiser le quotidien avec votre enfant.": "Practical tools to ease everyday life with your child.",
-    "Découvrir l’accompagnement parental": "Discover parent coaching",
+    "Découvrir le coaching parental": "Discover parent coaching",
     "Une méthode brève et structurée, reconnue comme approche de référence de l’insomnie chronique.":
         "A brief, structured method, recognised as the reference approach for chronic insomnia.",
     "Une méthode brève et structurée pour retrouver des nuits réparatrices.": "A brief, structured method to get restful nights back.",
     "Découvrir la TCC-i": "Discover CBT-I",
     "Homéopathie : vue d’ensemble": "Homeopathy: overview",
-    "Accompagnement parental : vue d’ensemble": "Parent coaching: overview",
+    "Coaching parental : vue d’ensemble": "Parent coaching: overview",
     "TDAH – Barkley®": "ADHD – Barkley®",
     "TDAH – Méthode Barkley®": "ADHD – Barkley® method",
     "Programme pour les parents · 10 séances": "Parent programme · 10 sessions",
@@ -386,20 +387,20 @@ EN = {
     "Sommeil du tout-petit (0 – 3 ans)": "Toddler sleep (0 – 3 years)",
     "Insomnie (TCC-i)": "Insomnia (CBT-I)",
     "TDAH, opposition : programme pour les parents": "ADHD, defiance: programme for parents",
-    "Accompagnement parental & sommeil": "Parent coaching & sleep",
+    "Coaching parental & sommeil": "Parent coaching & sleep",
     "Cabinet de Pully – Lausanne": "Pully – Lausanne practice",
     "Cabinet de Fribourg": "Fribourg practice",
-    "Paola Orlando – accompagnement parental à Pully/Lausanne, à Fribourg et en visioconférence partout en Suisse.":
+    "Paola Orlando – coaching parental à Pully/Lausanne, à Fribourg et en visioconférence partout en Suisse.":
         "Paola Orlando – parent coaching in Pully/Lausanne, Fribourg and by video call anywhere in Switzerland.",
     "Paola Orlando – thérapie comportementale et cognitive de l’insomnie (TCC-i) à Pully/Lausanne, à Fribourg et en visio.":
         "Paola Orlando – cognitive behavioural therapy for insomnia (CBT-I) in Pully/Lausanne, Fribourg and by video call.",
-    "Paola Orlando – homéopathie, accompagnement parental et TCC de l’insomnie à Pully/Lausanne, à Fribourg et en visio.":
+    "Paola Orlando – homéopathie, coaching parental et TCC de l’insomnie à Pully/Lausanne, à Fribourg et en visio.":
         "Paola Orlando – homeopathy, parent coaching and CBT for insomnia in Pully/Lausanne, Fribourg and by video call.",
-    "l’accompagnement parental est un accompagnement éducatif destiné aux parents. Il ne pose aucun diagnostic, ne relève pas de la psychothérapie et ne remplace pas le suivi par votre pédiatre, un pédopsychiatre ou un psychologue.":
+    "le coaching parental est un accompagnement éducatif destiné aux parents. Il ne pose aucun diagnostic, ne relève pas de la psychothérapie et ne remplace pas le suivi par votre pédiatre, un pédopsychiatre ou un psychologue.":
         "parent coaching is an educational service for parents. It does not diagnose, is not psychotherapy and does not replace care from your paediatrician, a child psychiatrist or a psychologist.",
     "la TCC de l’insomnie ne remplace pas une évaluation médicale. Toute modification d’un traitement se décide avec votre médecin ; en cas de suspicion de trouble médical du sommeil (apnée, par exemple), consultez-le.":
         "CBT for insomnia does not replace a medical assessment. Any change to a treatment is decided with your doctor; if a medical sleep disorder (such as sleep apnoea) is suspected, please see them.",
-    "l’homéopathie est une médecine complémentaire. Elle ne remplace en aucun cas les traitements médicaux prescrits, ni la consultation d’un médecin ou d’un spécialiste. En cas de doute ou d’urgence, veuillez contacter votre professionnel de santé. L’accompagnement parental est un accompagnement éducatif destiné aux parents. Il ne pose aucun diagnostic, ne relève pas de la psychothérapie et ne remplace pas le suivi par votre pédiatre, un pédopsychiatre ou un psychologue.":
+    "l’homéopathie est une médecine complémentaire. Elle ne remplace en aucun cas les traitements médicaux prescrits, ni la consultation d’un médecin ou d’un spécialiste. En cas de doute ou d’urgence, veuillez contacter votre professionnel de santé. Le coaching parental est un accompagnement éducatif destiné aux parents. Il ne pose aucun diagnostic, ne relève pas de la psychothérapie et ne remplace pas le suivi par votre pédiatre, un pédopsychiatre ou un psychologue.":
         "homeopathy is a complementary medicine. It never replaces prescribed medical treatment or a consultation with a doctor or specialist. If in doubt or in an emergency, please contact your healthcare professional. Parent coaching is an educational service for parents. It does not diagnose, is not psychotherapy and does not replace care from your paediatrician, a child psychiatrist or a psychologist.",
     "Cet accompagnement est éducatif et destiné aux parents. Il ne pose aucun diagnostic, ne relève pas de la psychothérapie et ne remplace pas le suivi par votre pédiatre, votre sage-femme, un pédopsychiatre ou un psychologue. En cas de doute ou d’urgence, contactez votre professionnel de santé.":
         "This is an educational service for parents. It does not diagnose, is not psychotherapy and does not replace care from your paediatrician, midwife, a child psychiatrist or a psychologist. If in doubt or in an emergency, contact your healthcare professional.",

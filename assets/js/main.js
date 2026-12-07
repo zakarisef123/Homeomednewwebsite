@@ -6,9 +6,17 @@
 
   /* Header shadow on scroll */
   var header = document.querySelector(".site-header");
+  var toTop = document.querySelector("[data-to-top]");
   function onScroll() {
     if (header) header.classList.toggle("scrolled", window.scrollY > 8);
+    if (toTop) toTop.classList.toggle("show", window.scrollY > 600);
   }
+  if (toTop) toTop.addEventListener("click", function () {
+    var smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+    var skip = document.querySelector(".brand");
+    if (skip) skip.focus({ preventScroll: true });
+  });
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 

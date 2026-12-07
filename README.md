@@ -12,7 +12,7 @@ build.py             ← en-tête, menu, pied de page, avis Google, blocs réuti
 assets/css/style.css ← design (couleurs, typographies, composants)
 assets/js/main.js    ← menu mobile, carrousel, animations, cartes au clic
 assets/img/          ← photos optimisées (WebP) et logos
-assets/fonts/        ← police auto-hébergée (Manrope — licence OFL)
+assets/fonts/        ← police auto-hébergée (Lato — licence OFL)
 index.html, */index.html, sitemap.xml, robots.txt, _redirects  ← fichiers générés
 ```
 
@@ -131,3 +131,14 @@ Copies provisoires d’images existantes, à écraser par les photos définitive
   niveaux de titres corrigés (pied de page en `h2`, bloc contact en `h3`), contenu toujours visible même avant l'animation d'apparition.
 - **SEO** : H1, titres et méta-descriptions de l'accueil, Homéopathie, Qui suis-je ? et Insomnie réécrits avec le métier et les villes (FR + EN).
 - **À vérifier par Paola** : l'adresse de Fribourg sur OneDoc (« Avenue de la Gare 1 » ?) doit être identique à celle du site (« Rue de la Banque 4 »).
+
+### Décembre 2026 : plus chaleureux et plus paisible
+
+- **Couleurs** : uniquement les deux couleurs du logo, bleu `#1C75BB` et turquoise `#69C3CB` (+ bleu un ton plus profond `#165f99` pour les titres et le pied de page),
+  sur fond ivoire chaud `#FBF8F4`. Le bleu nuit « clinique » a disparu. Styles regroupés à la fin de `style.css` (« CHALEUREUX & PAISIBLE »).
+- **Typographie** : Lato (comme sur homeomed.ch), auto-hébergée.
+- **Accueil allégé** : 6 sections au lieu de 11 (bienvenue, un mot de Paola, trois accompagnements, avis, deux cabinets, rendez-vous + logos).
+- **Ton** : « je » partout (plus de « nous / nos »), sauf dans les témoignages et les citations.
+- **Menu** : « Accueil » retiré (le logo y mène), « Coaching parental », « Tarifs & remboursements » ; téléphone dans la barre du haut.
+- **WhatsApp** toujours visible (bulle flottante, aussi sur mobile) et **flèche pour remonter** en haut de page.
+- **Logos** : « Reconnue par » ASCA, RME, Visana ; « Formée auprès de » Dr Gaikwad, Academy of Classical Homeopathy, PBHRF, Dr Banerji, Gustave Roussy, Shisso, ASPEDAH, OrTra.
