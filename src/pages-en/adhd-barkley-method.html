@@ -2,7 +2,7 @@
 <!-- READY BUT NOT PUBLISHED: noindex and not in the menu while BARKLEY_LIVE = False (build.py). -->
 
 <section class="phero">
-  <img class="phero-bg" src="{{root}}assets/img/tdah-hero.webp" alt="" width="800" height="533" fetchpriority="high" style="object-position:50% 30%">
+  {{slides:barkley}}
   <div class="container phero-in">
     <div class="phero-txt">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="{{root}}">Home</a></li><li><a href="{{root}}accompagnement-parental/">Parent coaching</a></li><li aria-current="page">ADHD – Barkley® method</li></ol></nav>
@@ -11,7 +11,7 @@
       <p class="lead">A structured programme to bring calm back home and build a more peaceful relationship with your child. In Pully, in Fribourg or by video call.</p>
       <div class="cta-stack">
         {{appel}}
-        <span class="cta-note">20 minutes · free · no commitment</span>
+        <span class="cta-note">15 minutes · free · no commitment</span>
       </div>
     </div>
   </div>
@@ -29,6 +29,7 @@
 
 <section class="section bg-white">
   <div class="container narrow">
+    <div class="img-rounded reveal mb-2" style="aspect-ratio:16/8"><img src="{{root}}assets/img/tdah-crise.webp" alt="Exhausted parents on the sofa while the children run around" width="1600" height="1068" loading="lazy" style="object-position:50% 45%"></div>
     <div class="prose-block reveal">
       <h2 class="balance">When everyday life with your child becomes a battle</h2>
       <p class="lead">Instructions repeated ten times. Homework that ends in tears. Meltdowns when it’s time to leave, go to bed or switch off the screen. And the feeling that you’ve already tried everything.</p>
@@ -48,7 +49,7 @@
         <p>Dr Russell A. Barkley, an American researcher and one of the most cited names in ADHD research, developed this programme for parents of children with ADHD, oppositional defiant disorder (ODD), or both. It belongs to the family of <strong>parent training programmes</strong>, based on cognitive behavioural principles.</p>
         <p>The ADHD guidelines used in Switzerland recommend a multimodal approach, in which supporting parents plays a full part.</p>
       </div>
-      <div class="img-rounded ratio-43 reveal d1"><img src="{{root}}assets/img/tdah-hero.webp" alt="Parents drawing with their children at home – ADHD parent coaching" width="800" height="533" loading="lazy"></div>
+      <div class="img-rounded ratio-43 reveal d1"><img src="{{root}}assets/img/tdah-feedback.webp" alt="A father praising his daughter during homework: positive feedback" width="1800" height="1225" loading="lazy"></div>
     </div>
 
     <div class="card soft mt-3 reveal">
@@ -74,24 +75,25 @@
       <h2>How the coaching works</h2>
     </div>
     <div class="steps">
-      <div class="step reveal"><h3>A discovery call (20 min, free)</h3><p>You tell me about your situation, I answer your questions, and together we see whether the programme can help your family.</p></div>
-      <div class="step reveal d1"><h3>Ten one-hour sessions</h3><p>For parents only, at the practice or by video call, at a pace of about two sessions a month.</p></div>
+      <div class="step reveal"><h3>A discovery call (15 min, free)</h3><p>You tell me about your situation, I answer your questions, and I tell you honestly whether the programme can help your family.</p></div>
+      <div class="step reveal d1"><h3>Ten sessions, step by step</h3><p>For parents only, at the practice in Pully/Lausanne or Fribourg, or by video call. One session every 3 to 4 weeks, at your own pace.</p></div>
       <div class="step reveal d2"><h3>Practice at home</h3><p>Between sessions, you put one specific tool into practice. This practice is what makes the difference. Six months after the end, a free follow-up session lets us take stock.</p></div>
     </div>
 
-    <h3 class="sessions-title mt-3" id="seances">The ten sessions</h3>
+    <h3 class="sessions-title mt-3" id="seances">The ten steps of the programme</h3>
     <ol class="sessions">
-      <li>Understanding ADHD and defiance</li>
-      <li>Observing what triggers and maintains difficult behaviour</li>
-      <li>Special time: reconnecting with your child</li>
-      <li>Clear, effective instructions</li>
-      <li>Points or token systems</li>
-      <li>Managing time and transitions</li>
-      <li>Time-out: stopping a behaviour without escalation</li>
-      <li>Homework and working with the school</li>
-      <li>Staying on course outside: shops, visits, outings</li>
-      <li>Review and planning ahead</li>
+      <li>Understanding before acting</li>
+      <li>Setting the framework</li>
+      <li>Restoring the parent–child relationship</li>
+      <li>Focusing on positive feedback</li>
+      <li>Giving clear, effective instructions</li>
+      <li>Setting up a motivation chart</li>
+      <li>Helping your child calm down</li>
+      <li>Getting through meltdowns</li>
+      <li>Handling sensitive situations: school, screens, risk-taking</li>
+      <li>Consolidating and maintaining progress</li>
     </ol>
+    <p class="muted mt-1">Bonus: a free follow-up session six months later (1 h) to take stock and adjust the tools.</p>
     <div class="btn-row center mt-3">{{appel}}</div>
   </div>
 </section>
@@ -118,14 +120,14 @@
       <h2>Practical information</h2>
     </div>
     <dl class="info-grid">
-      <div class="info-item reveal"><dt>{{icon:users}}Who it’s for</dt><dd>Parents of children with ADHD, ODD or behavioural difficulties. No diagnosis is needed.</dd></div>
+      <div class="info-item reveal"><dt>{{icon:users}}Who it’s for</dt><dd>Parents of children aged 6 to 12 with ADHD and/or ODD, or behavioural difficulties. No diagnosis is needed.</dd></div>
       <div class="info-item reveal d1"><dt>{{icon:heart}}Who takes part</dt><dd>Parents only, without the child. If there are two of you at home, coming together is ideal; one parent on their own is fine too.</dd></div>
       <div class="info-item reveal d2"><dt>{{icon:pin}}Where</dt><dd>At the practice in <a href="{{root}}cabinet-pully/">Pully</a> or <a href="{{root}}cabinet-fribourg/">Fribourg</a>, or by video call anywhere in Switzerland.</dd></div>
       <div class="info-item reveal"><dt>{{icon:globe}}Languages</dt><dd>French, Italian, English.</dd></div>
-      <div class="info-item reveal d1"><dt>{{icon:clock}}Duration</dt><dd>10 one-hour sessions over about five months.</dd></div>
-      <div class="info-item reveal d2"><dt>{{icon:cash}}Fee</dt><dd><strong>CHF 130 per session</strong>, payable at the end of each session, in cash or by TWINT.</dd></div>
-      <div class="info-item reveal"><dt>{{icon:check}}Included</dt><dd>The discovery call, the 10 sessions, practical worksheets for each step, and a free follow-up session after six months.</dd></div>
-      <div class="info-item reveal d1"><dt>{{icon:doc}}Insurance</dt><dd>Sessions are not reimbursed in Switzerland. On the other hand, the number of sessions is limited to 10.</dd></div>
+      <div class="info-item reveal d1"><dt>{{icon:clock}}Duration</dt><dd>First session: 1 h 15. Following sessions and bonus session: 1 h. One session every 3 to 4 weeks, at your own pace.</dd></div>
+      <div class="info-item reveal d2"><dt>{{icon:cash}}Fee</dt><dd><strong>First session (1 h 15): CHF 160</strong>. Following sessions (1 h): <strong>CHF 130</strong>. Payable at the end of each session, in cash or by TWINT.</dd></div>
+      <div class="info-item reveal"><dt>{{icon:check}}Included</dt><dd>The free 15-minute discovery call, the 10 sessions, a written summary after each session, practical worksheets for each step, and a free follow-up session after six months.</dd></div>
+      <div class="info-item reveal d1"><dt>{{icon:doc}}Insurance</dt><dd>This programme is not covered by basic health insurance or by supplementary insurance.</dd></div>
     </dl>
   </div>
 </section>
@@ -133,7 +135,7 @@
 <section class="section bg-white">
   <div class="container split wide-right">
     <div class="img-rounded ratio-45 reveal">
-      <img src="{{root}}assets/img/paola-parental.webp" alt="Paola Orlando at her practice – ADHD parent coaching" width="1100" height="1465" loading="lazy" style="object-position:50% 20%">
+      <img src="{{root}}assets/img/paola-parental.webp" alt="Paola Orlando at her practice – ADHD parent coaching" width="937" height="1678" loading="lazy" style="object-position:50% 20%">
     </div>
     <div class="reveal d1">
       <span class="eyebrow">Who will support you</span>
@@ -163,7 +165,7 @@
       <details><summary>Is a diagnosis needed to follow the programme?</summary><div class="answer"><p>No. The programme is also for parents of a child who is restless, impulsive, inattentive or very defiant, even without a diagnosis.</p></div></details>
       <details><summary>Does the programme replace medical or psychological care?</summary><div class="answer"><p>No. It is an educational programme for parents. It does not diagnose and is not psychotherapy. Follow-up by your paediatrician, a child psychiatrist or a psychologist remains essential; the programme complements it.</p></div></details>
       <details><summary>Can I follow the programme by video call?</summary><div class="answer"><p>Yes. Video sessions have the same content as at the practice. It is often the easiest option for couples with busy schedules.</p></div></details>
-      <details><summary>My child is a teenager – is the programme suitable?</summary><div class="answer"><p>This programme is designed for children. For a teenager, get in touch: we will look together at what is appropriate.</p></div></details>
+      <details><summary>My child is a teenager – is the programme suitable?</summary><div class="answer"><p>This programme is designed for children. For a teenager, get in touch: I will tell you what is appropriate.</p></div></details>
       <details><summary>Are sessions covered by basic or supplementary health insurance?</summary><div class="answer"><p>This programme is not covered by compulsory health insurance (LAMal) or by supplementary complementary-medicine insurance.</p></div></details>
     </div>
     <div class="mt-2">{{disclaimer:parent}}</div>
@@ -175,7 +177,7 @@
     <div class="cta-band reveal">
       <div>
         <h2>Let’s take stock together</h2>
-        <p>A free, no-commitment 20-minute call to talk about your situation and see whether the programme is right for you.</p>
+        <p>A free, no-commitment 15-minute call to talk about your situation and see whether the programme is right for you.</p>
       </div>
       <div class="btn-row">{{appel-light}}</div>
     </div>

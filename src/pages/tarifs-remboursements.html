@@ -1,11 +1,13 @@
-<!--meta {"title": "Tarifs & remboursements – Homéopathe Pully/Lausanne & Fribourg | HOMEOMED", "description": "Tarifs des consultations d’homéopathie (CHF 230 première consultation, suivi adulte CHF 150, suivi enfant CHF 90) et remboursement par les assurances complémentaires : reconnue ASCA, RME, Visana, EGK.", "path": "tarifs-remboursements/", "nav": "tarifs"} -->
+<!--meta {"title": "Tarifs & remboursements – Homéopathe Pully/Lausanne & Fribourg | HOMEOMED", "description": "Tarifs des consultations d’homéopathie (CHF 230 première consultation, suivi adulte CHF 150, suivi enfant CHF 90) et remboursement par les assurances complémentaires : reconnue ASCA, RME et Visana.", "path": "tarifs-remboursements/", "nav": "tarifs"} -->
 
-<section class="page-hero simple">
-  <div class="container narrow">
+<section class="phero">
+  {{slides:tarifs}}
+  <div class="container phero-in">
+    <div class="phero-txt">
     <nav class="breadcrumbs" aria-label="Fil d’Ariane"><ol><li><a href="{{root}}">Accueil</a></li><li aria-current="page">Tarifs & remboursements</li></ol></nav>
-    <span class="eyebrow center">Tarifs & remboursements</span>
+    <span class="eyebrow">Tarifs & remboursements</span>
     <h1 class="balance">Des tarifs clairs, <em>remboursés</em> par les complémentaires</h1>
-    <p class="lead">Homéopathie&nbsp;: reconnue ASCA, RME, Visana et EGK, les consultations sont prises en charge par la plupart des assurances complémentaires.</p>
+    <p class="lead">Homéopathie&nbsp;: reconnue ASCA, RME et Visana, les consultations sont prises en charge par la plupart des assurances complémentaires.</p></div>
   </div>
 </section>
 
@@ -51,15 +53,15 @@
 
 <section class="section tight" id="accompagnement-parental">
   <div class="container">
-    <h2 class="tarif-group">Accompagnement parental &amp; insomnie</h2>
+    <h2 class="tarif-group">Coaching parental &amp; insomnie</h2>
 <!--IF:barkley-->
     <div class="grid grid-2">
       <article class="card price-card featured reveal">
         <span class="label">Pour les parents</span>
         <h3>Programme Barkley® – TDAH</h3>
         <div class="price">130.– <small>CHF / séance</small></div>
-        <div class="price-meta">{{icon:clock}} 10 séances d’une heure, sur environ cinq mois</div>
-        <p>Inclus&nbsp;: l’appel découverte (20 min, gratuit), les 10 séances, des fiches pratiques pour chaque étape, une séance de suivi offerte à six mois.</p>
+        <div class="price-meta">{{icon:clock}} 1<sup>re</sup> séance (1&nbsp;h&nbsp;15)&nbsp;: CHF 160 · puis 1&nbsp;h, toutes les 3 à 4 semaines</div>
+        <p>Inclus&nbsp;: l’appel découverte (15 min, gratuit), les 10 séances, des fiches pratiques pour chaque étape, une séance de suivi offerte à six mois.</p>
         <p class="small">À régler en fin de séance, en espèces ou par TWINT. Non pris en charge par l’assurance obligatoire (LAMal) ni par les assurances complémentaires.</p>
         <p class="mb-0"><a class="link-arrow" href="{{root}}accompagnement-parental/tdah-methode-barkley/">Découvrir le programme</a></p>
       </article>
@@ -67,12 +69,12 @@
         <span class="label">Sur demande</span>
         <h3>Sommeil 0–3 ans · Allaitement · TCC-i</h3>
         <p>Les tarifs de ces accompagnements vous sont communiqués sur demande au {{phone}} ou par e-mail.</p>
-        <p class="mb-0"><a class="link-arrow" href="{{root}}accompagnement-parental/">Accompagnement parental</a></p>
+        <p class="mb-0"><a class="link-arrow" href="{{root}}accompagnement-parental/">Coaching parental</a></p>
       </article>
     </div>
 <!--ENDIF:barkley-->
 <!--IFNOT:barkley-->
-    <p class="muted">Tarifs de l’accompagnement parental (<a href="{{root}}accompagnement-parental/sommeil-enfant-0-3-ans/">sommeil de l’enfant 0–3 ans</a>, <a href="{{root}}accompagnement-parental/allaitement/">allaitement</a>) et de la <a href="{{root}}insomnie-tcc-i/">TCC de l’insomnie</a>&nbsp;: sur demande au {{phone}}.</p>
+    <p class="muted">Tarifs du coaching parental (<a href="{{root}}accompagnement-parental/sommeil-enfant-0-3-ans/">sommeil de l’enfant 0–3 ans</a>, <a href="{{root}}accompagnement-parental/allaitement/">allaitement</a>) et de la <a href="{{root}}insomnie-tcc-i/">TCC de l’insomnie</a>&nbsp;: sur demande au {{phone}}.</p>
 <!--ENDIFNOT:barkley-->
   </div>
 </section>
@@ -106,7 +108,7 @@
       <span class="eyebrow">Reconnaissance assurances</span>
       <h2 class="balance">Pris en charge par les assurances complémentaires</h2>
       <ul class="checklist mt-1">
-        <li>Reconnue <strong>ASCA, RME, Visana et EGK</strong></li>
+        <li>Reconnue <strong>ASCA, RME et Visana</strong></li>
         <li>Prise en charge par la plupart des <strong>assurances complémentaires</strong></li>
         <li>Vérifiez directement auprès de votre caisse, en leur donnant mon nom&nbsp;: <strong>Paola Orlando, homéopathe</strong></li>
       </ul>
@@ -116,7 +118,7 @@
         <img src="{{root}}assets/img/logos/asca.webp" alt="ASCA" loading="lazy">
         <img src="{{root}}assets/img/logos/rme.webp" alt="RME" loading="lazy">
         <img src="{{root}}assets/img/logos/visana.webp" alt="Visana" loading="lazy">
-        <img src="{{root}}assets/img/logos/egk.webp" alt="EGK" loading="lazy">
+
       </div>
     </div>
   </div>
