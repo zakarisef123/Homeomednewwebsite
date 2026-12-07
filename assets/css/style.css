@@ -2011,3 +2011,9 @@ strong { font-weight: 700; }
 .chemin { margin: 24px 0 0; padding: clamp(16px, 3vw, 32px); background: #fff; border-radius: var(--radius-xl); box-shadow: var(--shadow-s); }
 .chemin img { width: 100%; height: auto; }
 @media (max-width: 700px) { .chemin { padding: 12px; } .chemin img { max-width: 420px; margin-inline: auto; } }
+
+/* Slogan dans la barre du haut : une seule ligne */
+.tb-status, .tb-right > * { white-space: nowrap; }
+@media (max-width: 1240px) { .tb-extra, .tb-hours { display: none; } }
+@media (max-width: 1060px) { .topbar .tb-right > a[href^="mailto"] { display: none; } }
+@media (max-width: 900px) { .tb-status { overflow: hidden; text-overflow: ellipsis; min-width: 0; } }

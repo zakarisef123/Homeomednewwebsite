@@ -188,6 +188,7 @@ EN = {
     "Ce que disent mes patients": "What my patients say",
     "Cabinets à Pully – Lausanne & Fribourg · visio possible": "Practices in Pully – Lausanne & Fribourg · video calls available",
     "Cabinets à Pully – Lausanne & Fribourg": "Practices in Pully – Lausanne & Fribourg",
+    "Homéopathie & coaching parental à Pully/Lausanne et Fribourg": "Homeopathy & parent coaching in Pully/Lausanne and Fribourg",
     "· visio possible": "· video calls available",
     "Lun – ven · sur rendez-vous": "Mon – Fri · by appointment",
     "Secrétariat": "Reception",

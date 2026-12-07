@@ -148,3 +148,9 @@ résumé écrit après chaque séance ; non remboursé (ni base ni complémentai
 - **Menu** : « Accueil » retiré (le logo y mène), « Coaching parental », « Tarifs & remboursements » ; téléphone dans la barre du haut.
 - **WhatsApp** toujours visible (bulle flottante, aussi sur mobile) et **flèche pour remonter** en haut de page.
 - **Logos** : « Reconnue par » ASCA, RME, Visana ; « Formée auprès de » Dr Gaikwad, Academy of Classical Homeopathy, PBHRF, Dr Banerji, Gustave Roussy, Shisso, ASPEDAH, OrTra.
+
+### Slogan et photos de la page Femme
+
+- **Slogan** « Homéopathie & coaching parental à Pully/Lausanne et Fribourg » : barre du haut de toutes les pages et accroche de l’accueil (FR + EN).
+- **Page Femme** : les deux photos à texte anglais ont été retouchées en français pour la version FR (`femme-cycle.webp` : tableau « SPM, douleurs, crampes… » ;
+  `femme-thyroide.webp` : livre « Déséquilibre hormonal »). La page anglaise garde les originales (`femme-cycle-en.webp`, `femme-thyroide-en.webp`).

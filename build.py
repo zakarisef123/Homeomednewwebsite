@@ -611,7 +611,7 @@ def header(root, nav, path=""):
     return f"""<a class="skip-link" href="#contenu">Aller au contenu</a>
 <div class="topbar">
   <div class="container wide topbar-in">
-    <span class="tb-status"><i aria-hidden="true"></i>Cabinets à Pully – Lausanne &amp; Fribourg<span class="tb-extra">&nbsp;· visio possible</span></span>
+    <span class="tb-status"><i aria-hidden="true"></i>Homéopathie &amp; coaching parental à Pully/Lausanne et Fribourg<span class="tb-extra">&nbsp;· visio possible</span></span>
     <div class="tb-right">
       <span class="tb-hours">Lun – ven · sur rendez-vous</span>
       <a href="mailto:{EMAIL}">{EMAIL}</a>
