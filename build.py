@@ -1001,6 +1001,8 @@ SLIDES = {
     "rdv": [("pully-1.webp", "50% 50%"), ("paola-cabinet.webp", "50% 30%"), ("fribourg-1.webp", "50% 50%"), ("pully-4.webp", "50% 50%")],
     "papa": [("onco-mains.webp", "50% 50%"), ("onco-main-enfant.webp", "50% 50%"), ("onco-plage.webp", "50% 50%")],
     "tdah-article": [("tdah-concentration.webp", "50% 40%"), ("tdah-devoirs.webp", "50% 40%"), ("tdah-accompagnement.webp", "50% 40%"), ("granules-bleu.webp", "50% 50%")],
+    "fmt-a": [("paola-portrait.webp", "50% 24%"), ("paola-cabinet.webp", "50% 35%"), ("paola-gaikwad.webp", "50% 35%")],
+    "fmt-d": [("famille.webp", "50% 40%"), ("onco-plage.webp", "50% 50%"), ("orl-libre.webp", "50% 40%"), ("enfant-enfants.webp", "50% 40%")],
     "blog": [("tdah.webp", "50% 50%"), ("papa.webp", "50% 35%"), ("hero-granules.webp", "50% 55%")],
 }
 _SIZES = {}
