@@ -154,3 +154,9 @@ résumé écrit après chaque séance ; non remboursé (ni base ni complémentai
 - **Slogan** « Homéopathie & coaching parental à Pully/Lausanne et Fribourg » : barre du haut de toutes les pages et accroche de l’accueil (FR + EN).
 - **Page Femme** : les deux photos à texte anglais ont été retouchées en français pour la version FR (`femme-cycle.webp` : tableau « SPM, douleurs, crampes… » ;
   `femme-thyroide.webp` : livre « Déséquilibre hormonal »). La page anglaise garde les originales (`femme-cycle-en.webp`, `femme-thyroide-en.webp`).
+
+### Petites retouches (décembre 2026)
+
+- Accueil : titre raccourci « Homéopathe diplômée fédérale » (les villes sont dans le slogan juste au-dessus et dans le titre SEO).
+- Prendre RDV : sur mobile, les trois lieux sont repliés derrière « Voir les lieux de consultation » pour que le calendrier OneDoc arrive plus vite.
+- Diaporamas : une photo toutes les 8 secondes (au lieu de 6), pour un rendu plus calme.

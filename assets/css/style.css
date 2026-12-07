@@ -2028,3 +2028,15 @@ strong { font-weight: 700; }
 .phero.rdv-hero .lead { max-width: 62ch; margin-bottom: 0; }
 .phero .rdv-facts li { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .3); color: #fff; }
 .phero .rdv-facts svg { color: #c4eef1; }
+
+/* Prendre RDV : lieux repliables sur mobile, pour voir le calendrier plus vite */
+.rdv-more > summary { display: none; }
+@media (max-width: 760px) {
+  .rdv-more > summary { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 8px 16px; border-radius: 999px;
+    background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .35); color: #fff; font-weight: 700; font-size: .92rem; cursor: pointer; list-style: none; }
+  .rdv-more > summary::-webkit-details-marker { display: none; }
+  .rdv-more > summary::after { content: "+"; font-size: 1.1em; line-height: 1; }
+  .rdv-more[open] > summary::after { content: "–"; }
+  .rdv-more .rdv-places { margin-top: 14px; }
+  .phero.rdv-hero .lead { font-size: 1rem; }
+}
