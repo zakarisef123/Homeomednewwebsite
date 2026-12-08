@@ -48,6 +48,8 @@ LINKEDIN = "https://www.linkedin.com/in/paola-orlando-560369a1/"
 BARKLEY_LIVE = True
 # Destination du bouton « Réserver mon appel découverte gratuit » (à remplacer par le lien OneDoc dédié).
 APPEL_URL = "prendre-rdv/"
+# Émission RTS « 36,9° – Thérapie de l’insomnie : émission spéciale, un an après » (remplacer par le lien exact)
+RTS_URL = "https://www.rts.ch/play/tv/recherche?query=36.9%20th%C3%A9rapie%20insomnie"
 
 # --------------------------------------------------------------------------
 # Icônes (traits 1.8px, style "line")
@@ -92,6 +94,20 @@ _P = {
     "users": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"/>',
     "moon": '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
     "drop": '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+    "checkbox": '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    "medkit": '<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 10.5v6M9 13.5h6"/>',
+    "plus": '<path d="M12 5v14M5 12h14"/>',
+    "bed": '<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.8"/>',
+    "cloud": '<path d="M7 18a4 4 0 0 1-.6-8 5.5 5.5 0 0 1 10.7 1.5A3.3 3.3 0 0 1 17 18z"/>',
+    "alarm": '<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M4 5l3-2.5M20 5l-3-2.5"/>',
+    "trend": '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+    "pen": '<path d="M4 20h4l11-11-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+    "monitor": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    "message": '<path d="M4 5h16v11H9l-5 4z"/>',
+    "gift": '<rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9zM12 9c2-4 6-4 6-1.5S14 9 12 9z"/>',
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+    "legs": '<path d="M9 3v7l-2 11M15 3v7l2 11"/>',
+    "tv": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/><path d="M8 3l4 3 4-3"/>',
 }
 _SOLID = {
     "arrow-up": '<path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -111,6 +127,146 @@ def icon(name, cls=""):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{_P[name]}</svg>')
 
 
+# --------------------------------------------------------------------------
+# Univers visuel de chaque page de service (piste B « motif illustré »)
+# --------------------------------------------------------------------------
+# Chaque service a sa couleur et son motif dessiné. Le générateur écrit
+# assets/css/themes.css ; chaque page de service reçoit la classe body « t-<thème> ».
+#   c600 : couleur du texte (titres, liens, icônes) — contraste suffisant sur blanc
+#   c    : couleur vive (puces, numéros)      c50/c100 : fonds clairs
+#   bg   : fond du haut de page               soft : forme colorée derrière la photo
+#   motif : deux icônes répétées en fond
+THEMES = {
+    "enfant": dict(c600="#8F6200", c="#E0A526", c50="#FFF7E3", c100="#FCE7B0", bg="#FFF5DC", soft="#FDE3A0", motif=("block", "star")),
+    "femme": dict(c600="#7A2E52", c="#C9A04F", c50="#FAF3F0", c100="#EBDCC9", bg="#F6EDF0", soft="#EAD3DE", motif=("flower", "moon")),
+    "orl": dict(c600="#1F6B5A", c="#4FAE97", c50="#ECF6F2", c100="#CFEADF", bg="#E6F2EC", soft="#C5E6D9", motif=("leaf", "wind")),
+    "onco": dict(c600="#65569A", c="#9486C4", c50="#F4F1FA", c100="#E1DBF1", bg="#F2EFF8", soft="#DAD2EE", motif=("ribbon", "heart")),
+    "tdah": dict(c600="#A8513A", c="#D9866A", c50="#FCF1EC", c100="#F6DACB", bg="#FCF0EA", soft="#F5D0BF", motif=("star", "spark")),
+    "sommeil": dict(c600="#4B63A0", c="#8299CF", c50="#F0F3FB", c100="#D9E2F5", bg="#EEF2FB", soft="#D2DCF3", motif=("moon", "star")),
+    "allaitement": dict(c600="#9A5520", c="#F0A85E", c50="#FFF6EA", c100="#FBE2C4", bg="#FFF1DE", soft="#FBD9B0", motif=("drop", "heart")),
+    "autres": dict(c600="#2B7D89", c="#3FA7B4", c50="#E8F5F6", c100="#D3ECEE", bg="#EAF5F6", soft="#CDE9EC", motif=("leaf", "spark")),
+    "insomnie": dict(c600="#1B66AE", c="#4FB3C1", c50="#EEF7F9", c100="#D3EBF0", bg="#E4F2F6", soft="#C9E6EE", motif=("star", "moon")),
+}
+# Page (adresse française) → thème ; la version anglaise suit automatiquement.
+PAGE_THEMES = {
+    "accompagnement-parental/sommeil-enfant-0-3-ans/": "sommeil",
+    "accompagnement-parental/allaitement/": "allaitement",
+    "insomnie-tcc-i/": "insomnie",
+}
+# Tuiles et cartes (accueil, page pivot) : même univers que la page de destination
+CARD_THEMES = {**PAGE_THEMES, "homeopathie/#complementaires": "autres"}
+_EXTRA_MOTIFS = {
+    "star": '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
+    "block": '<rect x="4" y="4" width="7" height="7" rx="2"/><circle cx="16.5" cy="16.5" r="3.5"/><path d="M15 4l4 7h-8z"/>',
+}
+
+
+def _motif_uri(motif, color, opacity):
+    from urllib.parse import quote
+    a, b = (_EXTRA_MOTIFS.get(m) or _P[m] for m in motif)
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">'
+           f'<g fill="none" stroke="{color}" stroke-opacity="{opacity}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+           f'<g transform="translate(8 6) rotate(-12 15 15) scale(1.3)">{a}</g>'
+           f'<g transform="translate(56 54) rotate(10 12 12)">{b}</g></g></svg>')
+    return 'url("data:image/svg+xml,' + quote(svg, safe="=:/ ") + '")'
+
+
+def themes_css():
+    check = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' "
+             "stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")
+    out = ["/* Généré par build.py (THEMES) — ne pas modifier à la main. */"]
+    for k, t in THEMES.items():
+        out.append(f"""body.t-{k} main {{ --teal: {t['c']}; --teal-600: {t['c600']}; --teal-50: {t['c50']}; --teal-100: {t['c100']};
+  --t-bg: {t['bg']}; --t-soft: {t['soft']}; --t-pat: {_motif_uri(t['motif'], t['c600'], .13)}; --t-pat-light: {_motif_uri(t['motif'], '#ffffff', .07)}; }}""")
+    for k, t in THEMES.items():
+        out.append(f""".th-{k} {{ --th-c600: {t['c600']}; --th-c: {t['c']}; --th-50: {t['c50']}; --th-100: {t['c100']}; --th-bg: {t['bg']}; --th-pat: {_motif_uri(t['motif'], t['c600'], .14)}; }}""")
+    out.append(f"""
+/* Tuiles de l'accueil et cartes de la page pivot : couleur + motif du service */
+.svc-tile[class*="th-"], .parent-card[class*="th-"] {{ border-color: var(--th-100); }}
+.svc-tile[class*="th-"]:hover, a.parent-card[class*="th-"]:hover {{ border-color: var(--th-c); }}
+.svc-tile[class*="th-"] .svc-tile-body, .parent-card[class*="th-"] .pc-body {{ background-color: var(--th-bg); background-image: var(--th-pat); background-size: 84px 84px; }}
+.svc-tile[class*="th-"] .svc-tile-img, .parent-card[class*="th-"] .pc-img {{ border-bottom: 4px solid var(--th-c); }}
+.svc-tile[class*="th-"] h3 svg, .svc-tile[class*="th-"] .preview-link, .parent-card[class*="th-"] .preview-link, .parent-card[class*="th-"] .eyebrow {{ color: var(--th-c600); }}
+.svc-tile[class*="th-"] .svc-uni {{ color: var(--th-c600); }}
+.svc-tile[class*="th-"] .svc-chips a {{ background: #fff; border: 1px solid var(--th-100); }}
+.svc-tile[class*="th-"] .svc-chips a:hover {{ background: var(--th-c600); border-color: var(--th-c600); color: #fff; }}
+
+/* Haut de page : fond teinté + motif dessiné + forme colorée derrière la photo */
+body[class*="t-"] main .page-hero {{ background-color: var(--t-bg); background-image: var(--t-pat); background-size: 96px 96px; isolation: isolate; }}
+body[class*="t-"] main .page-hero::before {{ display: none; }}
+@media (max-width: 760px) {{ body[class*="t-"] main .page-hero {{ background-size: 132px 132px; }} }}
+body[class*="t-"] main .page-hero::after {{ content: ""; position: absolute; z-index: -1; right: 4%; bottom: -90px; width: min(460px, 60vw); height: min(460px, 60vw); border-radius: 42% 58% 55% 45% / 48% 42% 58% 52%; background: var(--t-soft); }}
+body[class*="t-"] main .page-hero-img.arch {{ border-radius: 28px; border: 6px solid #fff; transform: rotate(1.6deg); box-shadow: 0 18px 40px rgba(16, 50, 74, .16); }}
+body[class*="t-"] main .page-hero .eyebrow {{ color: var(--teal-600); }}
+/* Sections foncées et bandeau final : motif clair discret */
+body[class*="t-"] main .bg-ink, body[class*="t-"] main .cta-band {{ background-image: var(--t-pat-light); background-size: 96px 96px; }}
+body[class*="t-"] main .bg-ink .eyebrow, body[class*="t-"] main .bg-ink .step::before {{ color: var(--teal-100); }}
+body[class*="t-"] main .cta-band::before {{ background: radial-gradient(closest-side, color-mix(in srgb, var(--teal) 55%, transparent), transparent); }}
+/* Puces « coche » à la couleur du service */
+body[class*="t-"] main .checklist li::before {{ background-image: none; }}
+body[class*="t-"] main .checklist li::after {{ content: ""; position: absolute; left: 0; top: .2em; width: 22px; height: 22px;
+  background: var(--teal-600); -webkit-mask: url("{check}") center / 13px no-repeat; mask: url("{check}") center / 13px no-repeat; }}
+body[class*="t-"] main .bg-ink .checklist li::before {{ background-color: rgba(255, 255, 255, .12); }}
+body[class*="t-"] main .bg-ink .checklist li::after {{ background: var(--teal-100); }}
+/* Encadrés et blocs clairs teintés */
+body[class*="t-"] main .help-box, body[class*="t-"] main .card.soft, body[class*="t-"] main .sessions li {{ background-color: var(--teal-50); border-color: var(--teal-100); }}
+body[class*="t-"] main .faq details[open] summary {{ color: var(--teal-600); }}
+body[class*="t-"] main .btn-primary {{ --bg: var(--teal-600); }}
+body[class*="t-"] main .btn-primary:hover {{ --bg: var(--ink); }}
+""")
+    return "\n".join(out)
+
+
+# --------------------------------------------------------------------------
+# Décors des hauts de page « univers » (purement décoratifs, aria-hidden)
+# --------------------------------------------------------------------------
+_STAR = '<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>'
+
+
+def _night_stars(n, w, h, seed):
+    import random
+    rnd = random.Random(seed)
+    out = []
+    for _ in range(n):
+        r = 2.2 if rnd.random() < .12 else 1.1
+        out.append(f'<circle cx="{rnd.uniform(0, w):.0f}" cy="{rnd.uniform(0, h):.0f}" r="{r}" opacity="{rnd.uniform(.25, .95):.2f}"/>')
+    return "".join(out)
+
+
+def deco(key):
+    if key == "enfant":
+        return f"""<div class="deco u-dots" aria-hidden="true"></div><div class="deco u-sun" aria-hidden="true"></div>
+<svg class="deco u-squiggle" viewBox="0 0 120 60" aria-hidden="true"><path d="M10 40 Q25 10 45 35 T85 30 T115 25" fill="none" stroke="#2E9BD6" stroke-width="4" stroke-linecap="round"/></svg>
+<svg class="deco u-star1" viewBox="0 0 24 24" aria-hidden="true" fill="#EF6A4F">{_STAR}</svg>
+<svg class="deco u-star2" viewBox="0 0 24 24" aria-hidden="true" fill="#3BAA6A">{_STAR}</svg>"""
+    if key == "femme":
+        return '<div class="deco u-ring1" aria-hidden="true"></div><div class="deco u-ring2" aria-hidden="true"></div>'
+    if key == "orl":
+        return """<svg class="deco u-euca" viewBox="0 0 400 400" fill="none" stroke="#7FD1B9" stroke-width="1.4" aria-hidden="true"><path d="M380 20 C300 120 260 220 120 380"/><path d="M330 90c-50-10-80 10-90 40 45 15 80-5 90-40z"/><path d="M300 150c40-30 80-25 95 0-35 30-75 25-95 0z"/><path d="M260 200c-50-5-80 20-85 50 45 10 80-15 85-50z"/><path d="M230 260c40-30 80-25 95 0-35 30-75 25-95 0z"/><path d="M190 310c-50-5-80 20-85 50 45 10 80-15 85-50z"/></svg>
+<svg class="deco u-euca2" viewBox="0 0 400 400" fill="none" stroke="#7FD1B9" stroke-width="1.4" aria-hidden="true"><path d="M20 380 C100 280 140 180 280 20"/><path d="M70 310c50 10 80-10 90-40-45-15-80 5-90 40z"/><path d="M100 250c-40 30-80 25-95 0 35-30 75-25 95 0z"/><path d="M140 200c50 5 80-20 85-50-45-10-80 15-85 50z"/></svg>"""
+    if key == "tdah":
+        return ""
+    if key == "sommeil":
+        return f"""<svg class="deco u-mobile" viewBox="0 0 480 160" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><path d="M40 20H440"/><path d="M90 20v60M200 20v90M310 20v50M410 20v80"/><g fill="#FFE7A8" stroke="none"><g transform="translate(78 76)">{_STAR}</g><path d="M318 70a14 14 0 1 1-16 16 11 11 0 0 0 16-16z"/><g transform="translate(398 76)">{_STAR}</g></g><g fill="#fff" stroke="none"><ellipse cx="200" cy="120" rx="22" ry="12"/><ellipse cx="188" cy="113" rx="12" ry="10"/></g></svg>
+<div class="deco u-cloud c1" aria-hidden="true"></div><div class="deco u-cloud c2" aria-hidden="true"></div><div class="deco u-cloud c3" aria-hidden="true"></div><div class="deco u-cloud c4" aria-hidden="true"></div>
+<svg class="deco u-sky" viewBox="0 0 1280 400" preserveAspectRatio="xMidYMid slice" fill="#fff" aria-hidden="true">{_night_stars(40, 1280, 400, 6)}</svg>"""
+    if key == "allaitement":
+        return '<div class="deco u-blob1" aria-hidden="true"></div><div class="deco u-blob2" aria-hidden="true"></div>'
+    if key == "insomnie":
+        return f'<svg class="deco u-sky" viewBox="0 0 1280 700" preserveAspectRatio="xMidYMid slice" fill="#F2EBD9" aria-hidden="true">{_night_stars(110, 1280, 700, 8)}</svg>'
+    return ""
+
+
+def drop_crown():
+    """Couronne de gouttes autour de la photo (Allaitement)."""
+    d = '<path d="M280 4s14 15 14 26a14 14 0 0 1-28 0c0-11 14-26 14-26z"/>'
+    uses = "".join(f'<g transform="rotate({a} 280 280)" opacity="{.85 if a % 60 == 0 else .55}">{d}</g>' for a in range(0, 360, 30))
+    return f'<svg class="u-crown" viewBox="0 0 560 560" fill="#F0A85E" aria-hidden="true">{uses}</svg>'
+
+
+# --------------------------------------------------------------------------
+# Avis Google (textes d'origine)
+# --------------------------------------------------------------------------
 REVIEWS = [
     ("Nicole Klaus", "Oncologie", "onco", "il y a 1 an", "Madame Paola Orlando, homéopathe, me suit depuis plusieurs années. Au mois de février de cette année 2025, on m’a diagnostiqué un cancer du sein. Madame Orlando a dressé un protocole précis et essentiel ciblé sur mon cancer. Au fur et à mesure que j’avance dans un traitement chimiothérapeutique, elle réadapte mon protocole afin que les médicaments qu’elle me prescrit correspondent à l’état sans cesse en mouvement de mon corps physique mais aussi de mon état psychique. Sur ce parcours, Madame Orlando ne m’a jamais dissuadée de suivre le protocole allopathique classique ; au contraire, elle m’y a encouragée et continue de le faire. Aujourd’hui je tiens vraiment et de tout mon cœur à remercier Madame Orlando de son professionnalisme, de ses formidables compétences, mais aussi de sa disponibilité, de sa générosité d’écoute, de son attention profonde et sincère. Elle est passionnée par son métier."),
     ("Isabelle Blatter", "Enfant", "enfant", "il y a 10 mois", "Arrivée chez Madame Orlando tout par hasard et on dit : le hasard fait bien les choses. Je ne peux que confirmer cela. J’ai été curieuse de voir ce que l’homéopathie pourrait apporter à notre fille de 7 ans. Madame Orlando s’est montrée très à l’écoute, toujours disponible et très professionnelle. On connaît tous l’arnica ;-), mais l’homéopathie est bien plus complexe que cela, surtout personnalisée pour chacun d’entre nous et EFFICACE ! Enfin, une adresse que je vais précieusement garder. Merci Madame Orlando d’être d’une bienveillance rare et de vos conseils !"),
@@ -254,7 +410,7 @@ def disclaimer(kind="homeo"):
     text = {
         "homeo": "L’homéopathie est une médecine complémentaire. Elle ne remplace en aucun cas les traitements médicaux prescrits, ni la consultation d’un médecin ou d’un spécialiste. En cas de doute ou d’urgence, veuillez contacter votre professionnel de santé.",
         "parent": "Cet accompagnement est éducatif et destiné aux parents. Il ne pose aucun diagnostic, ne relève pas de la psychothérapie et ne remplace pas le suivi par votre pédiatre, votre sage-femme, un pédopsychiatre ou un psychologue. En cas de doute ou d’urgence, contactez votre professionnel de santé.",
-        "insomnie": "La TCC de l’insomnie ne remplace pas une évaluation médicale. Toute modification d’un traitement se décide avec votre médecin. En cas de doute ou d’urgence, contactez votre professionnel de santé.",
+        "insomnie": "La TCC-I ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. Toute modification d’un traitement se décide avec lui. En cas de doute ou d’urgence, contactez votre médecin.",
     }[kind]
     return f"""<div class="disclaimer">{icon("info")}<div><strong>Informations importantes.</strong> {text}</div></div>"""
 
@@ -646,9 +802,9 @@ def header(root, nav, path=""):
           <ul class="submenu">
             <li><a href="{root}cabinet-pully/">Pully – Lausanne<span>Place Neuve 1 · lun, mar, mer, ven</span></a></li>
             <li><a href="{root}cabinet-fribourg/">Fribourg<span>Centre ITS · tous les jeudis</span></a></li>
-            <li><a href="{root}faq/">Questions fréquentes<span>Consultations, remboursements, langues</span></a></li>
           </ul>
         </li>
+        <li><a href="{root}faq/"{cur("faq")}>FAQ</a></li>
         <li><a href="{root}blog/"{cur("blog")}>Blog</a></li>
       </ul>
       <div class="mobile-nav-cta">
@@ -668,7 +824,8 @@ def header(root, nav, path=""):
 DISCLAIMERS = {
     "homeo": "l’homéopathie est une médecine complémentaire. Elle ne remplace en aucun cas les traitements médicaux prescrits, ni la consultation d’un médecin ou d’un spécialiste. En cas de doute ou d’urgence, veuillez contacter votre professionnel de santé.",
     "parent": "le coaching parental est un accompagnement éducatif destiné aux parents. Il ne pose aucun diagnostic, ne relève pas de la psychothérapie et ne remplace pas le suivi par votre pédiatre, un pédopsychiatre ou un psychologue.",
-    "insomnie": "la TCC de l’insomnie ne remplace pas une évaluation médicale. Toute modification d’un traitement se décide avec votre médecin ; en cas de suspicion de trouble médical du sommeil (apnée, par exemple), consultez-le.",
+    "insomnie": "la TCC-I ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. En cas de doute ou d’urgence, contactez votre médecin.",
+    "all": "l’homéopathie est une médecine complémentaire&nbsp;: elle ne remplace pas les traitements médicaux prescrits. Le coaching parental est un accompagnement éducatif destiné aux parents&nbsp;; il ne pose pas de diagnostic. La TCC-i est un accompagnement structuré de l’insomnie&nbsp;; elle ne remplace pas un avis médical. En cas de doute ou d’urgence, contactez votre médecin ou votre pédiatre.",
 }
 FOOTER_INTRO = {
     "homeo": "Paola Orlando, homéopathe diplômée fédérale. Homéopathie classique pour enfants, femmes et adultes à Pully/Lausanne et Fribourg.",
@@ -686,12 +843,10 @@ def footer(root, nav=""):
         <h2 class="footer-h">Homéopathie</h2>
         <ul>{homeo}<li><a href="{root}homeopathie/">Toutes les spécialités</a></li></ul>
       </div>"""
-    if uni in ("parent", "insomnie"):
+    if uni in ("parent", "insomnie", "homeo"):
         disc = DISCLAIMERS[uni]
-    elif uni == "homeo":
-        disc = DISCLAIMERS["homeo"]
     else:
-        disc = DISCLAIMERS["homeo"] + " " + DISCLAIMERS["parent"][0].upper() + DISCLAIMERS["parent"][1:]
+        disc = DISCLAIMERS["all"]
     mobile_cta = (f'<a class="btn btn-primary" href="{root}{APPEL_URL}">{icon("phone")}Appel découverte</a>'
                   if uni == "parent" else rdv_btn(root, "Prendre RDV"))
     return f"""<footer class="site-footer">
@@ -858,7 +1013,8 @@ def page(meta, body):
                       f'\n<link rel="alternate" hreflang="x-default" href="{SITE_URL}{fr_path}">')
     body = expand(conditionals(body), root)
     uni = NAV_UNIVERSE.get(meta.get("nav", ""))
-    body_cls = f"u-{uni}" if uni else ""
+    theme = PAGE_THEMES.get(fr_path)
+    body_cls = " ".join(c for c in (f"u-{uni}" if uni else "", f"t-{theme}" if theme else "") if c)
     out = f"""<!doctype html>
 <html lang="{'en' if lang == 'en' else 'fr-CH'}">
 <head>
@@ -881,6 +1037,8 @@ def page(meta, body):
 <link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png">
 <link rel="preload" href="{root}assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/css/style.css">
+<link rel="stylesheet" href="{root}assets/css/themes.css">
+<link rel="stylesheet" href="{root}assets/css/univers.css">
 {schema}{faq_schema}
 </head>
 <body{f' class="{body_cls}"' if body_cls else ''}>
@@ -1045,6 +1203,8 @@ def expand(body, root):
         if key.startswith("rdv:"):
             label, _, cls = key[4:].partition("|")  # {{rdv:Libellé}} ou {{rdv:Libellé|classes}}
             return rdv_btn(root, label, cls or "btn btn-primary")
+        if key == "rdv-light":
+            return rdv_btn(root, "Prendre rendez-vous", "btn btn-light btn-lg")
         if key == "rdv-teal":
             return rdv_btn(root, cls="btn btn-teal")
         if key == "cta":
@@ -1064,6 +1224,15 @@ def expand(body, root):
             return appel_btn(root)
         if key == "appel-light":
             return appel_btn(root, "btn btn-light btn-lg")
+        if key.startswith("deco:"):
+            return deco(key[5:])
+        if key == "drop-crown":
+            return drop_crown()
+        if key == "signature" or key.startswith("signature:"):
+            role = key.split(":", 1)[1] if ":" in key else ""
+            name = "Paola Orlando" + (f" · {role}" if role else "")
+            return (f'<div class="signature"><span class="sig" aria-hidden="true">Paola Orlando</span>'
+                    f'<span class="sig-name">{name}</span></div>')
         if key == "universes":
             return universe_cards(root)
         if key == "parent-cards":
@@ -1091,7 +1260,7 @@ def expand(body, root):
         consts = {"phone": PHONE, "phone-link": PHONE_LINK, "email": EMAIL, "whatsapp": WHATSAPP,
                   "onedoc": ONEDOC, "map-pully": MAP_PULLY, "map-fribourg": MAP_FRIBOURG,
                   "gmaps-pully": GMAPS_PULLY, "gmaps-fribourg": GMAPS_FRIBOURG,
-                  "google-reviews": GOOGLE_REVIEWS}
+                  "google-reviews": GOOGLE_REVIEWS, "rts-url": RTS_URL}
         if key in consts:
             return consts[key]
         raise KeyError(f"Gabarit inconnu : {{{{{key}}}}}")
@@ -1118,6 +1287,7 @@ REDIRECTS = {
     **{"mes-specialites/" + o: n for o, n in _HOMEO_MOVES.items()},
     "tcc-sommeil/": "insomnie-tcc-i/",
     "bebe-allaitement-sommeil/": "accompagnement-parental/",
+    "cancer-et-homeopathie/": "soin-de-support-en-oncologie-histoire-personnelle/",
     # Version anglaise
     "en/specialties/": "en/homeopathy/",
     "en/children-and-teens/": "en/homeopathy/children-and-teens/",
@@ -1170,6 +1340,9 @@ def main():
         "".join(f"/{o} /{n} 301!\n/{o.rstrip('/')} /{n} 301!\n" for o, n in REDIRECTS.items()), encoding="utf-8")
     print(f"✓ {len(REDIRECTS)} redirections")
 
+
+    (ROOT / "assets" / "css" / "themes.css").write_text(themes_css() + "\n", encoding="utf-8")
+    print(f"✓ assets/css/themes.css ({len(THEMES)} univers de service)")
 
     today = date.today().isoformat()
     def alt(p):

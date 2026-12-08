@@ -91,6 +91,10 @@ Direction **A · Clinique** retenue parmi les trois maquettes du dossier `propos
 
 ### Prise de rendez-vous : uniquement OneDoc
 
+### Programme Barkley® (page TDAH) : publiée
+
+`BARKLEY_LIVE = True` en haut de `build.py` (mettre `False` pour la cacher à nouveau). Tant que la formation n’est pas terminée, la page
+
 - Tous les boutons « Prendre rendez-vous » mènent à `/prendre-rdv/`, qui affiche directement le calendrier OneDoc (`ONEDOC` dans `build.py`).
 - Plus de formulaire : l'ancien tunnel « Rendez-vous express » est supprimé. Les marqueurs `{{funnel…}}` encore présents
   dans les pages affichent désormais le bandeau d'appel à l'action (`cta_band`).
@@ -120,6 +124,15 @@ Dans les pages : `{{slides:clé}}` pour un en-tête pleine largeur, `{{slides-in
 
 - Textes définitifs Sommeil 0–3 ans et Allaitement (textes actuels repris de l’ancienne page, sans homéopathie).
 - Landing pages publicitaires `/lp/…` (noindex, sans menu).
+
+## Maquettes de la cliente (décembre 2026)
+
+- **Accueil** et **Insomnie – TCC-I** refaits d’après ses maquettes (structure, textes, photos), en gardant les textes existants du site (premier rendez-vous, questions, blog, avis, logos, contact).
+- Tout le site est en **version claire** (y compris le pied de page) ; « Accompagnement parental » devient **« Coaching parental »** (les adresses restent les mêmes), appel découverte de **15 min**, TDAH : enfants de **6 à 12 ans**.
+- **Écriture manuscrite et signature** sur les textes où Paola parle (`.handwritten`, `.hand-quote`, gabarit `{{signature}}` ou `{{signature:Rôle}}`) ; polices Caveat et Mrs Saint Delafield auto-hébergées (licence OFL).
+- Lien de l’émission RTS : `RTS_URL` dans `build.py` (à remplacer par le lien exact de l’émission).
+- L’ancienne adresse `/cancer-et-homeopathie/` redirige vers l’article « mon papa, mon héros ».
+- Maquettes encore à recevoir : à propos, tarifs & remboursements, TDAH/TOP.
 
 ### Programme Barkley : aligné sur les infographies de Paola
 
