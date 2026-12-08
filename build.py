@@ -356,18 +356,15 @@ def hours_list():
 
 def cta_band(root, title="Et si on commençait&nbsp;?",
              text="La première consultation permet de poser les bases d’un suivi structuré et individualisé. Je vous reçois à Pully/Lausanne et tous les jeudis à Fribourg."):
-    return f"""<section class="section tight">
-  <div class="container">
-    <div class="cta-band reveal">
-      <div>
-        <h2>{title}</h2>
-        <p>{text}</p>
-      </div>
-      <div class="btn-row">
-        {rdv_btn(root, "Prendre rendez-vous", "btn btn-light")}
-        <a class="btn btn-outline-light" href="{PHONE_LINK}">{icon("phone")}{PHONE}</a>
-      </div>
+    # Même bandeau que « Faisons connaissance » en bas de l'accueil.
+    return f"""<section class="meetband">
+  <div class="container narrow center">
+    <h2>{title}</h2>
+    <p>{text}</p>
+    <div class="btn-row center">
+      {rdv_btn(root, "Prendre rendez-vous", "btn btn-light btn-lg")}
     </div>
+    <p class="meetband-contact"><a href="{PHONE_LINK}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
   </div>
 </section>"""
 
