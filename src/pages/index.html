@@ -1,56 +1,144 @@
-<!--meta {"title": "Homéopathe à Pully/Lausanne & Fribourg – HOMEOMED, Paola Orlando", "description": "Paola Orlando à Pully/Lausanne et Fribourg : homéopathie classique (enfant, femme, ORL, allergies, peau, oncologie), accompagnement parental et TCC de l’insomnie.", "path": "", "nav": "home", "schema": true} -->
-<!-- 1. Héro avec portrait de Paola -->
-<section class="hero-full hero-home">
-  <img class="hero-bg" src="{{root}}assets/img/hero-granules.webp" alt="" width="1800" height="1200" fetchpriority="high">
+<!--meta {"title": "Homéopathe à Pully/Lausanne & Fribourg – HOMEOMED, Paola Orlando", "description": "Paola Orlando à Pully/Lausanne et Fribourg : homéopathe diplômée fédérale, coach parentale (TDAH, méthode Barkley®) et thérapeute TCC-i de l’insomnie. Au cabinet ou en visio.", "path": "", "nav": "home", "schema": true, "image": "paola-hero.webp"} -->
+<!-- Accueil — structure de la maquette de la cliente (déc. 2026), textes du site conservés plus bas. -->
+
+<!-- 1. Héro : présentation + portrait, puis les trois portes d'entrée -->
+<section class="hhero">
   <div class="container">
-    <div class="hero-content">
-      <span class="eyebrow">Homéopathe diplômée fédérale · Pully/Lausanne & Fribourg</span>
-      <h1 class="balance">Retrouver équilibre et stabilité grâce à <em>l’homéopathie</em></h1>
-      <p class="lead">Une homéopathie classique, précise et structurée pour l’enfant, la femme et l’adulte — toujours en complément de votre suivi médical.</p>
-      <div class="btn-row">{{rdv}}<a class="btn btn-outline-light" href="#services">Voir mes services</a></div>
+    <div class="hhero-grid">
+      <div class="hhero-card reveal">
+        <span class="eyebrow">Homéopathie, coaching parental &amp; TCC-i · Pully/Lausanne et Fribourg</span>
+        <h1 class="balance">Je vous accompagne, vous et votre famille, <em>avec écoute et méthode</em></h1>
+        <p class="lead">Homéopathe diplômée fédérale, coach parentale et thérapeute certifiée TCC-i, je vous reçois à Pully/Lausanne, à Fribourg ou en visio.</p>
+        <div class="btn-row">{{rdv:Prendre rendez-vous}}<a class="link-arrow" href="#aider">Mes accompagnements</a></div>
+      </div>
+      <div class="hhero-portrait">
+        <img src="{{root}}assets/img/paola-hero.webp" alt="Paola Orlando, homéopathe, coach parentale et thérapeute TCC-i" width="900" height="919" fetchpriority="high">
+      </div>
+    </div>
+    <div class="entry-cards">
+      <a class="entry e-homeo" href="{{root}}homeopathie/"><span class="entry-kicker">Homéopathie classique</span><span class="entry-text">Enfants · Femme &amp; hormonal · Allergies/ORL/Peau · Soins de support en oncologie</span></a>
+      <a class="entry e-coach" href="{{root}}accompagnement-parental/tdah-methode-barkley/"><span class="entry-kicker">Coaching parental</span><span class="entry-text">Enfant TDAH et/ou TOP · méthode Barkley®</span></a>
+      <a class="entry e-ins" href="{{root}}insomnie-tcc-i/"><span class="entry-kicker">Insomnie – TCC-i</span><span class="entry-text">Adultes · Insomnie chronique · Réapprendre à bien dormir</span></a>
+    </div>
+    <ul class="trustline">
+      <li>Homéopathe diplômée fédérale · Coach parentale · Thérapeute certifiée TCC-i</li>
+      <li><span class="stars">★★★★★</span> <strong>4,9/5</strong> · 17 avis Google</li>
+      <li>Homéopathie remboursée&nbsp;: <strong>ASCA · RME · Visana</strong></li>
+      <li>FR · IT · EN</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2. Comment je peux vous aider ? -->
+<section class="section" id="aider">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow center">Mes accompagnements</span>
+      <h2>Comment je peux vous aider&nbsp;?</h2>
+      <p>Trois accompagnements distincts, une même exigence&nbsp;: prendre le temps de comprendre votre situation et avancer avec vous, étape par étape.</p>
+    </div>
+    <div class="help-cards">
+      <article class="hc hc-homeo reveal">
+        <div class="hc-img"><img src="{{root}}assets/img/hero-granules.webp" alt="Granules homéopathiques et fleurs blanches – homéopathie classique" loading="lazy"></div>
+        <div class="hc-body">
+          <span class="hc-kicker">Homéopathie classique</span>
+          <h3>Pour les troubles qui reviennent, encore et encore</h3>
+          <p>Une approche individualisée, du nourrisson à l’adulte.</p>
+          <ul class="checklist">
+            <li><a href="{{root}}homeopathie/enfant-et-adolescent/"><strong>Enfant &amp; adolescent</strong></a>, dès la naissance</li>
+            <li><a href="{{root}}homeopathie/equilibre-feminin-et-hormonal/"><strong>Équilibre féminin &amp; hormonal</strong></a></li>
+            <li><a href="{{root}}homeopathie/orl-allergies-peau/"><strong>ORL, allergies, peau</strong></a></li>
+            <li><a href="{{root}}homeopathie/soins-support-oncologie/"><strong>Soins de support en oncologie</strong></a></li>
+          </ul>
+          <a class="btn hc-btn" href="{{root}}homeopathie/">Découvrir l’homéopathie</a>
+        </div>
+      </article>
+      <article class="hc hc-coach reveal d1">
+        <div class="hc-img"><img src="{{root}}assets/img/famille-jeu.webp" alt="Parents qui jouent et rient avec leur fille à la maison – coaching parental" loading="lazy"></div>
+        <div class="hc-body">
+          <span class="hc-kicker">Coaching parental</span>
+          <h3>Enfant TDAH et/ou TOP&nbsp;: des outils concrets pour les parents</h3>
+          <p>Pour les parents d’enfants de 6 à 12 ans, selon la méthode Barkley®.</p>
+          <ul class="checklist">
+            <li><strong>Méthode Barkley®</strong>&nbsp;: un parcours en 10 séances, pas à pas</li>
+            <li><strong>Des outils concrets</strong> à appliquer à la maison</li>
+            <li><strong>Réservé aux parents</strong>, au cabinet ou en visio</li>
+            <li><strong>Appel découverte gratuit</strong> de 15 minutes</li>
+          </ul>
+          <a class="btn hc-btn" href="{{root}}accompagnement-parental/">Découvrir le coaching parental</a>
+        </div>
+      </article>
+      <article class="hc hc-ins reveal d2">
+        <div class="hc-img"><img src="{{root}}assets/img/insomnie-reveil.webp" alt="Femme qui s’étire au réveil dans un lit blanc – insomnie, TCC-i" loading="lazy"></div>
+        <div class="hc-body">
+          <span class="hc-kicker">Insomnie – TCC-i</span>
+          <h3>Retrouver un sommeil réparateur, durablement</h3>
+          <p>Pour les adultes qui souffrent d’insomnie chronique, une méthode structurée pour réapprendre à bien dormir.</p>
+          <ul class="checklist">
+            <li><strong>L’approche de référence</strong>, recommandée en première intention contre l’insomnie chronique</li>
+            <li><strong>Un programme structuré</strong>, en quelques séances</li>
+            <li><strong>Agenda du sommeil</strong> et techniques concrètes à appliquer chez soi</li>
+            <li><strong>Au cabinet ou en visio</strong>, à Pully/Lausanne et Fribourg</li>
+          </ul>
+          <a class="btn hc-btn" href="{{root}}insomnie-tcc-i/">Découvrir la TCC-i</a>
+        </div>
+      </article>
+    </div>
+
+    <aside class="urgence reveal" aria-labelledby="urgence-title">
+      <span class="urgence-icon">{{icon:medkit}}</span>
+      <div>
+        <h3 id="urgence-title">Urgences homéopathiques</h3>
+        <p class="urgence-list">Fièvre, otite, grippe, refroidissement, maux de gorge, sinusite, toux, poussée dentaire, cystite…</p>
+        <p>Besoin d’une consultation homéopathique rapide pour vous ou votre enfant&nbsp;?</p>
+        <p class="small">Ces consultations ne remplacent pas votre médecin de famille ou votre pédiatre. En cas d’urgence vitale, appelez le 144.</p>
+      </div>
+      <a class="btn urgence-btn" href="{{phone-link}}">{{icon:phone}}Appeler le cabinet</a>
+    </aside>
+  </div>
+</section>
+
+<!-- 3. Me connaître (écriture manuscrite + signature) -->
+<section class="section bg-soft meet">
+  <div class="container split">
+    <div class="meet-photo reveal">
+      <img src="{{root}}assets/img/paola-cabinet.webp" alt="Paola Orlando dans son cabinet, devant ses diplômes" width="1100" height="1464" loading="lazy">
+    </div>
+    <div class="reveal d1">
+      <span class="eyebrow">Me connaître</span>
+      <h2 class="balance">Bonjour, je m’appelle <em>Paola Orlando</em></h2>
+      <div class="handwritten">
+        <p><strong>Homéopathe diplômée fédérale</strong>, j’accompagne des enfants, des femmes et des adultes touchés par des troubles chroniques ou récurrents, à Pully/Lausanne et à Fribourg.</p>
+        <p>Au cabinet, je reçois aussi de nombreuses familles d’enfants avec un TDAH ou des difficultés de comportement. C’est pourquoi je me suis formée au <strong>coaching parental selon la méthode Barkley®</strong>, pour donner aux parents des outils concrets au quotidien.</p>
+        <p>Je propose aussi un programme de <strong>TCC-i (thérapie cognitivo-comportementale de l’insomnie)</strong>, pour aider les adultes à retrouver un sommeil réparateur.</p>
+      </div>
+      <p class="hand-quote">«&nbsp;Chaque personne, chaque famille est unique&nbsp;: je prends le temps de vous écouter avant de vous proposer un chemin.&nbsp;»</p>
+      {{signature}}
+      <div class="btn-row mt-2"><a class="btn btn-ghost" href="{{root}}qui-suis-je/">En savoir plus sur moi</a></div>
     </div>
   </div>
-  <div class="hello-card">
-    <img src="{{root}}assets/img/paola-portrait.webp" alt="Paola Orlando, homéopathe" width="1100" height="1465">
-    <div>
-      <strong>Bonjour, je suis Paola</strong>
-      <span>Homéopathe diplômée fédérale, formée en oncologie de support (Gustave Roussy) et en micronutrition.</span>
-      <a href="{{root}}qui-suis-je/">Mon parcours →</a>
+</section>
+
+<!-- 4. Mon approche -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow center">Ma façon de travailler</span>
+      <h2>Mon approche</h2>
+    </div>
+    <div class="approach">
+      <div class="ap reveal"><span class="ap-icon">{{icon:heart}}</span><h3>L’écoute</h3><p>Avant tout, je prends le temps de comprendre votre histoire et celle de votre famille, sans jugement.</p></div>
+      <div class="ap reveal d1"><span class="ap-icon">{{icon:checkbox}}</span><h3>La méthode</h3><p>Ensuite, nous avançons avec un suivi structuré, des objectifs clairs et des points réguliers sur vos progrès.</p></div>
+      <div class="ap reveal d2"><span class="ap-icon">{{icon:pin}}</span><h3>La proximité</h3><p>Enfin, je vous reçois à Pully/Lausanne, à Fribourg ou en visio, en français, en italien ou en anglais.</p></div>
     </div>
   </div>
 </section>
 
-<!-- 1b. Trois univers : le visiteur choisit le sien dès le premier écran -->
-<section class="uni-section" aria-label="Choisissez votre accompagnement">
-  <div class="container wide">
-    {{universes}}
-  </div>
-</section>
-
-<!-- 2. Bandeau de chiffres clés -->
-<section class="stats-strip">
-  <div class="container wide">
-    <div class="stat"><b>4.9<small>/5</small></b><span><span class="stars">★★★★★</span> 17 avis Google</span></div>
-    <div class="stat"><b>Dipl. féd.</b><span>Homéopathe diplômée fédérale</span></div>
-    <div class="stat"><b>2</b><span>cabinets · Pully & Fribourg</span></div>
-    <div class="stat"><b>Remboursé</b><span>ASCA · RME · Visana · EGK</span></div>
-    <div class="stat"><b>FR · EN · IT</b><span>langues de consultation</span></div>
-  </div>
-</section>
-
-<section class="section tight" style="padding-top:28px" id="services" aria-label="Mes services">
-  <div class="container wide">
-    {{svc-filter}}
-    {{svc-tiles}}
-    <p class="pf-empty small muted center" hidden>Aucun service pour ce profil.</p>
-  </div>
-</section>
-
-<!-- 3. Premier rendez-vous + choix du cabinet -->
-<section class="section" id="premier-rdv">
+<!-- 5. Premier rendez-vous (textes du site actuel) -->
+<section class="section bg-white" id="premier-rdv">
   <div class="container split top">
     <div>
-      <span class="eyebrow">Votre premier rendez-vous</span>
+      <span class="eyebrow">Votre premier rendez-vous en homéopathie</span>
       <h2 class="balance">Comment ça se passe&nbsp;?</h2>
       <div class="steps" style="grid-template-columns:1fr;gap:26px;margin-top:24px">
         <div class="step"><h3>Je réserve en ligne</h3><p>Sur OneDoc, 24h/24, ou par téléphone. Je choisis Pully ou Fribourg, au cabinet ou en visio.</p></div>
@@ -62,10 +150,10 @@
   </div>
 </section>
 
-<!-- 4. Avis (défilent 3 par 3, filtres par thème) -->
+<!-- 6. Avis Google -->
 {{reviews}}
 
-<!-- 5. Mini-FAQ -->
+<!-- 7. Mini-FAQ (textes du site actuel) -->
 <section class="section bg-white" id="questions">
   <div class="container split top">
     <div><span class="eyebrow">Vos questions</span><h2 class="balance">Les 4 questions qu’on me pose le plus</h2><p class="muted">Pour lever les doutes avant le premier rendez-vous.</p><a class="btn btn-ghost mt-1" href="{{root}}faq/">Toutes les questions</a></div>
@@ -78,7 +166,7 @@
   </div>
 </section>
 
-<!-- 6. Derniers articles du blog -->
+<!-- 8. Derniers articles du blog -->
 <section class="section">
   <div class="container">
     <div class="reviews-head"><div><span class="eyebrow">Blog Homeo’Conseils</span><h2 class="mb-0">Derniers articles</h2></div><a class="btn btn-ghost" href="{{root}}blog/">Tous les articles</a></div>
@@ -89,7 +177,7 @@
   </div>
 </section>
 
-<!-- 7. Bandeau assurances & affiliations -->
+<!-- 9. Assurances & affiliations -->
 <section class="section tight bg-white">
   <div class="container">
     <p class="center small muted mb-2">Reconnue par les assurances complémentaires · Membre & formée auprès de</p>
@@ -99,6 +187,14 @@
   </div>
 </section>
 
-{{cta}}
+<!-- 10. Faisons connaissance -->
+<section class="meetband">
+  <div class="container narrow center">
+    <h2>Faisons connaissance</h2>
+    <p>Pour prendre rendez-vous ou pour toute question, je vous réponds personnellement.</p>
+    <div class="btn-row center">{{rdv-light}}</div>
+    <p class="meetband-contact"><a href="{{phone-link}}">{{phone}}</a> · <a href="mailto:{{email}}">{{email}}</a></p>
+  </div>
+</section>
 
 {{contact}}

@@ -93,9 +93,9 @@ Chaque page de service a sa propre identité (haut de page, formes, typographie,
 - Hauts de page : section `uhero` dans chaque page (`src/pages/…`, `src/pages-en/…`) ; décors dessinés via `{{deco:<univers>}}` (fonction `deco()` dans `build.py`).
 - Styles : `assets/css/univers.css` (à la main) ; couleurs des tuiles de l'accueil : `THEMES` dans `build.py` → `assets/css/themes.css` (généré).
 
-### Programme Barkley® (page TDAH) : prête, pas encore publiée
+### Programme Barkley® (page TDAH) : publiée
 
-`BARKLEY_LIVE = False` en haut de `build.py`. Tant que la formation n’est pas terminée, la page
+`BARKLEY_LIVE = True` en haut de `build.py` (mettre `False` pour la cacher à nouveau). Tant que la formation n’est pas terminée, la page
 `/accompagnement-parental/tdah-methode-barkley/` existe mais est en **noindex**, hors sitemap et hors menu ; la page pivot affiche « Bientôt ».
 
 Une fois la formation terminée : mettre `BARKLEY_LIVE = True`, compléter l’âge / le rythme / le contenu des séances si besoin, puis `python3 build.py`.
@@ -118,3 +118,12 @@ Copies provisoires d’images existantes, à écraser par les photos définitive
 
 - Textes définitifs Sommeil 0–3 ans et Allaitement (textes actuels repris de l’ancienne page, sans homéopathie).
 - Landing pages publicitaires `/lp/…` (noindex, sans menu).
+
+## Maquettes de la cliente (décembre 2026)
+
+- **Accueil** et **Insomnie – TCC-I** refaits d’après ses maquettes (structure, textes, photos), en gardant les textes existants du site (premier rendez-vous, questions, blog, avis, logos, contact).
+- Tout le site est en **version claire** (y compris le pied de page) ; « Accompagnement parental » devient **« Coaching parental »** (les adresses restent les mêmes), appel découverte de **15 min**, TDAH : enfants de **6 à 12 ans**.
+- **Écriture manuscrite et signature** sur les textes où Paola parle (`.handwritten`, `.hand-quote`, gabarit `{{signature}}` ou `{{signature:Rôle}}`) ; polices Caveat et Mrs Saint Delafield auto-hébergées (licence OFL).
+- Lien de l’émission RTS : `RTS_URL` dans `build.py` (à remplacer par le lien exact de l’émission).
+- L’ancienne adresse `/cancer-et-homeopathie/` redirige vers l’article « mon papa, mon héros ».
+- Maquettes encore à recevoir : à propos, tarifs & remboursements, TDAH/TOP.

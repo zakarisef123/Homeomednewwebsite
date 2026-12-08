@@ -45,9 +45,11 @@ LINKEDIN = "https://www.linkedin.com/in/paola-orlando-560369a1/"
 # Programme Barkley® : passer à True une fois la formation ASPEDAH terminée.
 # → la page TDAH est alors indexée, ajoutée au menu, au pied de page, aux tarifs, et
 #   l'ancienne page /accompagnement-tdah/ est redirigée vers elle.
-BARKLEY_LIVE = False
+BARKLEY_LIVE = True
 # Destination du bouton « Réserver mon appel découverte gratuit » (à remplacer par le lien OneDoc dédié).
 APPEL_URL = "prendre-rdv/"
+# Émission RTS « 36,9° – Thérapie de l’insomnie : émission spéciale, un an après » (remplacer par le lien exact)
+RTS_URL = "https://www.rts.ch/play/tv/recherche?query=36.9%20th%C3%A9rapie%20insomnie"
 
 # --------------------------------------------------------------------------
 # Icônes (traits 1.8px, style "line")
@@ -92,6 +94,20 @@ _P = {
     "users": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"/>',
     "moon": '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
     "drop": '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+    "checkbox": '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    "medkit": '<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 10.5v6M9 13.5h6"/>',
+    "plus": '<path d="M12 5v14M5 12h14"/>',
+    "bed": '<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.8"/>',
+    "cloud": '<path d="M7 18a4 4 0 0 1-.6-8 5.5 5.5 0 0 1 10.7 1.5A3.3 3.3 0 0 1 17 18z"/>',
+    "alarm": '<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M4 5l3-2.5M20 5l-3-2.5"/>',
+    "trend": '<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+    "pen": '<path d="M4 20h4l11-11-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+    "monitor": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+    "message": '<path d="M4 5h16v11H9l-5 4z"/>',
+    "gift": '<rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-2-4-6-4-6-1.5S10 9 12 9zM12 9c2-4 6-4 6-1.5S14 9 12 9z"/>',
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
+    "legs": '<path d="M9 3v7l-2 11M15 3v7l2 11"/>',
+    "tv": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/><path d="M8 3l4 3 4-3"/>',
 }
 _SOLID = {
     "whatsapp": '<path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/>',
@@ -128,7 +144,7 @@ THEMES = {
     "sommeil": dict(c600="#4B63A0", c="#8299CF", c50="#F0F3FB", c100="#D9E2F5", bg="#EEF2FB", soft="#D2DCF3", motif=("moon", "star")),
     "allaitement": dict(c600="#9A5520", c="#F0A85E", c50="#FFF6EA", c100="#FBE2C4", bg="#FFF1DE", soft="#FBD9B0", motif=("drop", "heart")),
     "autres": dict(c600="#2B7D89", c="#3FA7B4", c50="#E8F5F6", c100="#D3ECEE", bg="#EAF5F6", soft="#CDE9EC", motif=("leaf", "spark")),
-    "insomnie": dict(c600="#2A3466", c="#C9A956", c50="#EFF1F9", c100="#D7DCF0", bg="#ECEFF8", soft="#CCD4EE", motif=("star", "moon")),
+    "insomnie": dict(c600="#1B66AE", c="#4FB3C1", c50="#EEF7F9", c100="#D3EBF0", bg="#E4F2F6", soft="#C9E6EE", motif=("star", "moon")),
 }
 # Page (adresse française) → thème ; la version anglaise suit automatiquement.
 PAGE_THEMES = {
@@ -398,7 +414,7 @@ def disclaimer(kind="homeo"):
     text = {
         "homeo": "L’homéopathie est une médecine complémentaire. Elle ne remplace en aucun cas les traitements médicaux prescrits, ni la consultation d’un médecin ou d’un spécialiste. En cas de doute ou d’urgence, veuillez contacter votre professionnel de santé.",
         "parent": "Cet accompagnement est éducatif et destiné aux parents. Il ne pose aucun diagnostic, ne relève pas de la psychothérapie et ne remplace pas le suivi par votre pédiatre, votre sage-femme, un pédopsychiatre ou un psychologue. En cas de doute ou d’urgence, contactez votre professionnel de santé.",
-        "insomnie": "La TCC de l’insomnie ne remplace pas une évaluation médicale. Toute modification d’un traitement se décide avec votre médecin. En cas de doute ou d’urgence, contactez votre professionnel de santé.",
+        "insomnie": "La TCC-I ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. Toute modification d’un traitement se décide avec lui. En cas de doute ou d’urgence, contactez votre médecin.",
     }[kind]
     return f"""<div class="disclaimer">{icon("info")}<div><strong>Informations importantes.</strong> {text}</div></div>"""
 
@@ -406,7 +422,7 @@ def disclaimer(kind="homeo"):
 # --------------------------------------------------------------------------
 # Trois univers sous une marque ombrelle (HOMEOMED · Paola Orlando)
 # --------------------------------------------------------------------------
-# Chaque univers parle à son public : le visiteur « accompagnement parental » ne doit
+# Chaque univers parle à son public : le visiteur « coaching parental » ne doit
 # jamais avoir l'impression d'être sur un site d'homéopathie, et inversement.
 UNIVERSES = {
     "homeo": dict(label="Homéopathie", path="homeopathie/", icon="leaf", img="hero-granules.webp", pos="50% 50%",
@@ -414,11 +430,11 @@ UNIVERSES = {
                   desc="Une homéopathie classique, précise et structurée pour l’enfant, la femme et l’adulte, en complément de votre suivi médical.",
                   card="Enfant, femme, ORL, allergies, peau, soins de support en oncologie.",
                   cta="Découvrir l’homéopathie"),
-    "parent": dict(label="Accompagnement parental", path="accompagnement-parental/", icon="users", img="parental-hero.webp", pos="50% 40%",
+    "parent": dict(label="Coaching parental", path="accompagnement-parental/", icon="users", img="parental-hero.webp", pos="50% 40%",
                    tagline="Pour les parents",
                    desc="Des outils concrets pour apaiser le quotidien avec votre enfant&nbsp;: TDAH et opposition, sommeil du tout-petit, allaitement.",
                    card="Des outils concrets pour apaiser le quotidien avec votre enfant.",
-                   cta="Découvrir l’accompagnement parental"),
+                   cta="Découvrir le coaching parental"),
     "insomnie": dict(label="Insomnie – TCC-i", path="insomnie-tcc-i/", icon="moon", img="onco-apres.webp", pos="50% 30%",
                      tagline="Thérapie comportementale et cognitive de l’insomnie",
                      desc="Une méthode brève et structurée, reconnue comme approche de référence de l’insomnie chronique.",
@@ -565,7 +581,7 @@ def universe_cards(root):
 
 
 def parent_cards(root):
-    """Page pivot « Accompagnement parental » : une carte par sous-page."""
+    """Page pivot « Coaching parental » : une carte par sous-page."""
     out = []
     for i, s in enumerate(s for s in _ALL_SERVICES if s["uni"] == "parent"):
         live = not s.get("draft") or BARKLEY_LIVE
@@ -676,7 +692,7 @@ def svc_profiles(root):
             if l == "homeopathie/enfant-et-adolescent/#bebe":
                 label = "Nouveau-né & bébé"
             if l == "accompagnement-parental/":
-                label = "Accompagnement parental"
+                label = "Coaching parental"
             lis.append(f'<li><a href="{root}{l}">{label}</a></li>')
         cards.append(f"""<div class="profile-card">
   <div class="icon-badge">{icon(ic)}</div>
@@ -839,7 +855,7 @@ def header(root, nav, path=""):
           {mega_panel(root, "homeo")}
         </li>
         <li class="has-sub has-mega{sub_cur("parent")}">
-          <button class="nav-toggle-sub" type="button" aria-expanded="false">Accompagnement parental {icon("chevron")}</button>
+          <button class="nav-toggle-sub" type="button" aria-expanded="false">Coaching parental {icon("chevron")}</button>
           {mega_panel(root, "parent")}
         </li>
         <li class="has-sub has-mega{sub_cur("insomnie")}">
@@ -852,9 +868,9 @@ def header(root, nav, path=""):
           <ul class="submenu">
             <li><a href="{root}cabinet-pully/">Pully – Lausanne<span>Place Neuve 1 · lun, mar, mer, ven</span></a></li>
             <li><a href="{root}cabinet-fribourg/">Fribourg<span>Centre ITS · tous les jeudis</span></a></li>
-            <li><a href="{root}faq/">Questions fréquentes<span>Consultations, remboursements, langues</span></a></li>
           </ul>
         </li>
+        <li><a href="{root}faq/"{cur("faq")}>FAQ</a></li>
         <li><a href="{root}blog/"{cur("blog")}>Blog</a></li>
       </ul>
       <div class="mobile-nav-cta">
@@ -875,14 +891,15 @@ def header(root, nav, path=""):
 
 DISCLAIMERS = {
     "homeo": "l’homéopathie est une médecine complémentaire. Elle ne remplace en aucun cas les traitements médicaux prescrits, ni la consultation d’un médecin ou d’un spécialiste. En cas de doute ou d’urgence, veuillez contacter votre professionnel de santé.",
-    "parent": "l’accompagnement parental est un accompagnement éducatif destiné aux parents. Il ne pose aucun diagnostic, ne relève pas de la psychothérapie et ne remplace pas le suivi par votre pédiatre, un pédopsychiatre ou un psychologue.",
-    "insomnie": "la TCC de l’insomnie ne remplace pas une évaluation médicale. Toute modification d’un traitement se décide avec votre médecin ; en cas de suspicion de trouble médical du sommeil (apnée, par exemple), consultez-le.",
+    "parent": "le coaching parental est un accompagnement éducatif destiné aux parents. Il ne pose aucun diagnostic, ne relève pas de la psychothérapie et ne remplace pas le suivi par votre pédiatre, un pédopsychiatre ou un psychologue.",
+    "insomnie": "la TCC-I ne pose pas de diagnostic et ne remplace pas le suivi de votre médecin. En cas de doute ou d’urgence, contactez votre médecin.",
+    "all": "l’homéopathie est une médecine complémentaire&nbsp;: elle ne remplace pas les traitements médicaux prescrits. Le coaching parental est un accompagnement éducatif destiné aux parents&nbsp;; il ne pose pas de diagnostic. La TCC-i est un accompagnement structuré de l’insomnie&nbsp;; elle ne remplace pas un avis médical. En cas de doute ou d’urgence, contactez votre médecin ou votre pédiatre.",
 }
 FOOTER_INTRO = {
     "homeo": "Paola Orlando, homéopathe diplômée fédérale. Homéopathie classique pour enfants, femmes et adultes à Pully/Lausanne et Fribourg.",
-    "parent": "Paola Orlando – accompagnement parental à Pully/Lausanne, à Fribourg et en visioconférence partout en Suisse.",
+    "parent": "Paola Orlando – coaching parental à Pully/Lausanne, à Fribourg et en visioconférence partout en Suisse.",
     "insomnie": "Paola Orlando – thérapie comportementale et cognitive de l’insomnie (TCC-i) à Pully/Lausanne, à Fribourg et en visio.",
-    None: "Paola Orlando – homéopathie, accompagnement parental et TCC de l’insomnie à Pully/Lausanne, à Fribourg et en visio.",
+    None: "Paola Orlando – homéopathie, coaching parental et TCC de l’insomnie à Pully/Lausanne, à Fribourg et en visio.",
 }
 
 
@@ -894,12 +911,10 @@ def footer(root, nav=""):
         <h4>Homéopathie</h4>
         <ul>{homeo}<li><a href="{root}homeopathie/">Toutes les spécialités</a></li></ul>
       </div>"""
-    if uni in ("parent", "insomnie"):
+    if uni in ("parent", "insomnie", "homeo"):
         disc = DISCLAIMERS[uni]
-    elif uni == "homeo":
-        disc = DISCLAIMERS["homeo"]
     else:
-        disc = DISCLAIMERS["homeo"] + " " + DISCLAIMERS["parent"][0].upper() + DISCLAIMERS["parent"][1:]
+        disc = DISCLAIMERS["all"]
     mobile_cta = (f'<a class="btn btn-primary" href="{root}{APPEL_URL}">{icon("phone")}Appel découverte</a>'
                   if uni == "parent" else rdv_btn(root, "Prendre RDV"))
     return f"""<footer class="site-footer">
@@ -916,8 +931,8 @@ def footer(root, nav=""):
       </div>
       {homeo_col}
       <div>
-        <h4>Accompagnement parental &amp; sommeil</h4>
-        <ul><li><a href="{root}accompagnement-parental/">Accompagnement parental</a></li>{other}</ul>
+        <h4>Coaching parental &amp; sommeil</h4>
+        <ul><li><a href="{root}accompagnement-parental/">Coaching parental</a></li>{other}</ul>
       </div>
       <div>
         <h4>Le cabinet</h4>
@@ -1195,6 +1210,8 @@ def expand(body, root):
             return rdv_btn(root)
         if key.startswith("rdv:"):
             return rdv_btn(root, key[4:])
+        if key == "rdv-light":
+            return rdv_btn(root, "Prendre rendez-vous", "btn btn-light btn-lg")
         if key == "rdv-teal":
             return rdv_btn(root, cls="btn btn-teal")
         if key == "cta":
@@ -1217,6 +1234,11 @@ def expand(body, root):
             return deco(key[5:])
         if key == "drop-crown":
             return drop_crown()
+        if key == "signature" or key.startswith("signature:"):
+            role = key.split(":", 1)[1] if ":" in key else ""
+            name = "Paola Orlando" + (f" · {role}" if role else "")
+            return (f'<div class="signature"><span class="sig" aria-hidden="true">Paola Orlando</span>'
+                    f'<span class="sig-name">{name}</span></div>')
         if key == "universes":
             return universe_cards(root)
         if key == "parent-cards":
@@ -1246,7 +1268,7 @@ def expand(body, root):
         consts = {"phone": PHONE, "phone-link": PHONE_LINK, "email": EMAIL, "whatsapp": WHATSAPP,
                   "onedoc": ONEDOC, "map-pully": MAP_PULLY, "map-fribourg": MAP_FRIBOURG,
                   "gmaps-pully": GMAPS_PULLY, "gmaps-fribourg": GMAPS_FRIBOURG,
-                  "google-reviews": GOOGLE_REVIEWS}
+                  "google-reviews": GOOGLE_REVIEWS, "rts-url": RTS_URL}
         if key in consts:
             return consts[key]
         raise KeyError(f"Gabarit inconnu : {{{{{key}}}}}")
@@ -1273,6 +1295,7 @@ REDIRECTS = {
     **{"mes-specialites/" + o: n for o, n in _HOMEO_MOVES.items()},
     "tcc-sommeil/": "insomnie-tcc-i/",
     "bebe-allaitement-sommeil/": "accompagnement-parental/",
+    "cancer-et-homeopathie/": "soin-de-support-en-oncologie-histoire-personnelle/",
     # Version anglaise
     "en/specialties/": "en/homeopathy/",
     "en/children-and-teens/": "en/homeopathy/children-and-teens/",

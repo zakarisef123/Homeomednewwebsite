@@ -1477,3 +1477,19 @@ a.parent-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-l); 
 @media (min-width: 1360px) { .nav-home { display: block; } }
 @media (min-width: 1290px) { .header-phone { display: inline-flex; } }
 @media (min-width: 1500px) { .header-phone span { display: inline; } }
+
+/* ---------- Écriture manuscrite & signature de Paola ---------- */
+@font-face { font-family: "Caveat"; src: url("../fonts/caveat-latin-500-normal.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Mrs Saint Delafield"; src: url("../fonts/mrs-saint-delafield-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+:root { --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive; --font-sign: "Mrs Saint Delafield", "Caveat", cursive; }
+.handwritten { font-family: var(--font-hand); font-size: 1.42rem; line-height: 1.45; color: var(--ink-2); letter-spacing: .005em; }
+.handwritten p { margin: 0 0 .75em; }
+.handwritten strong, .handwritten b { font-weight: 700; color: var(--ink); }
+.hand-quote { font-family: var(--font-hand); font-size: 1.7rem; line-height: 1.3; color: var(--teal-600); margin: .4em 0 .6em; }
+.signature { display: inline-flex; flex-direction: column; align-items: flex-start; margin-top: .6rem; }
+.signature .sig { font-family: var(--font-sign); font-size: clamp(2.6rem, 4.5vw, 3.4rem); line-height: 1; color: var(--ink); transform: rotate(-3deg); transform-origin: left bottom; padding: .1em .2em 0 0; }
+.signature .sig-name { margin-top: .35rem; font: 600 .72rem/1 var(--font-sans); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); border-top: 1px solid var(--line); padding-top: .5rem; }
+.bg-ink .signature .sig { color: #fff; }
+.handwritten { font-size: 1.5rem; line-height: 1.5; }
+.handwritten.stack > * + * { margin-top: .9rem; }
+@media (max-width: 700px) { .handwritten { font-size: 1.32rem; } .hand-quote { font-size: 1.45rem; } }
