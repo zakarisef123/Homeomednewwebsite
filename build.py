@@ -110,6 +110,7 @@ _P = {
     "tv": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/><path d="M8 3l4 3 4-3"/>',
 }
 _SOLID = {
+    "arrow-up": '<path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     "whatsapp": '<path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/>',
     "facebook": '<path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.3-.1c-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/>',
     "instagram": '<path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm4.9-8.9a1.1 1.1 0 1 0 1.1 1.1 1.1 1.1 0 0 0-1.1-1.1zM21 8.2a5.6 5.6 0 0 0-1.5-3.7A5.6 5.6 0 0 0 15.8 3C14.3 3 9.7 3 8.2 3a5.6 5.6 0 0 0-3.7 1.5A5.6 5.6 0 0 0 3 8.2C3 9.7 3 14.3 3 15.8a5.6 5.6 0 0 0 1.5 3.7A5.6 5.6 0 0 0 8.2 21c1.5.1 6.1.1 7.6 0a5.6 5.6 0 0 0 3.7-1.5 5.6 5.6 0 0 0 1.5-3.7c.1-1.5.1-6.1 0-7.6zm-2 9.3a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4a3 3 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3 3 0 0 1 6.7 5.2C7.9 4.7 10.7 4.8 12 4.8s4.1-.1 5.3.4A3 3 0 0 1 19 6.9c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3z"/>',
@@ -148,11 +149,6 @@ THEMES = {
 }
 # Page (adresse française) → thème ; la version anglaise suit automatiquement.
 PAGE_THEMES = {
-    "homeopathie/enfant-et-adolescent/": "enfant",
-    "homeopathie/equilibre-feminin-et-hormonal/": "femme",
-    "homeopathie/orl-allergies-peau/": "orl",
-    "homeopathie/soins-support-oncologie/": "onco",
-    "accompagnement-parental/tdah-methode-barkley/": "tdah",
     "accompagnement-parental/sommeil-enfant-0-3-ans/": "sommeil",
     "accompagnement-parental/allaitement/": "allaitement",
     "insomnie-tcc-i/": "insomnie",
@@ -314,7 +310,7 @@ def reviews_block():
       <div class="reviews-head">
         <div>
           <span class="eyebrow">Témoignages</span>
-          <h2 id="avis-title" class="mb-0">Ils m’ont fait confiance</h2>
+          <h2 id="avis-title" class="mb-0">Ce que disent mes patients</h2>
         </div>
         <a class="rating-box" href="{GOOGLE_REVIEWS}" target="_blank" rel="noopener" style="text-decoration:none">
           {icon("google", "g-logo")}
@@ -387,22 +383,22 @@ def contact_block(root):
     <div class="contact-grid">
       <div class="contact-item reveal">
         <div class="icon-badge">{icon("phone")}</div>
-        <h4>Téléphone</h4>
+        <h3>Téléphone</h3>
         <p><a href="{PHONE_LINK}">{PHONE}</a></p>
       </div>
       <div class="contact-item reveal d1">
         <div class="icon-badge">{icon("mail")}</div>
-        <h4>E-mail</h4>
+        <h3>E-mail</h3>
         <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
       </div>
       <div class="contact-item reveal d2">
         <div class="icon-badge">{icon("pin")}</div>
-        <h4>Cabinets</h4>
+        <h3>Cabinets</h3>
         <p><a href="{root}cabinet-pully/">Place Neuve 1, 1009 Pully</a><br><a href="{root}cabinet-fribourg/">Centre ITS – Rue de la Banque 4, 1700 Fribourg</a></p>
       </div>
       <div class="contact-item reveal d3">
         <div class="icon-badge">{icon("clock")}</div>
-        <h4>Horaires</h4>
+        <h3>Horaires</h3>
         <p>Pully&nbsp;: lun – mer 8h – 18h, ven 8h – 13h<br>Fribourg&nbsp;: jeudi 9h – 18h<br><span class="muted">Sur rendez-vous uniquement</span></p>
       </div>
     </div>
@@ -435,7 +431,7 @@ UNIVERSES = {
                    desc="Des outils concrets pour apaiser le quotidien avec votre enfant&nbsp;: TDAH et opposition, sommeil du tout-petit, allaitement.",
                    card="Des outils concrets pour apaiser le quotidien avec votre enfant.",
                    cta="Découvrir le coaching parental"),
-    "insomnie": dict(label="Insomnie – TCC-i", path="insomnie-tcc-i/", icon="moon", img="onco-apres.webp", pos="50% 30%",
+    "insomnie": dict(label="Insomnie – TCC-i", path="insomnie-tcc-i/", icon="moon", img="insomnie.webp", pos="40% 35%",
                      tagline="Thérapie comportementale et cognitive de l’insomnie",
                      desc="Une méthode brève et structurée, reconnue comme approche de référence de l’insomnie chronique.",
                      card="Une méthode brève et structurée pour retrouver des nuits réparatrices.",
@@ -511,7 +507,7 @@ _ALL_SERVICES = [
                ("Questions fréquentes", "#faq", "")],
          related=[("Sommeil de l’enfant 0–3 ans", "accompagnement-parental/sommeil-enfant-0-3-ans/")]),
     dict(uni="insomnie", path="insomnie-tcc-i/", short="Insomnie – TCC-i", title="Insomnie – TCC-i", icon="moon", new=True,
-         img="onco-apres.webp", pos="50% 30%", tagline="Thérapie comportementale et cognitive de l’insomnie",
+         img="insomnie.webp", pos="40% 35%", tagline="Thérapie comportementale et cognitive de l’insomnie",
          desc="Endormissement difficile, réveils nocturnes&nbsp;: retrouver des nuits réparatrices durablement.",
          subs=[("Pour qui ?", "#pour-qui", "Insomnie, réveils nocturnes, fatigue"),
                ("La méthode en 3 étapes", "#methode", "Évaluer, ajuster, apaiser le mental"),
@@ -589,9 +585,9 @@ def parent_cards(root):
   <span class="pc-body"><span class="eyebrow">{s['tagline']}</span><strong>{s['title']}</strong><span>{s['desc']}</span>
   {f'<span class="preview-link">Découvrir {icon("arrow")}</span>' if live else '<span class="small muted">Programme disponible prochainement.</span>'}</span>"""
         if live:
-            out.append(f'<a class="parent-card th-{CARD_THEMES.get(s["path"], "tdah")} reveal d{i}" href="{root}{s["path"]}">{inner}</a>')
+            out.append(f'<a class="parent-card reveal d{i}" href="{root}{s["path"]}">{inner}</a>')
         else:
-            out.append(f'<div class="parent-card th-{CARD_THEMES.get(s["path"], "tdah")} is-soon reveal d{i}">{inner}</div>')
+            out.append(f'<div class="parent-card is-soon reveal d{i}">{inner}</div>')
     return '<div class="parent-cards">' + "".join(out) + "</div>"
 
 
@@ -629,8 +625,7 @@ def svc_tiles(root):
         chips = "".join(f'<li><a href="{svc_href(root, s, h)}">{t}</a></li>'
                         for t, h, _ in s["subs"] if t != "Questions fréquentes")
         new = '<span class="badge-new">Nouveau</span>' if s.get("new") else ""
-        th = CARD_THEMES.get(s["path"])
-        out.append(f"""<article class="svc-tile reveal d{i % 4}{f' th-{th}' if th else ''}" data-profiles="{SVC_PROFILES.get(s['path'], '')}">
+        out.append(f"""<article class="svc-tile reveal d{i % 4}" data-profiles="{SVC_PROFILES.get(s['path'], '')}">
   <a class="svc-tile-img" href="{root}{s['path']}" tabindex="-1" aria-hidden="true"><img src="{root}assets/img/{s['img']}" alt="" loading="lazy" style="object-position:{s.get('pos', '50% 50%')}">{new}</a>
   <div class="svc-tile-body">
     <span class="svc-uni">{UNIVERSES[s['uni']]['label']}</span>
@@ -719,79 +714,8 @@ def svc_catalog(root):
 # --------------------------------------------------------------------------
 # Tunnel de conversion « Rendez-vous express » (3 étapes)
 # --------------------------------------------------------------------------
-AGES = [("bebe", "child", "Bébé", "0 – 2 ans"), ("enfant", "users", "Enfant", "3 – 11 ans"),
-        ("ado", "spark", "Adolescent", "12 – 17 ans"), ("adulte", "user", "Adulte", "18 – 64 ans"),
-        ("senior", "leaf", "Senior", "65 ans et +")]
-MOTIFS = [
-    ("Coliques, reflux, sommeil, dentition", "bebe", "homeopathie/enfant-et-adolescent/#bebe"),
-    ("Sommeil du tout-petit (0 – 3 ans)", "bebe enfant", "accompagnement-parental/sommeil-enfant-0-3-ans/"),
-    ("Allaitement", "bebe", "accompagnement-parental/allaitement/"),
-    ("Sommeil, digestion, fatigue de l’enfant", "enfant", "homeopathie/enfant-et-adolescent/#enfant"),
-    (("TDAH, opposition : programme pour les parents", "enfant ado", "accompagnement-parental/tdah-methode-barkley/") if BARKLEY_LIVE
-     else ("TDAH, concentration, agitation", "enfant ado adulte", "accompagnement-tdah/")),
-    ("Acné, confiance, émotions de l’ado", "ado", "homeopathie/enfant-et-adolescent/#ado"),
-    ("Otites, rhumes, infections ORL à répétition", "bebe enfant ado adulte senior", "homeopathie/orl-allergies-peau/#infections-orl"),
-    ("Eczéma, psoriasis, urticaire", "bebe enfant ado adulte senior", "homeopathie/orl-allergies-peau/#peau"),
-    ("Allergies, asthme, rhume des foins", "enfant ado adulte senior", "homeopathie/orl-allergies-peau/#allergies"),
-    ("Règles douloureuses, SOPK, endométriose", "ado adulte", "homeopathie/equilibre-feminin-et-hormonal/#cycles"),
-    ("Désir de grossesse, grossesse, post-partum", "adulte", "homeopathie/equilibre-feminin-et-hormonal/#fertilite"),
-    ("Ménopause, thyroïde", "adulte senior", "homeopathie/equilibre-feminin-et-hormonal/#menopause"),
-    ("Accompagnement pendant ou après un cancer", "ado adulte senior", "homeopathie/soins-support-oncologie/"),
-    ("Insomnie (TCC-i)", "ado adulte senior", "insomnie-tcc-i/"),
-    ("Stress, anxiété, fatigue chronique", "ado adulte senior", "homeopathie/#complementaires"),
-    ("Migraines, vertiges, troubles neurologiques", "adulte senior", "homeopathie/#complementaires"),
-    ("Urgence : fièvre, infection aiguë", "bebe enfant ado adulte senior", "tarifs-remboursements/"),
-    ("Autre motif", "bebe enfant ado adulte senior", ""),
-]
-
-
-def funnel(root, preset="", title="Trouvez le bon rendez-vous en 3 clics", compact=False, cab=""):
-    ages = "".join(f'<button type="button" class="fn-opt" data-age="{k}">{icon(ic)}<strong>{t}</strong><small>{r}</small></button>'
-                   for k, ic, t, r in AGES)
-    motifs = "".join(f'<button type="button" class="fn-opt fn-motif" data-ages="{a}" data-href="{h}">{t}</button>'
-                     for t, a, h in MOTIFS)
-    cabs = (f'<button type="button" class="fn-opt" data-cab="pully">{icon("pin")}<strong>Pully – Lausanne</strong><small>Lun, mar, mer, ven</small></button>'
-            f'<button type="button" class="fn-opt" data-cab="fribourg">{icon("pin")}<strong>Fribourg</strong><small>Tous les jeudis</small></button>'
-            f'<button type="button" class="fn-opt" data-cab="visio">{icon("video")}<strong>En visio</strong><small>Selon les circonstances</small></button>')
-    types = ('<button type="button" class="fn-opt fn-type" data-type="premiere"><strong>Première consultation</strong></button>'
-             '<button type="button" class="fn-opt fn-type" data-type="suivi"><strong>Consultation de suivi</strong></button>'
-             '<button type="button" class="fn-opt fn-type" data-type="urgence"><strong>Urgence homéo</strong></button>')
-    return f"""<div class="funnel{' compact' if compact else ''}" data-funnel data-preset="{preset}" data-cab-preset="{cab}" data-root="{root}" data-rdv="prendre-rdv/" data-phone="{PHONE}" data-tel="{PHONE_LINK}" data-wa="{WHATSAPP}" data-mail="{EMAIL}">
-  <div class="fn-head">
-    <span class="eyebrow">Rendez-vous express</span>
-    <h2 class="fn-title">{title}</h2>
-    <ol class="fn-progress" aria-hidden="true"><li class="on">Pour qui</li><li>Motif</li><li>Cabinet</li></ol>
-  </div>
-  <div class="fn-step" data-step="1">
-    <p class="fn-q">Pour qui est la consultation&nbsp;?</p>
-    <div class="fn-grid ages">{ages}</div>
-  </div>
-  <div class="fn-step" data-step="2" hidden>
-    <p class="fn-q">Pour quel motif&nbsp;?</p>
-    <div class="fn-grid motifs">{motifs}</div>
-  </div>
-  <div class="fn-step" data-step="3" hidden>
-    <p class="fn-q">Où souhaitez-vous consulter&nbsp;?</p>
-    <div class="fn-grid cabs">{cabs}</div>
-    <p class="fn-q fn-q2">Type de rendez-vous</p>
-    <div class="fn-grid types">{types}</div>
-  </div>
-  <div class="fn-step fn-result" data-step="4" hidden>
-    <div class="fn-summary"></div>
-    <div class="btn-row fn-actions"></div>
-    <p class="small muted fn-note">Reconnue ASCA · RME · Visana · EGK — remboursé par la plupart des assurances complémentaires.</p>
-  </div>
-  <div class="fn-foot"><button type="button" class="fn-back" hidden>{icon("arrow-left")}Retour</button><span class="fn-count">Étape 1 sur 3</span></div>
-  <noscript><p>{rdv_btn(root)}</p></noscript>
-</div>"""
-
-
-def funnel_section(root, preset="", title="Trouvez le bon rendez-vous en 3 clics", cab=""):
-    return f"""<section class="section funnel-section" id="rdv-express">
-  <div class="container fn-wrap">
-    {funnel(root, preset, title, cab=cab)}
-  </div>
-</section>"""
+# Prise de rendez-vous : uniquement OneDoc (page « Prendre RDV » avec le calendrier).
+# Les anciens emplacements du tunnel « Rendez-vous express » affichent le bandeau d'appel à l'action.
 
 
 def lieux_block(root, uni="homeo"):
@@ -841,6 +765,17 @@ def header(root, nav, path=""):
     uni = NAV_UNIVERSE.get(nav)
     sig = f'<span class="brand-sig">{UNIVERSES[uni]["label"]}</span>' if uni else ""
     return f"""<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="topbar">
+  <div class="container wide topbar-in">
+    <span class="tb-status"><i aria-hidden="true"></i>Homéopathie &amp; coaching parental à Pully/Lausanne et Fribourg<span class="tb-extra">&nbsp;· visio possible</span></span>
+    <div class="tb-right">
+      <span class="tb-hours">Lun – ven · sur rendez-vous</span>
+      <a href="mailto:{EMAIL}">{EMAIL}</a>
+      <a class="tb-phone" href="{PHONE_LINK}">{icon("phone")}{PHONE}</a>
+      <!--LANGSWITCH-->
+    </div>
+  </div>
+</div>
 <header class="site-header">
   <div class="container wide header-inner">
     <a class="brand" href="{root}" aria-label="HOMEOMED – Paola Orlando – accueil">
@@ -848,7 +783,6 @@ def header(root, nav, path=""):
     </a>
     <nav class="main-nav" id="menu" aria-label="Navigation principale">
       <ul>
-        <li class="nav-home"><a href="{root}"{cur("home")}>Accueil</a></li>
         <li><a href="{root}qui-suis-je/"{cur("about")}>Qui suis-je&nbsp;?</a></li>
         <li class="has-sub has-mega{sub_cur("homeo")}">
           <button class="nav-toggle-sub" type="button" aria-expanded="false">Homéopathie {icon("chevron")}</button>
@@ -862,7 +796,7 @@ def header(root, nav, path=""):
           <button class="nav-toggle-sub" type="button" aria-expanded="false">Insomnie – TCC-i {icon("chevron")}</button>
           {mega_panel(root, "insomnie")}
         </li>
-        <li><a href="{root}tarifs-remboursements/"{cur("tarifs")}>Tarifs</a></li>
+        <li><a href="{root}tarifs-remboursements/"{cur("tarifs")}>Tarifs &amp; remboursements</a></li>
         <li class="has-sub{sub_cur("cabinet")}">
           <button class="nav-toggle-sub" type="button" aria-expanded="false">Le cabinet {icon("chevron")}</button>
           <ul class="submenu">
@@ -880,9 +814,7 @@ def header(root, nav, path=""):
       </div>
     </nav>
     <div class="btn-row header-actions">
-      <!--LANGSWITCH-->
-      <a class="header-phone" href="{PHONE_LINK}" aria-label="{PHONE}">{icon("phone")}<span>{PHONE}</span></a>
-      <a class="btn btn-primary btn-sm header-cta" href="{root}prendre-rdv/">{icon("calendar")}Prendre RDV</a>
+      <a class="btn btn-primary header-cta" href="{root}prendre-rdv/">{icon("calendar")}Prendre rendez-vous</a>
       <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><span></span></button>
     </div>
   </div>
@@ -908,7 +840,7 @@ def footer(root, nav=""):
     homeo = "".join(f'<li><a href="{root}{p}">{t}</a></li>' for p, t, _, _ in SPECIALTIES)
     other = "".join(f'<li><a href="{root}{p}">{t}</a></li>' for p, t, _, _ in NEW_SERVICES)
     homeo_col = "" if uni in ("parent", "insomnie") else f"""<div>
-        <h4>Homéopathie</h4>
+        <h2 class="footer-h">Homéopathie</h2>
         <ul>{homeo}<li><a href="{root}homeopathie/">Toutes les spécialités</a></li></ul>
       </div>"""
     if uni in ("parent", "insomnie", "homeo"):
@@ -931,11 +863,11 @@ def footer(root, nav=""):
       </div>
       {homeo_col}
       <div>
-        <h4>Coaching parental &amp; sommeil</h4>
+        <h2 class="footer-h">Coaching parental &amp; sommeil</h2>
         <ul><li><a href="{root}accompagnement-parental/">Coaching parental</a></li>{other}</ul>
       </div>
       <div>
-        <h4>Le cabinet</h4>
+        <h2 class="footer-h">Le cabinet</h2>
         <ul>
           <li><a href="{root}qui-suis-je/">Qui suis-je&nbsp;?</a></li>
           <li><a href="{root}tarifs-remboursements/">Tarifs &amp; remboursements</a></li>
@@ -946,7 +878,7 @@ def footer(root, nav=""):
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h2 class="footer-h">Contact</h2>
         <ul>
           <li><a href="{PHONE_LINK}">{PHONE}</a></li>
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
@@ -967,6 +899,7 @@ def footer(root, nav=""):
   </div>
 </footer>
 <div class="fab-wrap">
+  <button class="fab to-top" type="button" aria-label="Remonter en haut de la page" data-to-top>{icon("arrow-up")}</button>
   <a class="fab wa" href="{WHATSAPP}" target="_blank" rel="noopener" aria-label="Écrire sur WhatsApp">{icon("whatsapp")}</a>
 </div>
 <div class="mobile-bar">
@@ -1090,7 +1023,7 @@ def page(meta, body):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canonical}">{alternates}
-<meta name="theme-color" content="#faf7f2">{robots}
+<meta name="theme-color" content="#0b365a">{robots}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{'en_GB' if lang == 'en' else 'fr_CH'}">
 <meta property="og:site_name" content="HOMEOMED – Paola Orlando">
@@ -1102,8 +1035,7 @@ def page(meta, body):
 <link rel="icon" type="image/png" sizes="32x32" href="{root}assets/img/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="{root}assets/img/favicon-192.png">
 <link rel="apple-touch-icon" href="{root}assets/img/apple-touch-icon.png">
-<link rel="preload" href="{root}assets/fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{root}assets/fonts/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{root}assets/fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{root}assets/css/style.css">
 <link rel="stylesheet" href="{root}assets/css/themes.css">
 <link rel="stylesheet" href="{root}assets/css/univers.css">
@@ -1198,18 +1130,79 @@ def conditionals(body):
     return body
 
 
+# --------------------------------------------------------------------------
+# Diaporamas des en-têtes de page : photos qui défilent en fondu (main.js)
+#   {{slides:clé}}           → photos plein cadre derrière le texte (en-tête .phero)
+#   {{slides-in:clé|alt}}    → photos dans un cadre (accueil, Qui suis-je, cabinets…) ;
+#                              « alt » décrit la première photo, les suivantes sont décoratives
+# Chaque photo : (fichier dans assets/img, cadrage object-position)
+# --------------------------------------------------------------------------
+SLIDES = {
+    "home": [("paola-portrait.webp", "50% 24%"), ("hero-granules.webp", "50% 50%"), ("parental-hero.webp", "50% 40%"), ("insomnie.webp", "40% 40%")],
+    "homeo": [("hero-granules.webp", "50% 55%"), ("famille.webp", "50% 40%"), ("enfant-granules.webp", "50% 50%"), ("femme-mains.webp", "50% 50%")],
+    "enfant": [("spec-enfant.webp", "50% 40%"), ("enfant-bebe.webp", "50% 50%"), ("enfant-dentition.webp", "50% 35%"), ("enfant-enfants.webp", "50% 35%"), ("enfant-ado.webp", "50% 30%")],
+    "femme": [("femme-mains.webp", "50% 50%"), ("femme-fertilite.webp", "50% 35%"), ("femme-grossesse.webp", "50% 30%"), ("onco-apres.webp", "50% 30%")],
+    "orl": [("orl-allergies.webp", "50% 40%"), ("orl-garcon.webp", "50% 35%"), ("orl-famille.webp", "50% 50%"), ("orl-libre.webp", "50% 40%")],
+    "onco": [("spec-onco.webp", "50% 45%"), ("onco-mains.webp", "50% 50%"), ("onco-main-enfant.webp", "50% 50%"), ("onco-plage.webp", "50% 40%")],
+    "insomnie": [("insomnie.webp", "40% 35%"), ("onco-plage.webp", "50% 40%"), ("orl-libre.webp", "50% 40%")],
+    "sommeil": [("sommeil-enfant.webp", "50% 40%"), ("enfant-bebe.webp", "50% 50%"), ("bebe-main.webp", "50% 50%"), ("sommeil-fillette.webp", "50% 45%")],
+    "allaitement": [("allaitement.webp", "50% 35%"), ("allaitement-2.webp", "50% 30%"), ("bebe-main.webp", "50% 50%"), ("enfant-parents.webp", "50% 40%")],
+    "parental": [("parental-hero.webp", "50% 45%"), ("tdah-hero.webp", "50% 40%"), ("tdah-feedback.webp", "50% 40%"), ("allaitement.webp", "50% 35%")],
+    "barkley": [("tdah-hero.webp", "50% 40%"), ("tdah-feedback.webp", "50% 40%"), ("tdah-accompagnement.webp", "50% 40%"), ("parental-hero.webp", "50% 45%")],
+    "tdah-homeo": [("tdah-accompagnement.webp", "50% 40%"), ("tdah-devoirs.webp", "50% 40%"), ("tdah-concentration.webp", "50% 40%"), ("granules-bleu.webp", "50% 50%")],
+    "about": [("paola-portrait.webp", "50% 24%"), ("paola-gaikwad.webp", "50% 30%"), ("paola-cabinet.webp", "50% 30%"), ("paola-parental.webp", "50% 25%")],
+    "pully": [("pully-1.webp", "50% 50%"), ("pully-2.webp", "50% 50%"), ("pully-3.webp", "50% 50%"), ("pully-4.webp", "50% 50%")],
+    "fribourg": [("fribourg-1.webp", "50% 50%"), ("fribourg-2.webp", "50% 50%"), ("fribourg-accueil-1.webp", "50% 50%"), ("fribourg-accueil-2.webp", "50% 50%")],
+    "tarifs": [("pully-1.webp", "50% 50%"), ("hero-granules.webp", "50% 55%"), ("tdah-feedback.webp", "50% 40%")],
+    "faq": [("pully-4.webp", "50% 50%"), ("famille.webp", "50% 40%"), ("hero-granules.webp", "50% 55%")],
+    "legal": [("pully-1.webp", "50% 50%"), ("pully-4.webp", "50% 50%"), ("hero-granules.webp", "50% 55%")],
+    "rdv": [("pully-1.webp", "50% 50%"), ("paola-cabinet.webp", "50% 30%"), ("fribourg-1.webp", "50% 50%"), ("pully-4.webp", "50% 50%")],
+    "papa": [("onco-mains.webp", "50% 50%"), ("onco-main-enfant.webp", "50% 50%"), ("onco-plage.webp", "50% 50%")],
+    "tdah-article": [("tdah-concentration.webp", "50% 40%"), ("tdah-devoirs.webp", "50% 40%"), ("tdah-accompagnement.webp", "50% 40%"), ("granules-bleu.webp", "50% 50%")],
+    "blog": [("tdah.webp", "50% 50%"), ("papa.webp", "50% 35%"), ("hero-granules.webp", "50% 55%")],
+}
+_SIZES = {}
+
+
+def _img_size(name):
+    if name not in _SIZES:
+        from PIL import Image
+        with Image.open(ROOT / "assets" / "img" / name) as im:
+            _SIZES[name] = im.size
+    return _SIZES[name]
+
+
+def slides(root, key, framed=False, alt=""):
+    out = []
+    for i, (f, pos) in enumerate(SLIDES[key]):
+        w, h = _img_size(f)
+        cls = "slide is-on" if i == 0 else "slide"
+        if not framed:
+            cls = "phero-bg " + cls
+        a = alt if (framed and i == 0) else ""
+        load = ' fetchpriority="high"' if i == 0 else ' loading="lazy"'
+        out.append(f'<img class="{cls}" src="{root}assets/img/{f}" alt="{a}" width="{w}" height="{h}"{load} style="object-position:{pos}">')
+    return "\n  ".join(out)
+
+
 def expand(body, root):
     """Remplace les gabarits {{...}} présents dans les pages."""
     def repl(m):
         key = m.group(1).strip()
         if key == "root":
             return root
+        if key.startswith("slides:"):
+            return slides(root, key[7:])
+        if key.startswith("slides-in:"):
+            k, _, alt = key[10:].partition("|")
+            return slides(root, k, framed=True, alt=alt)
         if key.startswith("icon:"):
             return icon(key[5:])
         if key == "rdv":
             return rdv_btn(root)
         if key.startswith("rdv:"):
-            return rdv_btn(root, key[4:])
+            label, _, cls = key[4:].partition("|")  # {{rdv:Libellé}} ou {{rdv:Libellé|classes}}
+            return rdv_btn(root, label, cls or "btn btn-primary")
         if key == "rdv-light":
             return rdv_btn(root, "Prendre rendez-vous", "btn btn-light btn-lg")
         if key == "rdv-teal":
@@ -1223,7 +1216,8 @@ def expand(body, root):
         if key.startswith("include:"):
             return (ROOT / "src" / "partials" / f"{key[8:]}.html").read_text(encoding="utf-8")
         if key.startswith("funnel-cab:"):
-            return funnel_section(root, "", "Votre rendez-vous à " + LOCATIONS[key[11:]]["short"], cab=key[11:])
+            return cta_band(root, "Votre rendez-vous à " + LOCATIONS[key[11:]]["short"],
+                            "Réservez en ligne 24h/24 sur OneDoc, ou appelez le secrétariat.")
         if key == "lieux" or key.startswith("lieux:"):
             return lieux_block(root, key.split(":", 1)[1] if ":" in key else "homeo")
         if key == "appel":
@@ -1246,11 +1240,9 @@ def expand(body, root):
         if key.startswith("services-ville:"):
             return services_ville(root, key[15:])
         if key == "funnel" or key.startswith("funnel:"):
-            preset = key.split(":", 1)[1] if ":" in key else ""
-            return funnel_section(root, preset)
+            return cta_band(root)
         if key == "funnel-card" or key.startswith("funnel-card:"):
-            preset = key.split(":", 1)[1] if ":" in key else ""
-            return funnel(root, preset, "Votre rendez-vous en 3 clics", compact=True)
+            return ""
         if key == "svc-filter":
             return svc_filter(root)
         if key == "svc-tiles":
@@ -1347,6 +1339,7 @@ def main():
     (ROOT / "_redirects").write_text(
         "".join(f"/{o} /{n} 301!\n/{o.rstrip('/')} /{n} 301!\n" for o, n in REDIRECTS.items()), encoding="utf-8")
     print(f"✓ {len(REDIRECTS)} redirections")
+
 
     (ROOT / "assets" / "css" / "themes.css").write_text(themes_css() + "\n", encoding="utf-8")
     print(f"✓ assets/css/themes.css ({len(THEMES)} univers de service)")

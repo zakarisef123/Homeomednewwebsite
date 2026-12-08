@@ -12,7 +12,7 @@ build.py             ← en-tête, menu, pied de page, avis Google, blocs réuti
 assets/css/style.css ← design (couleurs, typographies, composants)
 assets/js/main.js    ← menu mobile, carrousel, animations, cartes au clic
 assets/img/          ← photos optimisées (WebP) et logos
-assets/fonts/        ← polices auto-hébergées (DM Serif Display, Nunito Sans — licence OFL)
+assets/fonts/        ← police auto-hébergée (Lato — licence OFL)
 index.html, */index.html, sitemap.xml, robots.txt, _redirects  ← fichiers générés
 ```
 
@@ -54,7 +54,7 @@ Gabarits utilisables dans les pages : `{{rdv}}` (bouton rendez-vous), `{{cta}}`,
 ## Version anglaise (FR | EN)
 
 - Pages anglaises : `src/pages-en/*.html` → générées sous `/en/` avec des adresses anglaises (`/en/about/`, `/en/homeopath-fribourg/`…).
-- `i18n.py` : correspondance des adresses FR → EN et traductions des blocs communs (menus, pied de page, tunnel, avis…).
+- `i18n.py` : correspondance des adresses FR → EN et traductions des blocs communs (menus, pied de page, bandeaux, avis…).
   Dans les pages anglaises, on peut écrire les liens avec les adresses **françaises** (`{{root}}qui-suis-je/`) : ils sont convertis automatiquement.
 - Chaque page déclare sa version dans l’autre langue (`hreflang`), le sélecteur **FR | EN** mène à la page équivalente, le sitemap liste les deux langues.
 - Les avis Google restent dans leur langue d’origine (français), avec une mention ; les témoignages du site sont traduits avec la mention « translated from French ».
@@ -71,48 +71,54 @@ Marque ombrelle **HOMEOMED · Paola Orlando** (logo sans « Homéopathe »), tro
 | Insomnie | `/insomnie-tcc-i/` | « Insomnie – TCC-i » |
 
 - Menu unique : Accueil · Qui suis-je ? · Homéopathie ▾ · Accompagnement parental ▾ · Insomnie – TCC-i · Tarifs · Le cabinet ▾ · Blog · [Prendre RDV].
-- Les pages parentales et insomnie n’affichent ni homéopathie, ni avis, ni tunnel « Rendez-vous express » ; le pied de page et l’avertissement s’adaptent à l’univers (`"nav": "parent"` / `"insomnie"` / `"homeo"` dans le bloc meta).
+- Les pages parentales et insomnie n’affichent ni homéopathie, ni avis ; le pied de page et l’avertissement s’adaptent à l’univers (`"nav": "parent"` / `"insomnie"` / `"homeo"` dans le bloc meta).
 - Accueil : trois cartes d’entrée sous le titre principal (`{{universes}}`).
 - Redirections 301 (`REDIRECTS` dans `build.py`, fichier `_redirects` + pages de repli) : `/mes-specialites/…`, anciennes pages à la racine, `/tcc-sommeil/`, `/bebe-allaitement-sommeil/`, et leurs équivalents anglais.
 
-### Univers visuel de chaque page de service
+### Style « Clinique » (refonte de novembre 2026)
 
-Chaque page de service a sa propre identité (haut de page, formes, typographie, boutons, sections) :
+Direction **A · Clinique** retenue parmi les trois maquettes du dossier `propositions/` (non indexé).
 
-| Page | Univers |
-|---|---|
-| Bébé, enfant & ado | « Carnet de dessins » : jaune soleil, pois, polaroïds, titre multicolore, boutons dessinés |
-| Équilibre féminin & hormonal | « Prune & or » : prune profonde, photo pleine hauteur, cercles et boutons dorés |
-| ORL, allergies, peau | « Forêt d'eucalyptus » : vert profond, feuillage, photo et images en forme de feuille |
-| Soins de support en oncologie | « Paroles de patientes » : papier chaud, lavande, témoignage mis en avant |
-| TDAH – Méthode Barkley® | « Tableau de motivation » : papier quadrillé, tableau d'étoiles, post-it |
-| Sommeil 0–3 ans | « Berceuse » : ciel du soir, photo-lune, mobile de berceau, nuages |
-| Allaitement | « Lait & miel » : dégradé miel, couronne de gouttes autour de la photo |
-| Insomnie – TCC-i | « Silence » : toute la page en mode nuit, lune dorée |
+- **Charte homeomed.ch conservée** : bleu `#1C75BB`, turquoise `#69C3CB`, blanc, gris clair `#FAFAFA`, texte `#313131`
+  (+ bleu nuit `#0b365a` dérivé du bleu pour les titres et les fonds sombres). Tokens en tête de `assets/css/style.css`.
+- **Typographie** : Manrope (titres et texte), auto-hébergée.
+- **Barre d'information** en haut (cabinets, horaires, e-mail, FR | EN), en-tête blanc avec « Secrétariat » et bouton « Prendre rendez-vous ».
+- **Accueil** : photo du cabinet plein écran sous voile bleu, bandeau défilant des garanties, « Qui sommes-nous », grille des soins,
+  parcours en 4 étapes, avis, praticienne, deux cabinets avec horaires, FAQ, bandeau RDV et logos.
+- **Pages de soins** : un seul en-tête `phero` (photo plein cadre + voile bleu, texte blanc) pour toutes les pages ;
+  la photo est celle indiquée dans `<img class="phero-bg">` en tête de chaque page.
+- Les styles de la refonte sont regroupés à la fin de `style.css` (« REFONTE 2026 · CLINIQUE » et « Accueil Clinique »).
 
-- Hauts de page : section `uhero` dans chaque page (`src/pages/…`, `src/pages-en/…`) ; décors dessinés via `{{deco:<univers>}}` (fonction `deco()` dans `build.py`).
-- Styles : `assets/css/univers.css` (à la main) ; couleurs des tuiles de l'accueil : `THEMES` dans `build.py` → `assets/css/themes.css` (généré).
+### Prise de rendez-vous : uniquement OneDoc
 
 ### Programme Barkley® (page TDAH) : publiée
 
 `BARKLEY_LIVE = True` en haut de `build.py` (mettre `False` pour la cacher à nouveau). Tant que la formation n’est pas terminée, la page
+
+- Tous les boutons « Prendre rendez-vous » mènent à `/prendre-rdv/`, qui affiche directement le calendrier OneDoc (`ONEDOC` dans `build.py`).
+- Plus de formulaire : l'ancien tunnel « Rendez-vous express » est supprimé. Les marqueurs `{{funnel…}}` encore présents
+  dans les pages affichent désormais le bandeau d'appel à l'action (`cta_band`).
+
+### Programme Barkley® (page TDAH) : publiée en décembre 2026
+
+`BARKLEY_LIVE = True` en haut de `build.py` (publiée). Avec `False`, tant que la formation n’est pas terminée, la page
 `/accompagnement-parental/tdah-methode-barkley/` existe mais est en **noindex**, hors sitemap et hors menu ; la page pivot affiche « Bientôt ».
 
 Une fois la formation terminée : mettre `BARKLEY_LIVE = True`, compléter l’âge / le rythme / le contenu des séances si besoin, puis `python3 build.py`.
-La page est alors indexée et ajoutée au menu, au pied de page, au tunnel et aux tarifs ; l’ancienne page homéopathique `/accompagnement-tdah/` est redirigée (301) vers elle.
+La page est alors indexée et ajoutée au menu, au pied de page et aux tarifs ; l’ancienne page homéopathique `/accompagnement-tdah/` est redirigée (301) vers elle.
 Dans les pages, `<!--IF:barkley-->…<!--ENDIF:barkley-->` et `<!--IFNOT:barkley-->…<!--ENDIFNOT:barkley-->` affichent un contenu selon ce réglage.
 
 Bouton « Réserver mon appel découverte gratuit » : `APPEL_URL` dans `build.py` (actuellement la page Prendre RDV ; à remplacer par le lien OneDoc dédié).
 
-### Photos à remplacer (même nom de fichier, format WebP)
+### Photos
 
-Copies provisoires d’images existantes, à écraser par les photos définitives :
+Les photos viennent du Drive partagé « HOMEOMED-PAOLA-ZAKARI », converties en WebP haute définition dans `assets/img/`.
+Pour changer une photo, il suffit d’écraser le fichier en gardant le même nom, puis de relancer `python3 build.py`.
 
-- `assets/img/tdah-hero.webp` — en-tête TDAH : parent et enfant qui rient, lisent ou cuisinent ensemble, lumière naturelle.
-- `assets/img/paola-parental.webp` — photo professionnelle de Paola, souriante, au cabinet.
-- `assets/img/parental-hero.webp` — en-tête de la page pivot.
-- `assets/img/sommeil-enfant.webp`, `assets/img/allaitement.webp` — pages Sommeil 0–3 ans et Allaitement.
-- Section 2 de la page TDAH : illustration provisoire d’un tableau de motivation (SVG) ; idéalement une photo de votre propre tableau.
+**Défilement de photos en en-tête** : chaque page a un diaporama doux (fondu de 6 s, léger zoom, pause au survol,
+désactivé si l’utilisateur a choisi « réduire les animations »). La liste des photos de chaque page est le dictionnaire
+`SLIDES` dans `build.py`. Chaque entrée est `(fichier, cadrage)`, le cadrage étant la position CSS, par exemple `"50% 30%"`.
+Dans les pages : `{{slides:clé}}` pour un en-tête pleine largeur, `{{slides-in:clé|texte alternatif}}` pour une photo encadrée.
 
 ### À faire ensuite
 
@@ -127,3 +133,43 @@ Copies provisoires d’images existantes, à écraser par les photos définitive
 - Lien de l’émission RTS : `RTS_URL` dans `build.py` (à remplacer par le lien exact de l’émission).
 - L’ancienne adresse `/cancer-et-homeopathie/` redirige vers l’article « mon papa, mon héros ».
 - Maquettes encore à recevoir : à propos, tarifs & remboursements, TDAH/TOP.
+
+### Programme Barkley : aligné sur les infographies de Paola
+
+Appel découverte de 15 min ; enfants de 6 à 12 ans ; 1re séance 1 h 15 à CHF 160, puis 1 h à CHF 130, toutes les 3 à 4 semaines ;
+résumé écrit après chaque séance ; non remboursé (ni base ni complémentaire). Le chemin des 10 étapes est l’infographie
+`tdah-chemin.webp` (version mobile `tdah-chemin-mobile.webp`).
+
+### Améliorations de novembre 2026 (audit design)
+
+- **Accueil** : nouvel en-tête « La praticienne » (portrait de Paola, titre « Homéopathe diplômée fédérale à Pully, Lausanne et Fribourg »),
+  bandeau de garanties fixe (plus de défilement), note Google affichée une seule fois, encadré « Votre praticienne » sans photo en double.
+- **Prendre RDV** : en-tête réduit, prix / remboursement / annulation et les trois lieux affichés juste au-dessus du calendrier OneDoc.
+- **Mobile** : WhatsApp intégré à la barre du bas (Appeler · WhatsApp · Prendre RDV), plus de bulle flottante qui cache le texte.
+- **Accessibilité** : turquoise foncé `#257880` pour le texte (5,1:1), badges bleus plus foncés, cibles FR | EN et liens du pied de page agrandis,
+  niveaux de titres corrigés (pied de page en `h2`, bloc contact en `h3`), contenu toujours visible même avant l'animation d'apparition.
+- **SEO** : H1, titres et méta-descriptions de l'accueil, Homéopathie, Qui suis-je ? et Insomnie réécrits avec le métier et les villes (FR + EN).
+- **À vérifier par Paola** : l'adresse de Fribourg sur OneDoc (« Avenue de la Gare 1 » ?) doit être identique à celle du site (« Rue de la Banque 4 »).
+
+### Décembre 2026 : plus chaleureux et plus paisible
+
+- **Couleurs** : uniquement les deux couleurs du logo, bleu `#1C75BB` et turquoise `#69C3CB` (+ bleu un ton plus profond `#165f99` pour les titres et le pied de page),
+  sur fond ivoire chaud `#FBF8F4`. Le bleu nuit « clinique » a disparu. Styles regroupés à la fin de `style.css` (« CHALEUREUX & PAISIBLE »).
+- **Typographie** : Lato (comme sur homeomed.ch), auto-hébergée.
+- **Accueil allégé** : 6 sections au lieu de 11 (bienvenue, un mot de Paola, trois accompagnements, avis, deux cabinets, rendez-vous + logos).
+- **Ton** : « je » partout (plus de « nous / nos »), sauf dans les témoignages et les citations.
+- **Menu** : « Accueil » retiré (le logo y mène), « Coaching parental », « Tarifs & remboursements » ; téléphone dans la barre du haut.
+- **WhatsApp** toujours visible (bulle flottante, aussi sur mobile) et **flèche pour remonter** en haut de page.
+- **Logos** : « Reconnue par » ASCA, RME, Visana ; « Formée auprès de » Dr Gaikwad, Academy of Classical Homeopathy, PBHRF, Dr Banerji, Gustave Roussy, Shisso, ASPEDAH, OrTra.
+
+### Slogan et photos de la page Femme
+
+- **Slogan** « Homéopathie & coaching parental à Pully/Lausanne et Fribourg » : barre du haut de toutes les pages et accroche de l’accueil (FR + EN).
+- **Page Femme** : les deux photos à texte anglais ont été retouchées en français pour la version FR (`femme-cycle.webp` : tableau « SPM, douleurs, crampes… » ;
+  `femme-thyroide.webp` : livre « Déséquilibre hormonal »). La page anglaise garde les originales (`femme-cycle-en.webp`, `femme-thyroide-en.webp`).
+
+### Petites retouches (décembre 2026)
+
+- Accueil : titre raccourci « Homéopathe diplômée fédérale » (les villes sont dans le slogan juste au-dessus et dans le titre SEO).
+- Prendre RDV : sur mobile, les trois lieux sont repliés derrière « Voir les lieux de consultation » pour que le calendrier OneDoc arrive plus vite.
+- Diaporamas : une photo toutes les 8 secondes (au lieu de 6), pour un rendu plus calme.

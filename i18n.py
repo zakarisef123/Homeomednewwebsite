@@ -185,7 +185,14 @@ EN = {
     "Tous les services": "All services",
     # Avis
     "Témoignages": "Testimonials",
-    "Ils m’ont fait confiance": "They trusted me",
+    "Ce que disent mes patients": "What my patients say",
+    "Cabinets à Pully – Lausanne & Fribourg · visio possible": "Practices in Pully – Lausanne & Fribourg · video calls available",
+    "Cabinets à Pully – Lausanne & Fribourg": "Practices in Pully – Lausanne & Fribourg",
+    "Homéopathie & coaching parental à Pully/Lausanne et Fribourg": "Homeopathy & parent coaching in Pully/Lausanne and Fribourg",
+    "· visio possible": "· video calls available",
+    "Lun – ven · sur rendez-vous": "Mon – Fri · by appointment",
+    "Secrétariat": "Reception",
+    "Réservez en ligne 24h/24 sur OneDoc, ou appelez le secrétariat.": "Book online 24/7 on OneDoc, or call my reception.",
     "Basé sur 17 avis Google": "Based on 17 Google reviews",
     "Filtrer les avis": "Filter reviews",
     "Tous": "All",
@@ -294,8 +301,8 @@ EN = {
     "Première consultation": "First consultation",
     "Consultation de suivi": "Follow-up consultation",
     "Urgence homéo": "Acute care",
-    "Reconnue ASCA · RME · Visana · EGK — remboursé par la plupart des assurances complémentaires.":
-        "Recognised by ASCA · RME · Visana · EGK — covered by most Swiss supplementary health insurers.",
+    "Reconnue ASCA · RME · Visana — remboursé par la plupart des assurances complémentaires.":
+        "Recognised by ASCA · RME · Visana — covered by most Swiss supplementary health insurers.",
     "Retour": "Back",
     "Étape 1 sur 3": "Step 1 of 3",
     # Deux cabinets
@@ -321,6 +328,7 @@ EN = {
 
     # --- Refonte 2026 : trois univers, menu unique ---
     "Accueil": "Home",
+    "Remonter en haut de la page": "Back to top",
     "Homéopathie": "Homeopathy",
     "Le cabinet": "The practice",
     "Insomnie – TCC-i": "Insomnia – CBT-I",
