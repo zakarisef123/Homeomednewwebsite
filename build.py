@@ -354,11 +354,18 @@ def hours_list():
     return '<ul class="hours">' + "".join(out) + "</ul>"
 
 
+def emblem_img(root, cls=""):
+    """Caducée à l'anneau (aux couleurs du logo), purement décoratif."""
+    c = f' class="{cls}"' if cls else ""
+    return f'<img{c} src="{root}assets/img/emblem.webp" alt="" width="164" height="240" loading="lazy" aria-hidden="true">'
+
+
 def cta_band(root, title="Et si on commençait&nbsp;?",
              text="La première consultation permet de poser les bases d’un suivi structuré et individualisé. Je vous reçois à Pully/Lausanne et tous les jeudis à Fribourg."):
     # Même bandeau que « Faisons connaissance » en bas de l'accueil.
     return f"""<section class="meetband">
   <div class="container narrow center">
+    <span class="meetband-emblem">{emblem_img(root)}</span>
     <h2>{title}</h2>
     <p>{text}</p>
     <div class="btn-row center">
@@ -852,7 +859,7 @@ def footer(root, nav=""):
   <div class="container">
     <div class="footer-grid{' four' if homeo_col == '' else ''}">
       <div class="footer-brand">
-        <img src="{root}assets/img/logo.webp" alt="HOMEOMED – Paola Orlando" width="640" height="157" loading="lazy">
+        <div class="footer-logo">{emblem_img(root, "footer-emblem")}<img src="{root}assets/img/logo.webp" alt="HOMEOMED – Paola Orlando" width="640" height="157" loading="lazy"></div>
         <p>{FOOTER_INTRO[uni]}</p>
         <div class="socials">
           <a href="{FACEBOOK}" target="_blank" rel="noopener" aria-label="Facebook">{icon("facebook")}</a>
@@ -1225,13 +1232,15 @@ def expand(body, root):
             return appel_btn(root, "btn btn-light btn-lg")
         if key.startswith("deco:"):
             return deco(key[5:])
+        if key == "emblem-badge":
+            return f'<span class="meetband-emblem">{emblem_img(root)}</span>'
         if key == "drop-crown":
             return drop_crown()
         if key == "signature" or key.startswith("signature:"):
             role = key.split(":", 1)[1] if ":" in key else ""
             name = "Paola Orlando" + (f" · {role}" if role else "")
-            return (f'<div class="signature"><span class="sig" aria-hidden="true">Paola Orlando</span>'
-                    f'<span class="sig-name">{name}</span></div>')
+            return (f'<div class="sig-wrap"><div class="signature"><span class="sig" aria-hidden="true">Paola Orlando</span>'
+                    f'<span class="sig-name">{name}</span></div>{emblem_img(root, "sig-emblem")}</div>')
         if key == "universes":
             return universe_cards(root)
         if key == "parent-cards":
