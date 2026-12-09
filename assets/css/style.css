@@ -13,15 +13,15 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  /* Charte homeomed.ch : bleu #1C75BC · turquoise #6AC4CC · blanc · gris #FAFAFA · texte #313131 */
+  /* Charte homeomed.ch : bleu #1C75BB · turquoise #69C3CB · blanc · gris #FAFAFA · texte #313131 */
   --ink: #114774;          /* bleu nuit (dérivé du bleu de la charte) : titres, fonds sombres */
-  --ink-2: #1C75BC;
-  --blue: #1C75BC;         /* bleu principal */
-  --blue-700: #1C75BC;
+  --ink-2: #1C75BB;
+  --blue: #1C75BB;         /* bleu principal */
+  --blue-700: #1C75BB;
   --blue-50: #EFF5FA;
   --blue-100: #D8E7F3;
-  --teal: #6AC4CC;         /* turquoise */
-  --teal-600: #1C75BC;     /* turquoise foncé pour le texte (contraste AA : 5,1:1 sur blanc) */
+  --teal: #69C3CB;         /* turquoise */
+  --teal-600: #1C75BB;     /* turquoise foncé pour le texte (contraste AA : 5,1:1 sur blanc) */
   --teal-50: #eef8f9;
   --teal-100: #d5eef0;
   --cream: #FAFAFA;        /* gris clair de la charte */
@@ -32,7 +32,7 @@
   --muted: #666;
   --white: #fff;
   --gold: #f2b33d;
-  --rose: #1C75BC;
+  --rose: #1C75BB;
 
   --font-serif: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* titres */
   --font-sans: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -232,7 +232,7 @@ h1 em, h2 em, h3 em { font-style: normal; color: var(--blue); font-weight: inher
 .submenu a { display: flex; width: 100%; border-radius: 12px; padding: .7em .9em; flex-direction: column; align-items: flex-start; gap: 0; }
 .submenu a span { font-size: .82rem; color: var(--muted); font-weight: 400; }
 .submenu-label { margin: 8px .9em 2px; padding-top: 10px; border-top: 1px solid var(--line); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--rose); }
-.badge-new { display: inline-block; padding: .2em .7em; border-radius: 999px; background: #E7F0F8; color: #1C75BC; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; }
+.badge-new { display: inline-block; padding: .2em .7em; border-radius: 999px; background: #E7F0F8; color: #1C75BB; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; }
 .spec-card .badge-new { position: absolute; top: 16px; left: 16px; z-index: 2; background: #fff; box-shadow: var(--shadow-s); }
 .has-sub:hover > .submenu, .has-sub.open > .submenu, .has-sub:focus-within > .submenu {
   opacity: 1; visibility: visible; transform: translate(-50%, 0);
@@ -695,7 +695,7 @@ figcaption { font-size: .85rem; color: var(--muted); margin-top: .8rem; }
   padding: 22px 24px; border-radius: var(--radius);
   background: #F0F6FB; border: 1px solid #C7DDEE; color: #525252; font-size: .95rem;
 }
-.disclaimer svg { width: 24px; height: 24px; flex: none; color: #1C75BC; margin-top: 2px; }
+.disclaimer svg { width: 24px; height: 24px; flex: none; color: #1C75BB; margin-top: 2px; }
 .disclaimer strong { color: #424242; }
 
 .legal h2 { font-size: 1.5rem; margin-top: 2em; }
@@ -1289,7 +1289,7 @@ html:lang(fr) .rev-note { display: none; }
   transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 .uni-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--c); color: var(--text); }
-.uni-card.uni-parent { --c: #1C75BC; --c-bg: #EEF5FA; }
+.uni-card.uni-parent { --c: #1C75BB; --c-bg: #EEF5FA; }
 .uni-card.uni-insomnie { --c: var(--blue); --c-bg: #e7f0f8; }
 .uni-icon { grid-row: span 2; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--c-bg); color: var(--c); }
 .uni-icon svg { width: 26px; height: 26px; }
@@ -1387,7 +1387,7 @@ a.parent-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-l); 
 
 /* ==========================================================================
    REFONTE 2026 · « CLINIQUE »
-   Style cabinet médical suisse : blanc et gris clair, bleu #1C75BC, turquoise #6AC4CC,
+   Style cabinet médical suisse : blanc et gris clair, bleu #1C75BB, turquoise #69C3CB,
    photos plein cadre sous voile bleu (police remplacée par Lato en décembre 2026).
    Ces règles complètent (et remplacent au besoin) les composants ci-dessus.
    ========================================================================== */
@@ -1418,7 +1418,7 @@ a:hover { color: var(--ink); }
 .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(28, 117, 188, .28); }
 .btn-primary:hover { --bg: var(--blue-700); }
 .btn-teal { --bg: var(--teal); --fg: var(--ink); }
-.btn-teal:hover { --bg: #6AC4CC; }
+.btn-teal:hover { --bg: #69C3CB; }
 .btn-ghost { color: var(--ink); border-color: var(--line); background: #fff; }
 .btn-ghost:hover { border-color: var(--blue); color: var(--blue); background: #fff; box-shadow: none; }
 .btn-light { --bg: #fff; --fg: var(--ink); }
@@ -1570,7 +1570,7 @@ a:hover { color: var(--ink); }
 .carousel-nav button:hover { background: var(--blue); border-color: var(--blue); }
 
 /* ---------- Bandeau d'appel à l'action ---------- */
-.cta-band { background: linear-gradient(120deg, var(--blue) 0%, #1C75BC 55%, var(--teal) 100%); color: #fff; border-radius: var(--radius-xl); }
+.cta-band { background: linear-gradient(120deg, var(--blue) 0%, #1C75BB 55%, var(--teal) 100%); color: #fff; border-radius: var(--radius-xl); }
 .cta-band::before { width: 420px; height: 420px; right: -120px; top: -140px; border-radius: 50%; background: none; border: 70px solid rgba(255, 255, 255, .08); }
 .cta-band p { color: rgba(255, 255, 255, .9); }
 .cta-band .btn-outline-light { color: #fff; }
@@ -1726,7 +1726,7 @@ a:hover { color: var(--ink); }
 @media (max-width: 860px) { .locs { grid-template-columns: 1fr; } }
 
 /* Bandeau rendez-vous + logos */
-.home-cta { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; padding: clamp(40px, 7vw, 88px); border-radius: var(--radius-xl); color: #fff; background: linear-gradient(120deg, var(--blue) 0%, #1C75BC 55%, var(--teal) 100%); }
+.home-cta { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; padding: clamp(40px, 7vw, 88px); border-radius: var(--radius-xl); color: #fff; background: linear-gradient(120deg, var(--blue) 0%, #1C75BB 55%, var(--teal) 100%); }
 .home-cta::after { content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%; border: 70px solid rgba(255, 255, 255, .08); }
 .home-cta h2 { color: #fff; font-size: clamp(2rem, 4vw, 3.1rem); }
 .home-cta p { color: rgba(255, 255, 255, .9); font-size: 1.08rem; margin: 0; }
@@ -1824,19 +1824,19 @@ a:hover { color: var(--ink); }
 
 /* ==========================================================================
    DÉCEMBRE 2026 · « CHALEUREUX & PAISIBLE »
-   Les deux couleurs du logo (bleu #1C75BC · turquoise #6AC4CC), Lato,
+   Les deux couleurs du logo (bleu #1C75BB · turquoise #69C3CB), Lato,
    fonds ivoire, formes douces, moins de traits et de majuscules.
    Ces règles complètent (et remplacent au besoin) tout ce qui précède.
    ========================================================================== */
 :root {
-  --blue: #1C75BC;          /* pantone bleu du logo */
-  --teal: #6AC4CC;          /* pantone turquoise du logo */
-  --ink: #1C75BC;           /* bleu du logo un ton plus profond : titres, fonds colorés (7:1 avec le blanc) */
-  --ink-2: #1C75BC;
-  --blue-700: #1C75BC;
+  --blue: #1C75BB;          /* pantone bleu du logo */
+  --teal: #69C3CB;          /* pantone turquoise du logo */
+  --ink: #1C75BB;           /* bleu du logo un ton plus profond : titres, fonds colorés (7:1 avec le blanc) */
+  --ink-2: #1C75BB;
+  --blue-700: #1C75BB;
   --blue-50: #F0F6FA;
   --blue-100: #DBE9F4;
-  --teal-600: #1C75BC;
+  --teal-600: #1C75BB;
   --teal-50: #EDF8F9;
   --teal-100: #d7eff1;
   --cream: #F3F8FC;         /* ivoire chaud */
@@ -1916,7 +1916,7 @@ strong { font-weight: 700; }
 .icon-badge { background: var(--teal-50); color: var(--teal-600); }
 
 /* Bandeau d'appel à l'action et grand encadré RDV : dégradé des deux pantones, adouci */
-.cta-band, .home-cta { background: linear-gradient(120deg, var(--blue) 0%, #1C75BC 55%, var(--teal) 100%); }
+.cta-band, .home-cta { background: linear-gradient(120deg, var(--blue) 0%, #1C75BB 55%, var(--teal) 100%); }
 .cta-band::before, .home-cta::after { border-color: rgba(255, 255, 255, .1); }
 .home-cta h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
 .home-cta .tel { font-weight: 700; letter-spacing: 0; }
@@ -2075,3 +2075,12 @@ strong { font-weight: 700; }
 @media (max-width: 1240px) { .hdr-tel { display: none; } }
 /* Quand la place manque, seule la pastille téléphone reste (le numéro s'affiche dès 1600 px) */
 @media (max-width: 1599px) { .hdr-tel-num { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .header-rdv { gap: 10px; } }
+
+/* ---------- Logo vectoriel (SVG de la charte) + « Paola Orlando » en texte ---------- */
+.brand { gap: 3px; }
+.brand img.brand-logo, .brand:has(.brand-sig) img.brand-logo { height: 32px; width: auto; }
+.brand-name { display: block; font-size: .6rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; line-height: 1; color: var(--blue); white-space: nowrap; }
+.brand .brand-sig { margin-top: 3px; }
+@media (min-width: 1241px) and (max-width: 1400px) { .brand img.brand-logo, .brand:has(.brand-sig) img.brand-logo { height: 28px; } .brand-name { font-size: .56rem; } }
+.footer-wordmark { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.footer-brand .footer-wordmark img.brand-logo { height: 30px; width: auto; margin: 0; }

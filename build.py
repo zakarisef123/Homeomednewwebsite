@@ -137,15 +137,15 @@ def icon(name, cls=""):
 #   bg   : fond du haut de page               soft : forme colorée derrière la photo
 #   motif : deux icônes répétées en fond
 THEMES = {
-    "enfant": dict(c600="#15588E", c="#1C75BC", c50="#E9F2F9", c100="#C0D9EC", bg="#E4EFF7", soft="#B4D1E9", motif=("block", "star")),
-    "femme": dict(c600="#1C75BC", c="#4D93CB", c50="#F0F6FA", c100="#C6DCEE", bg="#EAF2F9", soft="#CDE0F0", motif=("flower", "moon")),
-    "orl": dict(c600="#15568B", c="#1C75BC", c50="#EAF7F8", c100="#CCEBED", bg="#E3F4F5", soft="#C1E7EA", motif=("leaf", "wind")),
-    "onco": dict(c600="#1C75BC", c="#74ABD6", c50="#F0F6FB", c100="#D8E8F4", bg="#EDF4FA", soft="#CFE2F1", motif=("ribbon", "heart")),
-    "tdah": dict(c600="#1C75BC", c="#6FA7D4", c50="#EEF5FA", c100="#D0E2F1", bg="#ECF4FA", soft="#C6DCEE", motif=("star", "spark")),
-    "sommeil": dict(c600="#1C75BC", c="#6AC4CC", c50="#F0F6FB", c100="#DAE8F4", bg="#EFF5FA", soft="#D3E4F2", motif=("moon", "star")),
-    "allaitement": dict(c600="#1C75BC", c="#6AC4CC", c50="#EFF5FA", c100="#CEE1F1", bg="#E6F0F7", soft="#BFD8EC", motif=("drop", "heart")),
-    "autres": dict(c600="#1C75BC", c="#1C75BC", c50="#E7F6F7", c100="#D2EDEF", bg="#E9F6F7", soft="#CCEBED", motif=("leaf", "spark")),
-    "insomnie": dict(c600="#1C75BC", c="#6AC4CC", c50="#EEF8F9", c100="#D3EEF0", bg="#E4F4F6", soft="#CAEAED", motif=("star", "moon")),
+    "enfant": dict(c600="#15588E", c="#1C75BB", c50="#E9F2F9", c100="#C0D9EC", bg="#E4EFF7", soft="#B4D1E9", motif=("block", "star")),
+    "femme": dict(c600="#1C75BB", c="#4D93CB", c50="#F0F6FA", c100="#C6DCEE", bg="#EAF2F9", soft="#CDE0F0", motif=("flower", "moon")),
+    "orl": dict(c600="#15568B", c="#1C75BB", c50="#EAF7F8", c100="#CCEBED", bg="#E3F4F5", soft="#C1E7EA", motif=("leaf", "wind")),
+    "onco": dict(c600="#1C75BB", c="#74ABD6", c50="#F0F6FB", c100="#D8E8F4", bg="#EDF4FA", soft="#CFE2F1", motif=("ribbon", "heart")),
+    "tdah": dict(c600="#1C75BB", c="#6FA7D4", c50="#EEF5FA", c100="#D0E2F1", bg="#ECF4FA", soft="#C6DCEE", motif=("star", "spark")),
+    "sommeil": dict(c600="#1C75BB", c="#69C3CB", c50="#F0F6FB", c100="#DAE8F4", bg="#EFF5FA", soft="#D3E4F2", motif=("moon", "star")),
+    "allaitement": dict(c600="#1C75BB", c="#69C3CB", c50="#EFF5FA", c100="#CEE1F1", bg="#E6F0F7", soft="#BFD8EC", motif=("drop", "heart")),
+    "autres": dict(c600="#1C75BB", c="#1C75BB", c50="#E7F6F7", c100="#D2EDEF", bg="#E9F6F7", soft="#CCEBED", motif=("leaf", "spark")),
+    "insomnie": dict(c600="#1C75BB", c="#69C3CB", c50="#EEF8F9", c100="#D3EEF0", bg="#E4F4F6", soft="#CAEAED", motif=("star", "moon")),
 }
 # Page (adresse française) → thème ; la version anglaise suit automatiquement.
 PAGE_THEMES = {
@@ -236,14 +236,14 @@ def _night_stars(n, w, h, seed):
 def deco(key):
     if key == "enfant":
         return f"""<div class="deco u-dots" aria-hidden="true"></div><div class="deco u-sun" aria-hidden="true"></div>
-<svg class="deco u-squiggle" viewBox="0 0 120 60" aria-hidden="true"><path d="M10 40 Q25 10 45 35 T85 30 T115 25" fill="none" stroke="#1C75BC" stroke-width="4" stroke-linecap="round"/></svg>
+<svg class="deco u-squiggle" viewBox="0 0 120 60" aria-hidden="true"><path d="M10 40 Q25 10 45 35 T85 30 T115 25" fill="none" stroke="#1C75BB" stroke-width="4" stroke-linecap="round"/></svg>
 <svg class="deco u-star1" viewBox="0 0 24 24" aria-hidden="true" fill="#6BA5D3">{_STAR}</svg>
-<svg class="deco u-star2" viewBox="0 0 24 24" aria-hidden="true" fill="#1C75BC">{_STAR}</svg>"""
+<svg class="deco u-star2" viewBox="0 0 24 24" aria-hidden="true" fill="#1C75BB">{_STAR}</svg>"""
     if key == "femme":
         return '<div class="deco u-ring1" aria-hidden="true"></div><div class="deco u-ring2" aria-hidden="true"></div>'
     if key == "orl":
-        return """<svg class="deco u-euca" viewBox="0 0 400 400" fill="none" stroke="#6AC4CC" stroke-width="1.4" aria-hidden="true"><path d="M380 20 C300 120 260 220 120 380"/><path d="M330 90c-50-10-80 10-90 40 45 15 80-5 90-40z"/><path d="M300 150c40-30 80-25 95 0-35 30-75 25-95 0z"/><path d="M260 200c-50-5-80 20-85 50 45 10 80-15 85-50z"/><path d="M230 260c40-30 80-25 95 0-35 30-75 25-95 0z"/><path d="M190 310c-50-5-80 20-85 50 45 10 80-15 85-50z"/></svg>
-<svg class="deco u-euca2" viewBox="0 0 400 400" fill="none" stroke="#6AC4CC" stroke-width="1.4" aria-hidden="true"><path d="M20 380 C100 280 140 180 280 20"/><path d="M70 310c50 10 80-10 90-40-45-15-80 5-90 40z"/><path d="M100 250c-40 30-80 25-95 0 35-30 75-25 95 0z"/><path d="M140 200c50 5 80-20 85-50-45-10-80 15-85 50z"/></svg>"""
+        return """<svg class="deco u-euca" viewBox="0 0 400 400" fill="none" stroke="#69C3CB" stroke-width="1.4" aria-hidden="true"><path d="M380 20 C300 120 260 220 120 380"/><path d="M330 90c-50-10-80 10-90 40 45 15 80-5 90-40z"/><path d="M300 150c40-30 80-25 95 0-35 30-75 25-95 0z"/><path d="M260 200c-50-5-80 20-85 50 45 10 80-15 85-50z"/><path d="M230 260c40-30 80-25 95 0-35 30-75 25-95 0z"/><path d="M190 310c-50-5-80 20-85 50 45 10 80-15 85-50z"/></svg>
+<svg class="deco u-euca2" viewBox="0 0 400 400" fill="none" stroke="#69C3CB" stroke-width="1.4" aria-hidden="true"><path d="M20 380 C100 280 140 180 280 20"/><path d="M70 310c50 10 80-10 90-40-45-15-80 5-90 40z"/><path d="M100 250c-40 30-80 25-95 0 35-30 75-25 95 0z"/><path d="M140 200c50 5 80-20 85-50-45-10-80 15-85 50z"/></svg>"""
     if key == "tdah":
         return ""
     if key == "sommeil":
@@ -782,7 +782,7 @@ def header(root, nav, path=""):
 <header class="site-header">
   <div class="container wide header-inner">
     <a class="brand" href="{root}" aria-label="HOMEOMED – Paola Orlando – accueil">
-      <img src="{root}assets/img/logo.webp" alt="HOMEOMED – Paola Orlando" width="640" height="157">{sig}
+      <img class="brand-logo" src="{root}assets/img/logo.svg" alt="HOMEOMED – Paola Orlando" width="498" height="96"><span class="brand-name" aria-hidden="true">Paola Orlando</span>{sig}
     </a>
     <nav class="main-nav" id="menu" aria-label="Navigation principale">
       <ul>
@@ -859,7 +859,7 @@ def footer(root, nav=""):
   <div class="container">
     <div class="footer-grid{' four' if homeo_col == '' else ''}">
       <div class="footer-brand">
-        <div class="footer-logo">{emblem_img(root, "footer-emblem")}<img src="{root}assets/img/logo.webp" alt="HOMEOMED – Paola Orlando" width="640" height="157" loading="lazy"></div>
+        <div class="footer-logo">{emblem_img(root, "footer-emblem")}<span class="footer-wordmark"><img class="brand-logo" src="{root}assets/img/logo.svg" alt="HOMEOMED – Paola Orlando" width="498" height="96" loading="lazy"><span class="brand-name" aria-hidden="true">Paola Orlando</span></span></div>
         <p>{FOOTER_INTRO[uni]}</p>
         <div class="socials">
           <a href="{FACEBOOK}" target="_blank" rel="noopener" aria-label="Facebook">{icon("facebook")}</a>
