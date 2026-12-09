@@ -808,6 +808,154 @@ def sep_line(shape, gid):
     return f'<svg viewBox="0 0 720 64" preserveAspectRatio="xMidYMid meet">{grad}{d}</svg>'
 
 
+
+# ---------- Décors dessinés (feuilles, cœurs, lune…) selon le thème de la page ----------
+_B, _T = "#1C75BB", "#69C3CB"
+
+
+def _stem(c=_T, flip=False):
+    leaves = "".join(
+        f'<g transform="translate({x} {y}) rotate({r}) scale({k})"><path d="M0 0 C12 -20 40 -26 62 -14 C42 4 16 8 0 0 Z" '
+        f'fill="{c}" fill-opacity=".13"/><path d="M2 -1 C20 -9 40 -12 60 -14"/></g>'
+        for x, y, r, k in [(52, 270, -55, 1), (64, 232, 30, .9), (78, 196, -50, .85), (94, 160, 28, .8),
+                           (110, 128, -45, .7), (128, 96, 26, .65), (146, 66, -38, .55)])
+    fl = ' style="transform:scaleX(-1)"' if flip else ""
+    return (f'<svg viewBox="0 0 200 320" fill="none" stroke="{c}" stroke-width="1.7" stroke-linecap="round" '
+            f'stroke-linejoin="round"{fl}><path d="M40 318 C50 240 90 170 160 40"/>{leaves}'
+            f'<circle cx="160" cy="40" r="5" fill="{c}" fill-opacity=".35" stroke="none"/></svg>')
+
+
+def _flower(c=_T):
+    petals = "".join(f'<ellipse cx="40" cy="22" rx="10" ry="16" transform="rotate({a} 40 40)"/>' for a in (0, 72, 144, 216, 288))
+    return (f'<svg viewBox="0 0 80 80" fill="{c}" fill-opacity=".16" stroke="{c}" stroke-width="1.3">{petals}'
+            f'<circle cx="40" cy="40" r="6" fill="{_B}" fill-opacity=".4" stroke="none"/></svg>')
+
+
+def _granules():
+    dots = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{_B if i % 3 == 0 else _T}" fill-opacity="{.16 if i % 2 == 0 else .26}"/>'
+                   for i, (x, y, r) in enumerate([(20, 30, 7), (48, 18, 5), (70, 44, 8), (104, 26, 6), (130, 52, 7),
+                                                  (40, 74, 6), (88, 84, 9), (120, 96, 5), (150, 20, 4)]))
+    return f'<svg viewBox="0 0 160 120">{dots}</svg>'
+
+
+def _heart(c=_B):
+    return (f'<svg viewBox="0 0 60 56" fill="{c}" fill-opacity=".09" stroke="{c}" stroke-width="2" stroke-linejoin="round">'
+            '<path d="M30 50 C10 36 4 26 4 17 C4 9 10 4 17 4 C23 4 27 8 30 12 C33 8 37 4 43 4 C50 4 56 9 56 17 C56 26 50 36 30 50 Z"/></svg>')
+
+
+def _hearts():
+    h = lambda x, y, k, c, o: (f'<path transform="translate({x} {y}) scale({k})" d="M0 16 C-12 8 -16 2 -16 -4 C-16 -9 -12 -12 -8 -12 '
+                               f'C-4 -12 -2 -10 0 -7 C2 -10 4 -12 8 -12 C12 -12 16 -9 16 -4 C16 2 12 8 0 16 Z" fill="{c}" '
+                               f'fill-opacity="{o}" stroke="{c}" stroke-width="1.5" stroke-linejoin="round"/>')
+    return f'<svg viewBox="0 0 140 110">{h(44, 46, 1.9, _B, .08)}{h(104, 30, 1.1, _T, .2)}{h(98, 84, .8, _T, .12)}<circle cx="16" cy="92" r="3" fill="{_T}"/><circle cx="128" cy="64" r="2.5" fill="{_B}" fill-opacity=".5"/></svg>'
+
+
+def _path():
+    return (f'<svg viewBox="0 0 300 120" fill="none" stroke="{_T}" stroke-width="2.4" stroke-dasharray="1 10" '
+            'stroke-linecap="round"><path d="M10 100 C70 20 140 120 200 50 S280 20 292 30"/></svg>')
+
+
+def _moon(c=_B):
+    return (f'<svg viewBox="0 0 120 120" fill="{c}" fill-opacity=".08" stroke="{c}" stroke-width="2">'
+            '<path d="M78 20 A42 42 0 1 0 100 86 A34 34 0 1 1 78 20 Z"/></svg>')
+
+
+def _stars():
+    st = lambda x, y, k, c: (f'<path transform="translate({x} {y}) scale({k})" d="M0 -17 L4 -4 L17 0 L4 4 L0 17 L-4 4 L-17 0 L-4 -4 Z" '
+                             f'fill="{c}" fill-opacity=".2" stroke="{c}" stroke-width="1.4" stroke-linejoin="round"/>')
+    return f'<svg viewBox="0 0 140 100">{st(30, 30, 1, _T)}{st(100, 22, .6, _B)}{st(78, 74, .8, _T)}<circle cx="120" cy="66" r="3" fill="{_T}"/><circle cx="56" cy="88" r="2.5" fill="{_B}" fill-opacity=".5"/></svg>'
+
+
+def _cloud():
+    return (f'<svg viewBox="0 0 200 100" fill="{_T}" fill-opacity=".12" stroke="{_T}" stroke-width="1.6">'
+            '<path d="M40 80 C15 80 12 52 34 48 C34 26 62 18 76 34 C86 12 124 12 132 38 C158 32 176 50 166 70 C180 74 176 92 160 90 L46 90 C40 90 38 84 40 80 Z"/></svg>')
+
+
+def _drops():
+    d = lambda x, y, k, c: (f'<path transform="translate({x} {y}) scale({k})" d="M0 -20 C0 -20 14 -4 14 6 A14 14 0 0 1 -14 6 C-14 -4 0 -20 0 -20 Z" '
+                            f'fill="{c}" fill-opacity=".14" stroke="{c}" stroke-width="1.6"/>')
+    return f'<svg viewBox="0 0 120 100">{d(36, 40, 1.2, _T)}{d(86, 30, .8, _B)}{d(74, 78, .6, _T)}</svg>'
+
+
+# (grand motif, largeur), (petit motif, largeur) — en alternance de section en section
+DECO_SMALL = {"homeo": [(_flower, ()), (_granules, ())], "parent": [(_heart, ()), (_hearts, ())],
+              "sleep": [(_stars, ()), (_moon, (_T,))], "milk": [(_drops, ()), (_heart, ())]}
+DECO_SETS = {
+    "homeo": [((_stem, ()), 170, (_granules, ()), 140), ((_flower, ()), 80, (_stem, (_B, True)), 130),
+              ((_stem, (_B,)), 160, (_flower, (_B,)), 64), ((_granules, ()), 150, (_stem, (_T, True)), 120)],
+    "parent": [((_hearts, ()), 150, (_path, ()), 220), ((_stem, ()), 160, (_heart, ()), 58),
+               ((_heart, (_T,)), 80, (_hearts, ()), 120), ((_path, ()), 230, (_stem, (_B, True)), 120)],
+    "sleep": [((_moon, ()), 100, (_stars, ()), 130), ((_cloud, ()), 190, (_moon, (_T,)), 70),
+              ((_stars, ()), 150, (_cloud, ()), 150), ((_moon, (_T,)), 90, (_stars, ()), 120)],
+    "milk": [((_drops, ()), 130, (_heart, ()), 56), ((_stem, ()), 150, (_drops, ()), 100),
+             ((_heart, (_T,)), 76, (_stem, (_B, True)), 120)],
+}
+
+
+def deco_key(uni, theme):
+    if theme in ("insomnie", "sommeil") or uni == "insomnie":
+        return "sleep"
+    if theme == "allaitement":
+        return "milk"
+    return "parent" if uni == "parent" else "homeo"
+
+
+def add_section_decor(body, uni, theme):
+    key = deco_key(uni, theme)
+    sets, small, n = DECO_SETS[key], DECO_SMALL[key], [0]
+
+    def rep(m):
+        cls = m.group(2)
+        if "tight" in cls or "not-found" in cls:
+            return m.group(0)
+        (f1, a1), w1, (f2, a2), w2 = sets[n[0] % len(sets)]
+        side = "r" if n[0] % 2 else "l"
+        n[0] += 1
+        return (m.group(0) + f'<div class="sdeco sdeco-{side}" aria-hidden="true">'
+                f'<span class="sd1" style="--w:{w1}px">{f1(*a1)}</span>'
+                f'<span class="sd2" style="--w:{w2}px">{f2(*a2)}</span>'
+                f'<span class="sd3" style="--w:76px">{small[0][0](*small[0][1])}</span>'
+                f'<span class="sd4" style="--w:110px">{small[1][0](*small[1][1])}</span></div>')
+    body = re.sub(r'(<section class="(section[^"]*)"[^>]*>)', rep, body)
+    # Bandeaux bleus « Prendre rendez-vous » : branches blanches de chaque côté
+    mb = (f'<div class="mbdeco" aria-hidden="true"><span class="mb-l">{_stem("#ffffff")}</span>'
+          f'<span class="mb-r">{_stem("#ffffff", True)}</span></div>')
+    return re.sub(r'(<section class="meetband"[^>]*>)', r'\1' + mb.replace("\\", "\\\\"), body)
+
+
+def funnel_illustration(root):
+    """Accueil, « Comment ça se passe ? » : arche illustrée (caducée, branches, repères)."""
+    ic = {"clock": '<path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/>',
+          "pin": '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+          "shield": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'}
+
+    def pill(i, t, sub, cls):
+        return (f'<div class="arch-pill {cls}"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+                f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ic[i]}</svg></span>'
+                f'<span><b>{t}</b><small>{sub}</small></span></div>')
+    return f"""<div class="arch-illu">
+  <div class="arch" aria-hidden="true"><div class="arch-in"></div>
+    <span class="arch-stem l">{_stem()}</span><span class="arch-stem r">{_stem(_B, True)}</span>
+    <span class="arch-fl f1">{_flower()}</span><span class="arch-fl f2">{_flower(_B)}</span>
+    <span class="arch-gr">{_granules()}</span>
+    <span class="arch-emb">{emblem_img(root)}</span>
+  </div>
+  {pill("clock", "75 – 90 min", "Première consultation", "p1")}
+  {pill("pin", "Pully · Fribourg", "Au cabinet ou en visio", "p2")}
+  {pill("shield", "ASCA · RME · Visana", "Remboursé par les complémentaires", "p3")}
+</div>"""
+
+
+def faq_bubbles():
+    return f"""<div class="faq-illu" aria-hidden="true"><svg viewBox="0 0 340 220" fill="none">
+<defs><linearGradient id="fqg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{_B}"/><stop offset="1" stop-color="{_T}"/></linearGradient></defs>
+<path d="M40 20h150a26 26 0 0 1 26 26v62a26 26 0 0 1-26 26H96l-30 26v-26H40a26 26 0 0 1-26-26V46a26 26 0 0 1 26-26z" fill="url(#fqg)" opacity=".92"/>
+<path d="M100 56c3-9 11-13 19-12 9 1 15 8 14 16-1 6-5 9-10 12-4 2-5 4-5 9" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="118" cy="104" r="6" fill="#fff"/>
+<path d="M190 92h110a22 22 0 0 1 22 22v50a22 22 0 0 1-22 22h-8v24l-26-24h-76a22 22 0 0 1-22-22v-50a22 22 0 0 1 22-22z" fill="#fff" stroke="{_T}" stroke-width="2"/>
+<circle cx="222" cy="140" r="6" fill="{_T}"/><circle cx="246" cy="140" r="6" fill="{_T}" fill-opacity=".7"/><circle cx="270" cy="140" r="6" fill="{_T}" fill-opacity=".45"/>
+</svg><span class="fq-stem">{_stem()}</span></div>"""
+
+
 def add_separators(body, root, uni, theme):
     ic = {"parent": "heart", "insomnie": "moon"}.get(uni, "leaf")
     ic = {"sommeil": "moon", "allaitement": "drop", "insomnie": "moon"}.get(theme, ic)
@@ -1095,6 +1243,7 @@ def page(meta, body):
     uni = NAV_UNIVERSE.get(meta.get("nav", ""))
     theme = PAGE_THEMES.get(fr_path)
     body = add_separators(body, root, uni, theme)
+    body = add_section_decor(body, uni, theme)
     body_cls = " ".join(c for c in (f"u-{uni}" if uni else "", f"t-{theme}" if theme else "") if c)
     out = f"""<!doctype html>
 <html lang="{'en' if lang == 'en' else 'fr-CH'}">
@@ -1325,7 +1474,9 @@ def expand(body, root):
         if key == "funnel" or key.startswith("funnel:"):
             return cta_band(root)
         if key == "funnel-card" or key.startswith("funnel-card:"):
-            return ""
+            return funnel_illustration(root)
+        if key == "faq-bubbles":
+            return faq_bubbles()
         if key == "svc-filter":
             return svc_filter(root)
         if key == "svc-tiles":

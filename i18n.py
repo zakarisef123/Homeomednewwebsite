@@ -422,3 +422,10 @@ EN = {
     "Coaching parental : vue d’ensemble": "Parent coaching: overview",
     "Insomnie – TCC-i : vue d’ensemble": "Insomnia – CBT-I: overview",
 }
+
+# Repères de l'illustration « Comment ça se passe ? » (accueil)
+EN.update({
+    "Première consultation": "First consultation",
+    "Au cabinet ou en visio": "In person or by video",
+    "Remboursé par les complémentaires": "Covered by supplementary insurance",
+})
