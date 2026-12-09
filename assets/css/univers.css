@@ -734,3 +734,13 @@ main .faq details[open] { border-left: 0; box-shadow: inset 3px 0 0 #6AC4CC, 0 1
 
 /* Pied de page clair : titres de colonnes lisibles (bleu du logo) */
 .site-footer .footer-h, .site-footer h4 { color: var(--ink); }
+
+/* ---------- Caducée à l'anneau (emblème du logo) ---------- */
+.meetband-emblem { display: grid; place-items: center; width: 100px; height: 100px; margin: 0 auto 20px; border-radius: 50%; background: #fff; box-shadow: 0 16px 34px rgba(8, 30, 52, .25); }
+.meetband-emblem img { height: 76px; width: auto; }
+.sig-wrap { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+.sig-emblem { height: 92px; width: auto; flex: none; }
+.footer-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 1.2rem; }
+.footer-logo img:not(.footer-emblem) { margin: 0 !important; min-width: 0; }
+.footer-brand .footer-emblem { height: 60px; width: auto; flex: none; margin: 0; }
+@media (max-width: 600px) { .meetband-emblem { width: 84px; height: 84px; } .meetband-emblem img { height: 62px; } .sig-emblem { height: 72px; } }
