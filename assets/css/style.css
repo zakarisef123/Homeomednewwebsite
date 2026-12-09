@@ -2064,10 +2064,14 @@ strong { font-weight: 700; }
   .brand img { height: 34px; }
 }
 
-/* Téléphone sous « Prendre rendez-vous » (plus d'e-mail dans la barre du haut) */
-.header-rdv { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.hdr-tel { display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; font-weight: 700; line-height: 1.2; color: var(--ink); text-decoration: none; white-space: nowrap; }
-.hdr-tel svg { width: 14px; height: 14px; flex: none; color: var(--teal-600); }
+/* Téléphone à gauche de « Prendre rendez-vous » (plus d'e-mail dans la barre du haut) */
+.header-rdv { display: flex; flex-direction: row; align-items: center; gap: 14px; }
+.hdr-tel { display: inline-flex; align-items: center; gap: 8px; font-size: .92rem; font-weight: 700; line-height: 1.2; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.hdr-tel-ic { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--teal-50); border: 1px solid var(--teal-100); color: var(--teal-600); flex: none; transition: background .2s ease, color .2s ease; }
+.hdr-tel-ic svg { width: 17px; height: 17px; }
 .hdr-tel:hover { color: var(--blue); }
+.hdr-tel:hover .hdr-tel-ic { background: var(--blue); border-color: var(--blue); color: #fff; }
 @media (min-width: 1241px) { .topbar .tb-right > a.tb-phone { display: none; } }
 @media (max-width: 1240px) { .hdr-tel { display: none; } }
+/* Quand la place manque, seule la pastille téléphone reste (le numéro s'affiche dès 1600 px) */
+@media (max-width: 1599px) { .hdr-tel-num { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .header-rdv { gap: 10px; } }
