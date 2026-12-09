@@ -2063,3 +2063,11 @@ strong { font-weight: 700; }
   .header-cta { padding-inline: 1em; font-size: .86rem; }
   .brand img { height: 34px; }
 }
+
+/* Téléphone sous « Prendre rendez-vous » (plus d'e-mail dans la barre du haut) */
+.header-rdv { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.hdr-tel { display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; font-weight: 700; line-height: 1.2; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.hdr-tel svg { width: 14px; height: 14px; flex: none; color: var(--teal-600); }
+.hdr-tel:hover { color: var(--blue); }
+@media (min-width: 1241px) { .topbar .tb-right > a.tb-phone { display: none; } }
+@media (max-width: 1240px) { .hdr-tel { display: none; } }
