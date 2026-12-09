@@ -754,3 +754,6 @@ main .faq details[open] { border-left: 0; box-shadow: inset 3px 0 0 #69C3CB, 0 1
 .sep-md.ic{width:50px;height:50px;border:1.5px solid rgba(105,195,203,.7);background:#fff}
 .sep-md.ic svg{width:24px;height:24px;fill:rgba(105,195,203,.18);stroke:#1C75BB}
 @media (max-width:600px){.sep-in{height:52px}.sep-md{width:56px;height:56px}.sep-md img{height:40px}.sep-md.ic{width:44px;height:44px}}
+
+/* Logo seul (caducée) dans le pied de page */
+.site-footer .footer-brand .footer-emblem{height:88px;width:auto}
