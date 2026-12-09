@@ -2084,3 +2084,9 @@ strong { font-weight: 700; }
 @media (min-width: 1241px) and (max-width: 1400px) { .brand img.brand-logo, .brand:has(.brand-sig) img.brand-logo { height: 28px; } .brand-name { font-size: .56rem; } }
 .footer-wordmark { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .footer-brand .footer-wordmark img.brand-logo { height: 30px; width: auto; margin: 0; }
+
+/* Logo = caducée seul (en-tête et pied de page) */
+.brand img.brand-emblem { height: 64px; width: auto; display: block; }
+
+@media (max-width: 1240px) { .brand img.brand-emblem { height: 52px; } }
+@media (max-width: 600px) { .brand img.brand-emblem { height: 46px; } }

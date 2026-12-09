@@ -842,7 +842,6 @@ def header(root, nav, path=""):
         return " is-current" if nav == key else ""
 
     uni = NAV_UNIVERSE.get(nav)
-    sig = f'<span class="brand-sig">{UNIVERSES[uni]["label"]}</span>' if uni else ""
     return f"""<a class="skip-link" href="#contenu">Aller au contenu</a>
 <div class="topbar">
   <div class="container wide topbar-in">
@@ -857,7 +856,7 @@ def header(root, nav, path=""):
 <header class="site-header">
   <div class="container wide header-inner">
     <a class="brand" href="{root}" aria-label="HOMEOMED – Paola Orlando – accueil">
-      <img class="brand-logo" src="{root}assets/img/logo.svg" alt="HOMEOMED – Paola Orlando" width="498" height="96"><span class="brand-name" aria-hidden="true">Paola Orlando</span>{sig}
+      <img class="brand-emblem" src="{root}assets/img/emblem.webp" alt="HOMEOMED – Paola Orlando" width="164" height="240">
     </a>
     <nav class="main-nav" id="menu" aria-label="Navigation principale">
       <ul>
@@ -934,7 +933,7 @@ def footer(root, nav=""):
   <div class="container">
     <div class="footer-grid{' four' if homeo_col == '' else ''}">
       <div class="footer-brand">
-        <div class="footer-logo">{emblem_img(root, "footer-emblem")}<span class="footer-wordmark"><img class="brand-logo" src="{root}assets/img/logo.svg" alt="HOMEOMED – Paola Orlando" width="498" height="96" loading="lazy"><span class="brand-name" aria-hidden="true">Paola Orlando</span></span></div>
+        <div class="footer-logo"><img class="footer-emblem" src="{root}assets/img/emblem.webp" alt="HOMEOMED – Paola Orlando" width="164" height="240" loading="lazy"></div>
         <p>{FOOTER_INTRO[uni]}</p>
         <div class="socials">
           <a href="{FACEBOOK}" target="_blank" rel="noopener" aria-label="Facebook">{icon("facebook")}</a>
