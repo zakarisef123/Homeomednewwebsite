@@ -757,3 +757,38 @@ main .faq details[open] { border-left: 0; box-shadow: inset 3px 0 0 #69C3CB, 0 1
 
 /* Logo seul (caducée) dans le pied de page */
 .site-footer .footer-brand .footer-emblem{height:88px;width:auto}
+
+/* ============ DÉCORS DESSINÉS (motifs du thème de la page) ============ */
+main .section{position:relative;isolation:isolate}
+.sdeco{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.sdeco>span{position:absolute;display:block;width:min(var(--w),calc((100vw - 1240px) / 2 + var(--gutter,24px) + 16px))}
+.sdeco svg,.mbdeco svg,.arch svg,.faq-illu svg{display:block;width:100%;height:auto}
+.sd1,.sd3{left:max(8px,calc(50% - 712px))}.sd2,.sd4{right:max(8px,calc(50% - 712px))}
+.sd1{top:30px}.sd2{bottom:30px}.sd3{top:1000px}.sd4{top:2000px}
+.sdeco-r .sd1,.sdeco-r .sd3{left:auto;right:max(8px,calc(50% - 712px))}
+.sdeco-r .sd2,.sdeco-r .sd4{right:auto;left:max(8px,calc(50% - 712px))}
+@media (max-width:1299px){.sdeco{display:none}}
+.meetband{position:relative;isolation:isolate;overflow:hidden}
+.mbdeco{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.32}
+.mbdeco span{position:absolute;bottom:-14px;width:190px}
+.mb-l{left:max(0px,calc(50% - 620px))}.mb-r{right:max(0px,calc(50% - 620px))}
+@media (max-width:700px){.mbdeco span{width:110px}.mbdeco{opacity:.22}}
+/* Accueil : arche illustrée */
+.arch-illu{position:relative;max-width:430px;height:540px;margin:10px auto 0}
+.arch{position:absolute;inset:0;border-radius:215px 215px 28px 28px;background:linear-gradient(165deg,#E6F1FA,#E2F4F5 60%,#F3FAFB);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(105,195,203,.25)}
+.arch-in{position:absolute;inset:16px;border-radius:200px 200px 18px 18px;border:1.5px dashed rgba(28,117,187,.28)}
+.arch-stem{position:absolute;bottom:-6px;width:190px}.arch-stem.l{left:-10px}.arch-stem.r{right:-10px}
+.arch-fl{position:absolute;width:54px}.arch-fl.f1{top:120px;left:70px}.arch-fl.f2{top:180px;right:64px;width:42px}
+.arch-gr{position:absolute;top:60px;left:50%;width:170px;transform:translateX(-50%)}
+.arch-emb{position:absolute;top:150px;left:50%;transform:translateX(-50%);width:150px;height:150px;border-radius:50%;display:grid;place-items:center;border:3px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#1C75BB,#69C3CB) border-box;box-shadow:0 18px 40px rgba(28,117,187,.18)}
+.arch-emb img{height:112px;width:auto}
+.arch-pill{position:absolute;z-index:2;display:flex;align-items:center;gap:12px;background:#fff;border-radius:18px;padding:12px 18px 12px 12px;box-shadow:0 14px 34px rgba(16,58,94,.13)}
+.arch-pill .pi{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(120deg,#1C75BB,#69C3CB);flex:none}.arch-pill .pi svg{width:20px;height:20px}
+.arch-pill b{display:block;color:#1C75BB;font-size:15px;line-height:1.3}.arch-pill small{display:block;color:var(--text,#5d6b78);font-size:12.5px;line-height:1.3}
+.arch-pill.p1{top:70px;left:-34px}.arch-pill.p2{top:250px;right:-40px}.arch-pill.p3{bottom:56px;left:-20px}
+@media (max-width:1100px){.arch-pill.p1{left:0}.arch-pill.p2{right:0}.arch-pill.p3{left:0}}
+@media (max-width:900px){.arch-illu{display:none}}
+/* Accueil : bulles sous la FAQ */
+.faq-illu{position:relative;margin-top:38px;max-width:320px}.faq-illu>svg{position:relative;z-index:1}
+.fq-stem{position:absolute;width:120px;left:-40px;bottom:-60px}
+@media (max-width:900px){.faq-illu{display:none}}
