@@ -656,3 +656,78 @@ main .link-arrow { color: var(--acc); }
 
 /* Bandeau final « Et si on commençait ? » = « Faisons connaissance » */
 main .meetband .btn-row { justify-content: center; }
+
+/* ==========================================================================
+   MÉLANGE DES DEUX BLEUS DU LOGO (bleu #1C75BC → turquoise #6AC4CC)
+   Dégradé franc sur les grandes surfaces et les détails, discret sur les
+   boutons pour garder un texte blanc bien lisible.
+   ========================================================================== */
+:root {
+  --grad: linear-gradient(120deg, #1C75BC 0%, #6AC4CC 100%);
+  --grad-soft: linear-gradient(135deg, #E9F6F7 0%, #EAF2FA 100%);
+  --grad-btn: linear-gradient(120deg, #1C75BC 0%, #1C75BC 25%, #3592C6 100%);
+  --grad-btn-h: linear-gradient(120deg, #17649F 0%, #1C75BC 45%, #3592C6 100%);
+  --grad-band: linear-gradient(125deg, #1C75BC 0%, #2786C2 50%, #4EAAC9 100%);
+}
+
+/* Boutons principaux */
+.btn-primary, .header-cta, .hc-btn, .btn-teal, main .btn:not(.btn-light):not(.btn-ghost):not(.btn-outline-blue):not(.btn-outline-light):not(.urgence-btn) {
+  background: var(--grad-btn); border-color: transparent; color: #fff;
+}
+.btn-primary:hover, .header-cta:hover, .hc-btn:hover, .btn-teal:hover, main .btn:not(.btn-light):not(.btn-ghost):not(.btn-outline-blue):not(.btn-outline-light):not(.urgence-btn):hover {
+  background: var(--grad-btn-h); color: #fff; box-shadow: 0 10px 26px rgba(53, 146, 198, .32);
+}
+
+/* Mots mis en avant dans les titres : dégradé bleu → turquoise */
+h1 em, h2 em, .hhero-card h1 em, main .section h2 em {
+  background: linear-gradient(100deg, #1C75BC 10%, #4FAFCB 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.phero h1 em, .meetband h2 em { background: none; color: #C9EDF0; -webkit-background-clip: border-box; background-clip: border-box; }
+
+/* Liserés des cartes : dégradé au lieu d'une couleur unie */
+.hc, .entry, .ap, main .card, main .testimonial, main .price-card, main .info-item, main .lieu-card, main .loc, main .review,
+main .symptom-card, main .spec-card, main .parent-card, main .svc-tile, main .access-item {
+  border-top: 3px solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box;
+}
+main .help-box {
+  border-top: 3px solid transparent;
+  background: linear-gradient(180deg, #fff 0%, #F5FAFC 100%) padding-box, var(--grad) border-box;
+}
+
+/* Pastilles d'icônes et numéros d'étapes : anneau dégradé */
+.ap-icon, main .icon-badge {
+  border: 3px solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box;
+  color: #1C75BC;
+}
+main .step::before, :root main .bg-ink.bg-ink .step::before {
+  border: 2px solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box, var(--grad) border-box;
+  color: #1C75BC;
+}
+.hdr-tel-ic { border: 0; background: var(--grad-soft); }
+.hdr-tel:hover .hdr-tel-ic { background: var(--grad); }
+
+/* Coches : pastille turquoise claire, coche bleue */
+main .checklist li::before, .hc .checklist li::before { background: linear-gradient(135deg, #DDF2F4 0%, #DCEAF6 100%); }
+main .checklist li::after, .hc .checklist li::after { background: #1C75BC; }
+
+/* Fonds : voile turquoise → bleu très clair */
+.hhero { background: linear-gradient(180deg, transparent 0%, transparent 62%, var(--cream) 62%), var(--grad-soft); }
+@media (max-width: 960px) { .hhero { background: linear-gradient(180deg, transparent 0%, transparent 70%, var(--cream) 70%), var(--grad-soft); } }
+:root main .bg-ink.bg-ink, :root body[class*="t-"] main .bg-ink.bg-ink { background: var(--grad-soft); }
+.page-hero { background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, var(--cream) 100%), var(--grad-soft); }
+
+/* Grand bandeau final */
+.meetband, :root main .cta-band.cta-band { background: var(--grad-band); }
+.meetband::after { background: rgba(106, 196, 204, .18); }
+
+/* Fins traits de rappel */
+.site-footer { border-top: 0; box-shadow: inset 0 3px 0 0 transparent; position: relative; }
+.site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--grad); }
+.hhero-portrait::before { border-color: rgba(106, 196, 204, .55); }
+.meet-photo::before, main .img-rounded::before { border-color: rgba(106, 196, 204, .55); }
+main .faq details[open] { border-left: 0; box-shadow: inset 3px 0 0 #6AC4CC, 0 10px 28px rgba(16, 66, 109, .06); }
