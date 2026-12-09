@@ -15,6 +15,7 @@ Aucune dépendance externe (Python 3.8+).
 """
 import html
 import json
+import math
 import re
 from datetime import date
 from pathlib import Path
@@ -759,6 +760,80 @@ def appel_btn(root, cls="btn btn-primary btn-lg"):
 NAV_UNIVERSE = {"homeo": "homeo", "parent": "parent", "insomnie": "insomnie"}
 
 
+# Séparateurs entre les sections (décoratifs, aria-hidden) : 6 formes en alternance,
+# au centre le caducée ou l'icône du thème de la page.
+SEP_SHAPES = ["wave", "vine", "line", "dots", "arc", "double"]
+SEP_ICONS = {
+    "leaf": '<path d="M5 19c1-8 6-13 14-14-1 8-6 13-14 14z"/><path d="M5 19l9-9"/>',
+    "heart": '<path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+    "moon": '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    "drop": '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+}
+
+
+def sep_line(shape, gid):
+    grad = (f'<defs><linearGradient id="{gid}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="720" y2="0"><stop offset="0" stop-color="#69C3CB" stop-opacity="0"/>'
+            '<stop offset=".3" stop-color="#69C3CB"/><stop offset=".5" stop-color="#1C75BB"/>'
+            '<stop offset=".7" stop-color="#69C3CB"/><stop offset="1" stop-color="#69C3CB" stop-opacity="0"/>'
+            '</linearGradient></defs>')
+    st = f'fill="none" stroke="url(#{gid})" stroke-width="2" stroke-linecap="round"'
+    if shape == "wave":
+        d = f'<path {st} d="M0 32 C120 6 240 58 360 32 S600 6 720 32"/>'
+    elif shape == "vine":
+        def bez(p0, p1, p2, p3, t):
+            return tuple((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * e
+                         for a, b, c, e in zip(p0, p1, p2, p3))
+        segs = [((20, 32), (140, 14), (240, 50), (360, 32)), ((360, 32), (480, 14), (580, 14), (700, 32))]
+        leaves = ""
+        for k, (seg, t) in enumerate([(0, .18), (0, .36), (0, .54), (0, .72), (1, .3), (1, .48), (1, .66), (1, .84)]):
+            x, y = bez(*segs[seg], t)
+            x2, y2 = bez(*segs[seg], t + .01)
+
+            ang = math.degrees(math.atan2(y2 - y, x2 - x)) + (-38 if k % 2 else 38) + (180 if seg == 0 else 0)
+            leaves += (f'<path transform="translate({x:.1f} {y:.1f}) rotate({ang:.0f})" '
+                       'd="M0 0 C5 -8 15 -10 22 -5 C15 2 7 3 0 0 Z" '
+                       'fill="#69C3CB" fill-opacity=".25" stroke="#69C3CB" stroke-width="1.1"/>')
+        d = f'<path {st} d="M20 32 C140 14 240 50 360 32 S580 14 700 32"/>{leaves}'
+    elif shape == "line":
+        d = f'<path {st} d="M40 32 H680"/>'
+    elif shape == "dots":
+        d = (f'<path fill="none" stroke="url(#{gid})" stroke-width="5" stroke-linecap="round" '
+             f'stroke-dasharray="0 14" d="M40 32 H680"/>')
+    elif shape == "arc":
+        d = f'<path {st} d="M20 50 C200 12 520 12 700 50"/>'
+    else:  # double
+        dia = "".join(f'<rect x="{x - 4}" y="28" width="8" height="8" transform="rotate(45 {x} 32)" fill="#69C3CB"/>'
+                      for x in (250, 470))
+        d = (f'<path {st} stroke-width="1.4" d="M60 28 H680"/><path {st} stroke-width="1.4" d="M40 36 H660"/>{dia}')
+    return f'<svg viewBox="0 0 720 64" preserveAspectRatio="xMidYMid meet">{grad}{d}</svg>'
+
+
+def add_separators(body, root, uni, theme):
+    ic = {"parent": "heart", "insomnie": "moon"}.get(uni, "leaf")
+    ic = {"sommeil": "moon", "allaitement": "drop", "insomnie": "moon"}.get(theme, ic)
+    pat = re.compile(r'</section>((?:\s|<!--.*?-->)*)<section class="(section[^"]*)"', re.S)
+    out, last, n = [], 0, 0
+    for m in pat.finditer(body):
+        prev = re.findall(r'<section class="([^"]*)"', body[:m.start()])
+        prev = prev[-1] if prev else ""
+        nxt = m.group(2)
+        if not prev.startswith("section") or "tight" in prev + nxt or "not-found" in prev + nxt:
+            continue
+        shape = SEP_SHAPES[n % len(SEP_SHAPES)]
+        if n % 2 == 0:
+            md = f'<span class="sep-md">{emblem_img(root)}</span>'
+        else:
+            md = (f'<span class="sep-md ic"><svg viewBox="0 0 24 24" stroke-width="1.7" stroke-linecap="round" '
+                  f'stroke-linejoin="round">{SEP_ICONS[ic]}</svg></span>')
+        sep = (f'<div class="sep sep-{shape}" aria-hidden="true"><div class="sep-in">'
+               f'{sep_line(shape, f"sepg{n}")}{md}</div></div>')
+        out.append(body[last:m.start()] + "</section>" + m.group(1) + sep + f'<section class="{nxt}"')
+        last = m.end()
+        n += 1
+    out.append(body[last:])
+    return "".join(out)
+
+
 def header(root, nav, path=""):
     def cur(key):
         return ' aria-current="page"' if nav == key else ""
@@ -1020,6 +1095,7 @@ def page(meta, body):
     body = expand(conditionals(body), root)
     uni = NAV_UNIVERSE.get(meta.get("nav", ""))
     theme = PAGE_THEMES.get(fr_path)
+    body = add_separators(body, root, uni, theme)
     body_cls = " ".join(c for c in (f"u-{uni}" if uni else "", f"t-{theme}" if theme else "") if c)
     out = f"""<!doctype html>
 <html lang="{'en' if lang == 'en' else 'fr-CH'}">

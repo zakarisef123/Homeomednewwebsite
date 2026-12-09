@@ -744,3 +744,13 @@ main .faq details[open] { border-left: 0; box-shadow: inset 3px 0 0 #69C3CB, 0 1
 .footer-logo img:not(.footer-emblem) { margin: 0 !important; min-width: 0; }
 .footer-brand .footer-emblem { height: 60px; width: auto; flex: none; margin: 0; }
 @media (max-width: 600px) { .meetband-emblem { width: 84px; height: 84px; } .meetband-emblem img { height: 62px; } .sig-emblem { height: 72px; } }
+
+/* ============ SÉPARATEURS ENTRE SECTIONS (trait + icône au milieu) ============ */
+.sep{position:relative;height:0;z-index:3;pointer-events:none}
+.sep-in{position:absolute;left:50%;top:0;width:min(720px,calc(100% - 32px));height:64px;transform:translate(-50%,-50%);display:grid;place-items:center}
+.sep-in>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sep-md{position:relative;width:68px;height:68px;border-radius:50%;display:grid;place-items:center;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#1C75BB,#69C3CB) border-box;box-shadow:0 10px 26px rgba(28,117,187,.16)}
+.sep-md img{height:48px;width:auto}
+.sep-md.ic{width:50px;height:50px;border:1.5px solid rgba(105,195,203,.7);background:#fff}
+.sep-md.ic svg{width:24px;height:24px;fill:rgba(105,195,203,.18);stroke:#1C75BB}
+@media (max-width:600px){.sep-in{height:52px}.sep-md{width:56px;height:56px}.sep-md img{height:40px}.sep-md.ic{width:44px;height:44px}}
