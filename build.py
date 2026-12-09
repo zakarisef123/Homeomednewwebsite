@@ -767,7 +767,6 @@ def header(root, nav, path=""):
     <span class="tb-status"><i aria-hidden="true"></i>Homéopathie &amp; coaching parental à Pully/Lausanne et Fribourg<span class="tb-extra">&nbsp;· visio possible</span></span>
     <div class="tb-right">
       <span class="tb-hours">Lun – ven · sur rendez-vous</span>
-      <a href="mailto:{EMAIL}">{EMAIL}</a>
       <a class="tb-phone" href="{PHONE_LINK}">{icon("phone")}{PHONE}</a>
       <!--LANGSWITCH-->
     </div>
@@ -811,7 +810,10 @@ def header(root, nav, path=""):
       </div>
     </nav>
     <div class="btn-row header-actions">
-      <a class="btn btn-primary header-cta" href="{root}prendre-rdv/">{icon("calendar")}Prendre rendez-vous</a>
+      <div class="header-rdv">
+        <a class="btn btn-primary header-cta" href="{root}prendre-rdv/">{icon("calendar")}Prendre rendez-vous</a>
+        <a class="hdr-tel" href="{PHONE_LINK}">{icon("phone")}{PHONE}</a>
+      </div>
       <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><span></span></button>
     </div>
   </div>
