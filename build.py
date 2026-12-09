@@ -137,15 +137,15 @@ def icon(name, cls=""):
 #   bg   : fond du haut de page               soft : forme colorée derrière la photo
 #   motif : deux icônes répétées en fond
 THEMES = {
-    "enfant": dict(c600="#8F6200", c="#E0A526", c50="#FFF7E3", c100="#FCE7B0", bg="#FFF5DC", soft="#FDE3A0", motif=("block", "star")),
-    "femme": dict(c600="#7A2E52", c="#C9A04F", c50="#FAF3F0", c100="#EBDCC9", bg="#F6EDF0", soft="#EAD3DE", motif=("flower", "moon")),
-    "orl": dict(c600="#1F6B5A", c="#4FAE97", c50="#ECF6F2", c100="#CFEADF", bg="#E6F2EC", soft="#C5E6D9", motif=("leaf", "wind")),
-    "onco": dict(c600="#65569A", c="#9486C4", c50="#F4F1FA", c100="#E1DBF1", bg="#F2EFF8", soft="#DAD2EE", motif=("ribbon", "heart")),
-    "tdah": dict(c600="#A8513A", c="#D9866A", c50="#FCF1EC", c100="#F6DACB", bg="#FCF0EA", soft="#F5D0BF", motif=("star", "spark")),
-    "sommeil": dict(c600="#4B63A0", c="#8299CF", c50="#F0F3FB", c100="#D9E2F5", bg="#EEF2FB", soft="#D2DCF3", motif=("moon", "star")),
-    "allaitement": dict(c600="#9A5520", c="#F0A85E", c50="#FFF6EA", c100="#FBE2C4", bg="#FFF1DE", soft="#FBD9B0", motif=("drop", "heart")),
-    "autres": dict(c600="#2B7D89", c="#3FA7B4", c50="#E8F5F6", c100="#D3ECEE", bg="#EAF5F6", soft="#CDE9EC", motif=("leaf", "spark")),
-    "insomnie": dict(c600="#1B66AE", c="#4FB3C1", c50="#EEF7F9", c100="#D3EBF0", bg="#E4F2F6", soft="#C9E6EE", motif=("star", "moon")),
+    "enfant": dict(c600="#15588E", c="#1C75BC", c50="#E9F2F9", c100="#C0D9EC", bg="#E4EFF7", soft="#B4D1E9", motif=("block", "star")),
+    "femme": dict(c600="#1C75BC", c="#4D93CB", c50="#F0F6FA", c100="#C6DCEE", bg="#EAF2F9", soft="#CDE0F0", motif=("flower", "moon")),
+    "orl": dict(c600="#15568B", c="#1C75BC", c50="#EAF7F8", c100="#CCEBED", bg="#E3F4F5", soft="#C1E7EA", motif=("leaf", "wind")),
+    "onco": dict(c600="#1C75BC", c="#74ABD6", c50="#F0F6FB", c100="#D8E8F4", bg="#EDF4FA", soft="#CFE2F1", motif=("ribbon", "heart")),
+    "tdah": dict(c600="#1C75BC", c="#6FA7D4", c50="#EEF5FA", c100="#D0E2F1", bg="#ECF4FA", soft="#C6DCEE", motif=("star", "spark")),
+    "sommeil": dict(c600="#1C75BC", c="#6AC4CC", c50="#F0F6FB", c100="#DAE8F4", bg="#EFF5FA", soft="#D3E4F2", motif=("moon", "star")),
+    "allaitement": dict(c600="#1C75BC", c="#6AC4CC", c50="#EFF5FA", c100="#CEE1F1", bg="#E6F0F7", soft="#BFD8EC", motif=("drop", "heart")),
+    "autres": dict(c600="#1C75BC", c="#1C75BC", c50="#E7F6F7", c100="#D2EDEF", bg="#E9F6F7", soft="#CCEBED", motif=("leaf", "spark")),
+    "insomnie": dict(c600="#1C75BC", c="#6AC4CC", c50="#EEF8F9", c100="#D3EEF0", bg="#E4F4F6", soft="#CAEAED", motif=("star", "moon")),
 }
 # Page (adresse française) → thème ; la version anglaise suit automatiquement.
 PAGE_THEMES = {
@@ -236,24 +236,24 @@ def _night_stars(n, w, h, seed):
 def deco(key):
     if key == "enfant":
         return f"""<div class="deco u-dots" aria-hidden="true"></div><div class="deco u-sun" aria-hidden="true"></div>
-<svg class="deco u-squiggle" viewBox="0 0 120 60" aria-hidden="true"><path d="M10 40 Q25 10 45 35 T85 30 T115 25" fill="none" stroke="#2E9BD6" stroke-width="4" stroke-linecap="round"/></svg>
-<svg class="deco u-star1" viewBox="0 0 24 24" aria-hidden="true" fill="#EF6A4F">{_STAR}</svg>
-<svg class="deco u-star2" viewBox="0 0 24 24" aria-hidden="true" fill="#3BAA6A">{_STAR}</svg>"""
+<svg class="deco u-squiggle" viewBox="0 0 120 60" aria-hidden="true"><path d="M10 40 Q25 10 45 35 T85 30 T115 25" fill="none" stroke="#1C75BC" stroke-width="4" stroke-linecap="round"/></svg>
+<svg class="deco u-star1" viewBox="0 0 24 24" aria-hidden="true" fill="#6BA5D3">{_STAR}</svg>
+<svg class="deco u-star2" viewBox="0 0 24 24" aria-hidden="true" fill="#1C75BC">{_STAR}</svg>"""
     if key == "femme":
         return '<div class="deco u-ring1" aria-hidden="true"></div><div class="deco u-ring2" aria-hidden="true"></div>'
     if key == "orl":
-        return """<svg class="deco u-euca" viewBox="0 0 400 400" fill="none" stroke="#7FD1B9" stroke-width="1.4" aria-hidden="true"><path d="M380 20 C300 120 260 220 120 380"/><path d="M330 90c-50-10-80 10-90 40 45 15 80-5 90-40z"/><path d="M300 150c40-30 80-25 95 0-35 30-75 25-95 0z"/><path d="M260 200c-50-5-80 20-85 50 45 10 80-15 85-50z"/><path d="M230 260c40-30 80-25 95 0-35 30-75 25-95 0z"/><path d="M190 310c-50-5-80 20-85 50 45 10 80-15 85-50z"/></svg>
-<svg class="deco u-euca2" viewBox="0 0 400 400" fill="none" stroke="#7FD1B9" stroke-width="1.4" aria-hidden="true"><path d="M20 380 C100 280 140 180 280 20"/><path d="M70 310c50 10 80-10 90-40-45-15-80 5-90 40z"/><path d="M100 250c-40 30-80 25-95 0 35-30 75-25 95 0z"/><path d="M140 200c50 5 80-20 85-50-45-10-80 15-85 50z"/></svg>"""
+        return """<svg class="deco u-euca" viewBox="0 0 400 400" fill="none" stroke="#6AC4CC" stroke-width="1.4" aria-hidden="true"><path d="M380 20 C300 120 260 220 120 380"/><path d="M330 90c-50-10-80 10-90 40 45 15 80-5 90-40z"/><path d="M300 150c40-30 80-25 95 0-35 30-75 25-95 0z"/><path d="M260 200c-50-5-80 20-85 50 45 10 80-15 85-50z"/><path d="M230 260c40-30 80-25 95 0-35 30-75 25-95 0z"/><path d="M190 310c-50-5-80 20-85 50 45 10 80-15 85-50z"/></svg>
+<svg class="deco u-euca2" viewBox="0 0 400 400" fill="none" stroke="#6AC4CC" stroke-width="1.4" aria-hidden="true"><path d="M20 380 C100 280 140 180 280 20"/><path d="M70 310c50 10 80-10 90-40-45-15-80 5-90 40z"/><path d="M100 250c-40 30-80 25-95 0 35-30 75-25 95 0z"/><path d="M140 200c50 5 80-20 85-50-45-10-80 15-85 50z"/></svg>"""
     if key == "tdah":
         return ""
     if key == "sommeil":
-        return f"""<svg class="deco u-mobile" viewBox="0 0 480 160" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><path d="M40 20H440"/><path d="M90 20v60M200 20v90M310 20v50M410 20v80"/><g fill="#FFE7A8" stroke="none"><g transform="translate(78 76)">{_STAR}</g><path d="M318 70a14 14 0 1 1-16 16 11 11 0 0 0 16-16z"/><g transform="translate(398 76)">{_STAR}</g></g><g fill="#fff" stroke="none"><ellipse cx="200" cy="120" rx="22" ry="12"/><ellipse cx="188" cy="113" rx="12" ry="10"/></g></svg>
+        return f"""<svg class="deco u-mobile" viewBox="0 0 480 160" fill="none" stroke="#fff" stroke-width="1.5" aria-hidden="true"><path d="M40 20H440"/><path d="M90 20v60M200 20v90M310 20v50M410 20v80"/><g fill="#BCD6EB" stroke="none"><g transform="translate(78 76)">{_STAR}</g><path d="M318 70a14 14 0 1 1-16 16 11 11 0 0 0 16-16z"/><g transform="translate(398 76)">{_STAR}</g></g><g fill="#fff" stroke="none"><ellipse cx="200" cy="120" rx="22" ry="12"/><ellipse cx="188" cy="113" rx="12" ry="10"/></g></svg>
 <div class="deco u-cloud c1" aria-hidden="true"></div><div class="deco u-cloud c2" aria-hidden="true"></div><div class="deco u-cloud c3" aria-hidden="true"></div><div class="deco u-cloud c4" aria-hidden="true"></div>
 <svg class="deco u-sky" viewBox="0 0 1280 400" preserveAspectRatio="xMidYMid slice" fill="#fff" aria-hidden="true">{_night_stars(40, 1280, 400, 6)}</svg>"""
     if key == "allaitement":
         return '<div class="deco u-blob1" aria-hidden="true"></div><div class="deco u-blob2" aria-hidden="true"></div>'
     if key == "insomnie":
-        return f'<svg class="deco u-sky" viewBox="0 0 1280 700" preserveAspectRatio="xMidYMid slice" fill="#F2EBD9" aria-hidden="true">{_night_stars(110, 1280, 700, 8)}</svg>'
+        return f'<svg class="deco u-sky" viewBox="0 0 1280 700" preserveAspectRatio="xMidYMid slice" fill="#D8E7F3" aria-hidden="true">{_night_stars(110, 1280, 700, 8)}</svg>'
     return ""
 
 
@@ -261,7 +261,7 @@ def drop_crown():
     """Couronne de gouttes autour de la photo (Allaitement)."""
     d = '<path d="M280 4s14 15 14 26a14 14 0 0 1-28 0c0-11 14-26 14-26z"/>'
     uses = "".join(f'<g transform="rotate({a} 280 280)" opacity="{.85 if a % 60 == 0 else .55}">{d}</g>' for a in range(0, 360, 30))
-    return f'<svg class="u-crown" viewBox="0 0 560 560" fill="#F0A85E" aria-hidden="true">{uses}</svg>'
+    return f'<svg class="u-crown" viewBox="0 0 560 560" fill="#77ACD7" aria-hidden="true">{uses}</svg>'
 
 
 # --------------------------------------------------------------------------
@@ -1022,7 +1022,7 @@ def page(meta, body):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{canonical}">{alternates}
-<meta name="theme-color" content="#0b365a">{robots}
+<meta name="theme-color" content="#114774">{robots}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{'en_GB' if lang == 'en' else 'fr_CH'}">
 <meta property="og:site_name" content="HOMEOMED – Paola Orlando">
