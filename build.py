@@ -811,8 +811,8 @@ def header(root, nav, path=""):
     </nav>
     <div class="btn-row header-actions">
       <div class="header-rdv">
+        <a class="hdr-tel" href="{PHONE_LINK}"><span class="hdr-tel-ic">{icon("phone")}</span><span class="hdr-tel-num">{PHONE}</span></a>
         <a class="btn btn-primary header-cta" href="{root}prendre-rdv/">{icon("calendar")}Prendre rendez-vous</a>
-        <a class="hdr-tel" href="{PHONE_LINK}">{icon("phone")}{PHONE}</a>
       </div>
       <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Ouvrir le menu"><span></span></button>
     </div>
